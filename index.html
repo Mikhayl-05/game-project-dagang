@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ancient Merchant: Jejak Barter Gorontalo</title>
-  <meta name="description" content="Ancient Merchant: Jejak Barter Gorontalo — Gim strategi teka-teki perdagangan dan barter piksel 16-bit bernuansa pesisir Gorontalo, Indonesia." />
-  <meta property="og:title" content="Ancient Merchant: Jejak Barter Gorontalo" />
-  <meta property="og:description" content="Gim strategi teka-teki perdagangan dan barter piksel 16-bit bernuansa pesisir Gorontalo, Indonesia." />
+  <title>Ancient Merchant: Jejak Barter Nusantara</title>
+  <meta name="description" content="Ancient Merchant: Jejak Barter Nusantara — Gim strategi teka-teki perdagangan dan barter piksel 16-bit bernuansa pesisir Gorontalo dan Nusantara." />
+  <meta property="og:title" content="Ancient Merchant: Jejak Barter Nusantara" />
+  <meta property="og:description" content="Gim strategi teka-teki perdagangan dan barter piksel 16-bit dengan dinamika kelangkaan, biaya peluang, event kapal, dan ensiklopedia budaya Nusantara." />
   <meta property="og:type" content="website" />
   <style>
     :root {
@@ -36,11 +36,7 @@
       --font-ui: "Trebuchet MS", "Segoe UI", Tahoma, sans-serif;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
       width: 100%;
@@ -67,16 +63,15 @@
     }
 
     button:focus-visible,
+    input:focus-visible,
     [tabindex]:focus-visible {
       outline: 3px solid var(--gold-bright);
       outline-offset: 2px;
     }
 
-    .tabular {
-      font-variant-numeric: tabular-nums;
-    }
+    .tabular { font-variant-numeric: tabular-nums; }
 
-    /* Pixel-art wooden & parchment frame system */
+    /* Pixel-art wooden & parchment frame system (Game A Identity) */
     .pixel-panel {
       background-color: var(--parchment);
       border: 3px solid var(--ink);
@@ -84,17 +79,6 @@
         inset 0 0 0 3px var(--wood-trim),
         inset 0 0 0 5px var(--wood-dark),
         0 4px 0 0 rgba(20, 12, 6, 0.55);
-      border-radius: 2px;
-    }
-
-    .pixel-panel-wood {
-      background-color: var(--wood-mid);
-      color: var(--parchment);
-      border: 3px solid var(--ink);
-      box-shadow:
-        inset 0 2px 0 0 var(--wood-trim),
-        inset 0 -3px 0 0 var(--wood-dark),
-        0 4px 0 0 rgba(20, 12, 6, 0.6);
       border-radius: 2px;
     }
 
@@ -128,13 +112,11 @@
 
     .pixel-btn:active:not(:disabled) {
       transform: translateY(2px);
-      box-shadow:
-        inset 0 2px 0 0 var(--parchment-deep),
-        0 1px 0 0 var(--ink);
+      box-shadow: inset 0 2px 0 0 var(--parchment-deep), 0 1px 0 0 var(--ink);
     }
 
     .pixel-btn:disabled {
-      opacity: 0.5;
+      opacity: 0.52;
       cursor: not-allowed;
       box-shadow: inset 0 0 0 2px rgba(35, 23, 16, 0.15);
     }
@@ -147,10 +129,7 @@
         inset 0 -3px 0 0 var(--gold-dark),
         0 3px 0 0 var(--ink);
     }
-
-    .pixel-btn-gold:hover:not(:disabled) {
-      background-color: #dfaa36;
-    }
+    .pixel-btn-gold:hover:not(:disabled) { background-color: #dfaa36; }
 
     .pixel-btn-green {
       background-color: var(--leaf-mid);
@@ -160,10 +139,7 @@
         inset 0 -3px 0 0 var(--leaf-dark),
         0 3px 0 0 var(--ink);
     }
-
-    .pixel-btn-green:hover:not(:disabled) {
-      background-color: #52944b;
-    }
+    .pixel-btn-green:hover:not(:disabled) { background-color: #52944b; }
 
     .pixel-btn-wood {
       background-color: var(--wood-light);
@@ -173,12 +149,8 @@
         inset 0 -3px 0 0 var(--wood-dark),
         0 3px 0 0 var(--ink);
     }
+    .pixel-btn-wood:hover:not(:disabled) { background-color: #a66c40; }
 
-    .pixel-btn-wood:hover:not(:disabled) {
-      background-color: #a66c40;
-    }
-
-    /* App Wrapper */
     .app-viewport {
       min-height: 100vh;
       min-height: 100dvh;
@@ -187,31 +159,22 @@
       align-items: center;
       justify-content: center;
       padding: 10px;
-      background:
-        repeating-linear-gradient(
-          90deg,
-          #24160e 0px,
-          #24160e 24px,
-          #1d110a 24px,
-          #1d110a 48px
-        );
+      background: repeating-linear-gradient(90deg, #24160e 0px, #24160e 24px, #1d110a 24px, #1d110a 48px);
     }
 
     .game-frame {
       position: relative;
       width: 100%;
-      max-width: 1360px;
+      max-width: 1380px;
       background-color: var(--sand-bg);
       border: 4px solid var(--ink);
-      box-shadow:
-        inset 0 0 0 3px var(--wood-trim),
-        0 14px 36px rgba(0, 0, 0, 0.65);
+      box-shadow: inset 0 0 0 3px var(--wood-trim), 0 14px 36px rgba(0, 0, 0, 0.65);
       display: flex;
       flex-direction: column;
       overflow: hidden;
     }
 
-    /* Title Screen Overlay */
+    /* SCREEN 1: TITLE */
     .title-screen {
       position: relative;
       width: 100%;
@@ -236,12 +199,7 @@
     .title-scrim {
       position: absolute;
       inset: 0;
-      background: linear-gradient(
-        180deg,
-        rgba(20, 14, 10, 0.35) 0%,
-        rgba(20, 14, 10, 0.15) 45%,
-        rgba(20, 14, 10, 0.72) 100%
-      );
+      background: linear-gradient(180deg, rgba(20, 14, 10, 0.35) 0%, rgba(20, 14, 10, 0.15) 45%, rgba(20, 14, 10, 0.72) 100%);
       pointer-events: none;
     }
 
@@ -255,27 +213,23 @@
       align-items: center;
       justify-content: center;
       padding: 32px 20px;
-      gap: 20px;
       text-align: center;
     }
 
     .title-plaque {
-      max-width: 620px;
+      max-width: 680px;
       width: 100%;
       padding: 24px 28px;
-      background-color: rgba(247, 237, 212, 0.95);
+      background-color: rgba(247, 237, 212, 0.96);
       border: 4px solid var(--ink);
-      box-shadow:
-        inset 0 0 0 3px var(--gold-mid),
-        inset 0 0 0 6px var(--wood-dark),
-        0 8px 0 rgba(20, 12, 6, 0.7);
+      box-shadow: inset 0 0 0 3px var(--gold-mid), inset 0 0 0 6px var(--wood-dark), 0 8px 0 rgba(20, 12, 6, 0.7);
     }
 
     .title-kicker {
       font-family: var(--font-display);
       font-size: 12px;
       font-weight: 700;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--wood-mid);
       margin-bottom: 6px;
@@ -310,14 +264,14 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 12px;
+      gap: 10px;
       margin-top: 18px;
     }
 
     .title-btn-lg {
-      min-height: 48px;
-      padding: 12px 28px;
-      font-size: 16px;
+      min-height: 46px;
+      padding: 10px 20px;
+      font-size: 15px;
     }
 
     .title-hint-bar {
@@ -325,7 +279,7 @@
       z-index: 2;
       width: 100%;
       padding: 10px 16px;
-      background-color: rgba(35, 23, 16, 0.88);
+      background-color: rgba(35, 23, 16, 0.9);
       color: var(--parchment);
       font-family: var(--font-display);
       font-size: 12px;
@@ -333,17 +287,141 @@
       border-top: 2px solid var(--wood-trim);
     }
 
-    /* Active Game Layout */
-    .game-shell {
+    /* SCREEN 2: STORY (PROLOGUE / EPILOGUE) */
+    .story-screen, .map-screen, .game-shell {
       display: none;
       flex-direction: column;
       width: 100%;
       background-color: #d9c290;
     }
 
-    .game-shell.active {
+    .story-screen.active, .map-screen.active, .game-shell.active {
       display: flex;
     }
+
+    .story-wrap {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .story-card {
+      width: 100%;
+      max-width: 780px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .story-canvas-frame {
+      width: 100%;
+      aspect-ratio: 16 / 7;
+      border: 3px solid var(--ink);
+      background-color: var(--ocean-mid);
+      overflow: hidden;
+    }
+
+    #story-scene-canvas { width: 100%; height: 100%; }
+
+    .story-dialog-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px;
+      background-color: #fff9ea;
+      border: 2px solid var(--ink);
+    }
+
+    /* SCREEN 3: JOURNEY MAP */
+    .map-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .map-hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+    }
+
+    .map-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 12px;
+    }
+
+    .map-card {
+      display: flex;
+      flex-direction: column;
+      background-color: var(--parchment);
+      border: 3px solid var(--ink);
+      box-shadow: inset 0 -3px 0 0 var(--parchment-deep), 0 4px 0 rgba(20, 12, 6, 0.45);
+    }
+
+    .map-card.completed {
+      box-shadow: inset 0 0 0 2px var(--emerald-ink), 0 4px 0 rgba(20, 12, 6, 0.45);
+    }
+
+    .map-card.locked {
+      opacity: 0.72;
+      background-color: #dfd3b8;
+    }
+
+    .map-thumb-wrap {
+      width: 100%;
+      aspect-ratio: 5 / 2;
+      border-bottom: 3px solid var(--ink);
+      overflow: hidden;
+      background-color: var(--ocean-mid);
+    }
+
+    .map-thumb-canvas { width: 100%; height: 100%; }
+
+    .map-card-body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .map-card-meta {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--wood-mid);
+    }
+
+    .map-card-title {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--ink);
+    }
+
+    .map-card-status {
+      font-size: 12px;
+      color: var(--ink-soft);
+      flex: 1;
+    }
+
+    .map-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 2px dashed rgba(35, 23, 16, 0.2);
+    }
+
+    .map-card-stars { display: inline-flex; gap: 4px; }
 
     /* TOP HUD */
     .top-hud {
@@ -351,7 +429,7 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px 16px;
+      gap: 10px 14px;
       padding: 8px 14px;
       background-color: var(--wood-dark);
       color: var(--parchment);
@@ -377,105 +455,43 @@
       box-shadow: inset 0 0 0 2px var(--gold-mid);
     }
 
-    .hud-title-wrap {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.15;
-    }
+    .hud-title-wrap { display: flex; flex-direction: column; line-height: 1.15; }
+    .hud-title { font-family: var(--font-display); font-size: 16px; font-weight: 900; color: var(--gold-bright); white-space: nowrap; }
+    .hud-subtitle { font-size: 11px; color: var(--sand-bg); white-space: nowrap; }
 
-    .hud-title {
-      font-family: var(--font-display);
-      font-size: 17px;
-      font-weight: 900;
-      color: var(--gold-bright);
-      letter-spacing: 0.03em;
-      white-space: nowrap;
-    }
-
-    .hud-subtitle {
-      font-size: 11px;
-      color: var(--sand-bg);
-      opacity: 0.9;
-      white-space: nowrap;
-    }
-
-    .hud-stats {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px;
-    }
+    .hud-stats { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 
     .hud-stat {
       display: flex;
       align-items: center;
-      gap: 7px;
-      padding: 4px 10px;
+      gap: 6px;
+      padding: 4px 9px;
       background-color: rgba(35, 23, 16, 0.55);
       border: 2px solid var(--wood-light);
       font-size: 13px;
       white-space: nowrap;
     }
 
-    button.hud-stat {
-      cursor: pointer;
-      transition: background-color 120ms ease, transform 90ms ease;
-    }
+    button.hud-stat:hover { background-color: rgba(74, 44, 24, 0.85); }
+    .hud-stat-label { color: #d8c39b; font-size: 11px; }
+    .hud-stat-value { font-family: var(--font-display); font-weight: 700; color: #fff6dc; }
+    .hud-stat-value.warn { color: #ff9c7a; }
+    .hud-stat-value.rainy { color: #8ad4df; }
 
-    button.hud-stat:hover {
-      background-color: rgba(74, 44, 24, 0.85);
-      transform: translateY(-1px);
-    }
-
-    .hud-stat-label {
-      color: #d8c39b;
-      font-size: 11px;
-    }
-
-    .hud-stat-value {
-      font-family: var(--font-display);
-      font-weight: 700;
-      color: #fff6dc;
-    }
-
-    .hud-stat-value.warn {
-      color: #ff9c7a;
-    }
-
-    .hud-stat-value.rainy {
-      color: #8ad4df;
-    }
-
-    .hud-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .hud-actions .pixel-btn {
-      min-height: 36px;
-      padding: 6px 12px;
-      font-size: 13px;
-    }
+    .hud-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; flex-shrink: 0; }
+    .hud-actions .pixel-btn { min-height: 36px; padding: 6px 11px; font-size: 12px; }
 
     /* MAIN WORKSPACE GRID */
     .main-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 295px;
+      grid-template-columns: minmax(0, 1fr) 305px;
       gap: 10px;
       padding: 10px;
       align-items: stretch;
     }
 
-    .left-stage {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      min-width: 0;
-    }
+    .left-stage { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 
-    /* CENTER MARKET */
     .market-container {
       position: relative;
       display: flex;
@@ -485,6 +501,37 @@
       box-shadow: 0 4px 0 rgba(20, 12, 6, 0.45);
     }
 
+    .market-condition-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 8px 12px;
+      background-color: #fff6d9;
+      border-bottom: 3px solid var(--ink);
+      font-size: 12px;
+    }
+
+    .market-cond-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .market-cond-title { font-family: var(--font-display); font-weight: 900; font-size: 13px; color: var(--ink); }
+    .market-cond-badge { font-family: var(--font-display); font-size: 11px; font-weight: 700; color: var(--crimson); }
+    .market-cond-reason { color: var(--ink-soft); line-height: 1.38; }
+    .market-cond-comp {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 4px;
+      border-top: 1px dashed rgba(35, 23, 16, 0.25);
+      color: var(--ink);
+    }
+    .comp-highlight { font-weight: 700; color: var(--emerald-ink); }
+
     .market-rumor-bar {
       display: flex;
       align-items: center;
@@ -493,65 +540,27 @@
       padding: 6px 12px;
       background-color: var(--parchment-deep);
       border-bottom: 3px solid var(--ink);
-      font-size: 13px;
+      font-size: 12px;
       color: var(--ink);
     }
 
-    .rumor-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-    }
-
-    .rumor-tag {
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 11px;
-      color: var(--wood-dark);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      flex-shrink: 0;
-    }
-
-    .rumor-text {
-      font-weight: 600;
-      color: var(--ink);
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .rumor-next-btn {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border: 2px solid var(--ink);
-      background-color: var(--parchment);
-      color: var(--ink);
-      flex-shrink: 0;
-    }
-
-    .rumor-next-btn:hover {
-      background-color: #fff8e6;
-    }
+    .rumor-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .rumor-tag { font-family: var(--font-display); font-weight: 700; font-size: 11px; color: var(--wood-dark); text-transform: uppercase; flex-shrink: 0; }
+    .rumor-text { font-weight: 600; color: var(--ink); }
+    .rumor-next-btn { font-size: 11px; font-weight: 700; padding: 3px 8px; border: 2px solid var(--ink); background-color: var(--parchment); flex-shrink: 0; }
+    .rumor-next-btn:hover { background-color: #fff8e6; }
 
     .market-canvas-wrap {
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 7;
-      min-height: 240px;
+      min-height: 220px;
       background-color: var(--ocean-mid);
       overflow: hidden;
     }
 
-    #market-canvas {
-      width: 100%;
-      height: 100%;
-      cursor: pointer;
-    }
+    #market-canvas { width: 100%; height: 100%; cursor: pointer; }
 
-    /* Floating pixel-art merchant booth cards strip integrated cleanly below canvas */
     .booth-strip {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -566,7 +575,7 @@
       display: flex;
       flex-direction: column;
       gap: 5px;
-      padding: 8px 10px;
+      padding: 7px 9px;
       text-align: left;
       background-color: var(--parchment);
       border: 3px solid var(--ink);
@@ -574,74 +583,32 @@
       transition: transform 90ms ease, background-color 120ms ease;
     }
 
-    .booth-card:hover {
-      background-color: #fff8e6;
-      transform: translateY(-2px);
-    }
+    .booth-card:hover { background-color: #fff8e6; transform: translateY(-2px); }
+    .booth-card.selected { background-color: #fff6d1; box-shadow: inset 0 0 0 3px var(--gold-mid), 0 0 0 2px var(--gold-bright); }
+    .booth-card.sold-out, .booth-card.locked-booth { background-color: #dcd1b8; opacity: 0.8; }
 
-    .booth-card.selected {
-      background-color: #fff6d1;
-      box-shadow:
-        inset 0 0 0 3px var(--gold-mid),
-        0 0 0 2px var(--gold-bright);
-    }
-
-    .booth-card.sold-out {
-      background-color: #dcd1b8;
-      opacity: 0.78;
-    }
-
-    .booth-card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-
-    .booth-name {
-      font-family: var(--font-display);
-      font-size: 14px;
-      font-weight: 900;
-      color: var(--ink);
-    }
-
-    .booth-stock {
-      font-family: var(--font-display);
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--emerald-ink);
-    }
-
-    .booth-card.sold-out .booth-stock {
-      color: var(--crimson);
-    }
+    .booth-card-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .booth-name { font-family: var(--font-display); font-size: 13px; font-weight: 900; color: var(--ink); }
+    .booth-stock { font-family: var(--font-display); font-size: 11px; font-weight: 700; color: var(--emerald-ink); }
+    .booth-card.sold-out .booth-stock, .booth-card.locked-booth .booth-stock { color: var(--crimson); }
 
     .booth-offer-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
-      font-size: 12px;
+      gap: 4px;
+      font-size: 11px;
       font-weight: 700;
       color: var(--ink-soft);
       padding-top: 4px;
       border-top: 2px dashed rgba(35, 23, 16, 0.2);
-    }
-
-    .booth-offer-side {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
       flex-wrap: wrap;
     }
 
-    .booth-arrow {
-      font-family: var(--font-display);
-      font-weight: 900;
-      color: var(--gold-dark);
-    }
+    .booth-offer-side { display: inline-flex; align-items: center; gap: 3px; flex-wrap: wrap; }
+    .booth-arrow { font-family: var(--font-display); font-weight: 900; color: var(--gold-dark); }
 
-    /* BOTTOM PANELS (Inventory + Trading) */
+    /* BOTTOM PANELS */
     .bottom-panels {
       display: grid;
       grid-template-columns: 280px minmax(0, 1fr);
@@ -662,46 +629,23 @@
       letter-spacing: 0.04em;
     }
 
-    .panel-header-meta {
-      font-size: 11px;
-      color: var(--parchment);
-      font-weight: 600;
-    }
+    .panel-header-meta { font-size: 11px; color: var(--parchment); font-weight: 600; }
+    .panel-body { padding: 12px; }
 
-    .panel-body {
-      padding: 12px;
-    }
-
-    /* Inventory Panel */
-    .inventory-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-    }
+    .inventory-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 
     .inv-slot {
       display: flex;
       align-items: center;
-      gap: 8px;
-      padding: 8px;
+      gap: 7px;
+      padding: 7px;
       background-color: var(--sand-bg);
       border: 2px solid var(--wood-dark);
       transition: transform 150ms ease, background-color 150ms ease;
     }
-
-    .inv-slot.has-item {
-      background-color: #fff8e5;
-      border-color: var(--ink);
-    }
-
-    .inv-slot.empty-item {
-      opacity: 0.55;
-    }
-
-    .inv-slot.flash {
-      transform: scale(1.04);
-      background-color: #ffe9a3;
-    }
+    .inv-slot.has-item { background-color: #fff8e5; border-color: var(--ink); }
+    .inv-slot.empty-item { opacity: 0.52; }
+    .inv-slot.flash { transform: scale(1.03); background-color: #ffe9a3; }
 
     .inv-icon-box {
       width: 34px;
@@ -714,51 +658,23 @@
       justify-content: center;
     }
 
-    .inv-meta {
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      line-height: 1.2;
-    }
+    .inv-meta { min-width: 0; display: flex; flex-direction: column; line-height: 1.2; }
+    .inv-name { font-size: 12px; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .inv-qty { font-family: var(--font-display); font-size: 13px; font-weight: 900; color: var(--wood-dark); }
+    .inv-freshness { font-size: 10px; font-weight: 700; color: var(--crimson); }
 
-    .inv-name {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--ink);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .inv-qty {
-      font-family: var(--font-display);
-      font-size: 14px;
-      font-weight: 900;
-      color: var(--wood-dark);
-    }
-
-    /* Trading Panel */
-    .trade-panel-body {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    .trade-panel-body { display: flex; flex-direction: column; gap: 9px; }
 
     .trade-merchant-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding-bottom: 8px;
+      padding-bottom: 7px;
       border-bottom: 2px solid rgba(35, 23, 16, 0.16);
     }
 
-    .trade-merchant-id {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
+    .trade-merchant-id { display: flex; align-items: center; gap: 10px; }
     .merchant-portrait-box {
       width: 46px;
       height: 46px;
@@ -770,27 +686,18 @@
       justify-content: center;
     }
 
-    .trade-merchant-name {
-      font-family: var(--font-display);
-      font-size: 15px;
-      font-weight: 900;
-      color: var(--ink);
-    }
+    .trade-merchant-name { font-family: var(--font-display); font-size: 15px; font-weight: 900; }
+    .trade-merchant-role { font-size: 12px; color: var(--ink-soft); }
+    .trade-stock-text { font-family: var(--font-display); font-size: 12px; font-weight: 700; color: var(--emerald-ink); }
+    .trade-stock-text.out { color: var(--crimson); }
 
-    .trade-merchant-role {
+    .trade-merchant-quote {
       font-size: 12px;
+      line-height: 1.4;
       color: var(--ink-soft);
-    }
-
-    .trade-stock-text {
-      font-family: var(--font-display);
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--emerald-ink);
-    }
-
-    .trade-stock-text.out {
-      color: var(--crimson);
+      padding: 6px 8px;
+      background-color: #fff9ea;
+      border: 1px solid rgba(35, 23, 16, 0.25);
     }
 
     .trade-exchange-row {
@@ -809,48 +716,13 @@
       gap: 6px;
     }
 
-    .trade-box-label {
-      font-family: var(--font-display);
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--wood-dark);
-    }
-
-    .trade-item-list {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .trade-item-line {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .trade-item-left {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .trade-req-status {
-      font-family: var(--font-display);
-      font-size: 11px;
-      font-weight: 700;
-    }
-
-    .trade-req-status.ok {
-      color: var(--emerald-ink);
-    }
-
-    .trade-req-status.missing {
-      color: var(--crimson);
-    }
+    .trade-box-label { font-family: var(--font-display); font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--wood-dark); }
+    .trade-item-list { display: flex; flex-direction: column; gap: 6px; }
+    .trade-item-line { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 13px; font-weight: 700; }
+    .trade-item-left { display: flex; align-items: center; gap: 6px; }
+    .trade-req-status { font-family: var(--font-display); font-size: 11px; font-weight: 700; }
+    .trade-req-status.ok { color: var(--emerald-ink); }
+    .trade-req-status.missing { color: var(--crimson); }
 
     .trade-center-arrow {
       display: flex;
@@ -863,83 +735,29 @@
       padding: 0 2px;
     }
 
-    .trade-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
+    .trade-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
     .trade-feedback {
       flex: 1;
       min-width: 180px;
       padding: 7px 10px;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 600;
       background-color: var(--parchment-deep);
       border: 2px solid var(--wood-dark);
-      color: var(--ink);
     }
+    .trade-feedback.success { background-color: var(--emerald-soft); border-color: var(--emerald-ink); color: var(--emerald-ink); }
+    .trade-feedback.error { background-color: var(--crimson-soft); border-color: var(--crimson); color: var(--crimson); }
 
-    .trade-feedback.success {
-      background-color: var(--emerald-soft);
-      border-color: var(--emerald-ink);
-      color: var(--emerald-ink);
-    }
-
-    .trade-feedback.error {
-      background-color: var(--crimson-soft);
-      border-color: var(--crimson);
-      color: var(--crimson);
-    }
-
-    .trade-confirm-btn {
-      min-width: 130px;
-      min-height: 44px;
-      font-size: 15px;
-    }
+    .trade-confirm-btn { min-width: 140px; min-height: 44px; font-size: 14px; }
 
     /* RIGHT SIDEBAR */
-    .right-sidebar {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    .right-sidebar { display: flex; flex-direction: column; gap: 10px; }
 
-    .mission-detail-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      font-size: 13px;
-    }
-
-    .mission-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding-bottom: 6px;
-      border-bottom: 1px dashed rgba(35, 23, 16, 0.22);
-    }
-
-    .mission-row:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    .mission-label {
-      color: var(--ink-soft);
-      font-size: 12px;
-    }
-
-    .mission-val {
-      font-weight: 700;
-      color: var(--ink);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
+    .mission-detail-list { display: flex; flex-direction: column; gap: 7px; font-size: 12px; }
+    .mission-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 5px; border-bottom: 1px dashed rgba(35, 23, 16, 0.22); }
+    .mission-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .mission-label { color: var(--ink-soft); }
+    .mission-val { font-weight: 700; color: var(--ink); display: inline-flex; align-items: center; gap: 5px; text-align: right; }
 
     .target-card {
       margin-top: 8px;
@@ -950,77 +768,24 @@
       align-items: center;
       gap: 10px;
     }
+    .target-card.complete { background-color: var(--emerald-soft); border-color: var(--emerald-ink); }
 
-    .target-card.complete {
-      background-color: var(--emerald-soft);
-      border-color: var(--emerald-ink);
-    }
-
-    .companion-panel {
-      flex: 1;
+    .side-tool-row {
       display: flex;
-      flex-direction: column;
+      gap: 6px;
+      margin-top: 8px;
     }
+    .side-tool-row .pixel-btn { flex: 1; min-height: 36px; padding: 6px 8px; font-size: 12px; }
 
-    .companion-body {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 12px;
-    }
-
-    .companion-profile {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .companion-avatar {
-      width: 56px;
-      height: 56px;
-      flex-shrink: 0;
-      background-color: var(--ocean-light);
-      border: 3px solid var(--ink);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .companion-name {
-      font-family: var(--font-display);
-      font-size: 14px;
-      font-weight: 900;
-    }
-
-    .companion-role {
-      font-size: 12px;
-      color: var(--ink-soft);
-    }
-
-    .dialogue-box {
-      position: relative;
-      padding: 10px 12px;
-      background-color: #fff9ea;
-      border: 2px solid var(--ink);
-      font-size: 13px;
-      line-height: 1.48;
-      color: var(--ink);
-      min-height: 92px;
-    }
-
-    .companion-actions {
-      display: flex;
-      gap: 8px;
-    }
-
-    .companion-actions .pixel-btn {
-      flex: 1;
-      min-height: 40px;
-      font-size: 12px;
-      padding: 6px 10px;
-    }
+    .companion-panel { flex: 1; display: flex; flex-direction: column; }
+    .companion-body { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; padding: 12px; }
+    .companion-profile { display: flex; align-items: center; gap: 10px; }
+    .companion-avatar { width: 52px; height: 52px; flex-shrink: 0; background-color: var(--ocean-light); border: 3px solid var(--ink); display: flex; align-items: center; justify-content: center; }
+    .companion-name { font-family: var(--font-display); font-size: 14px; font-weight: 900; }
+    .companion-role { font-size: 12px; color: var(--ink-soft); }
+    .dialogue-box { padding: 10px; background-color: #fff9ea; border: 2px solid var(--ink); font-size: 12px; line-height: 1.45; min-height: 82px; }
+    .companion-actions { display: flex; gap: 6px; }
+    .companion-actions .pixel-btn { flex: 1; min-height: 38px; font-size: 12px; padding: 6px 8px; }
 
     /* MODALS */
     .modal-backdrop {
@@ -1033,22 +798,16 @@
       justify-content: center;
       padding: 16px;
     }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal-box {
       width: 100%;
-      max-width: 620px;
+      max-width: 680px;
       max-height: 90vh;
       overflow-y: auto;
       background-color: var(--parchment);
       border: 4px solid var(--ink);
-      box-shadow:
-        inset 0 0 0 3px var(--gold-mid),
-        inset 0 0 0 6px var(--wood-dark),
-        0 12px 32px rgba(0, 0, 0, 0.65);
+      box-shadow: inset 0 0 0 3px var(--gold-mid), inset 0 0 0 6px var(--wood-dark), 0 12px 32px rgba(0, 0, 0, 0.65);
     }
 
     .modal-head {
@@ -1060,237 +819,65 @@
       color: var(--gold-bright);
       border-bottom: 3px solid var(--ink);
     }
+    .modal-title { font-family: var(--font-display); font-size: 17px; font-weight: 900; }
+    .modal-close { min-width: 36px; min-height: 36px; padding: 4px 10px; font-family: var(--font-display); font-weight: 900; font-size: 15px; background-color: var(--parchment); color: var(--ink); border: 2px solid var(--ink); }
+    .modal-body { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
 
-    .modal-title {
-      font-family: var(--font-display);
-      font-size: 18px;
-      font-weight: 900;
-    }
+    .encyclopedia-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .ency-card { padding: 11px; background-color: var(--sand-bg); border: 2px solid var(--ink); display: flex; flex-direction: column; gap: 8px; }
+    .ency-card.ency-locked { opacity: 0.72; background-color: #dfd3b8; }
+    .ency-top { display: flex; align-items: center; gap: 10px; }
+    .ency-sprite-wrap { width: 42px; height: 42px; background-color: var(--parchment); border: 2px solid var(--wood-dark); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .ency-item-title { font-family: var(--font-display); font-weight: 900; font-size: 14px; }
+    .ency-item-sub { font-size: 11px; color: var(--wood-mid); font-weight: 700; }
+    .ency-desc { font-size: 12px; line-height: 1.45; color: var(--ink-soft); }
 
-    .modal-close {
-      min-width: 36px;
-      min-height: 36px;
-      padding: 4px 10px;
-      font-family: var(--font-display);
-      font-weight: 900;
-      font-size: 15px;
-      background-color: var(--parchment);
-      color: var(--ink);
-      border: 2px solid var(--ink);
-    }
+    .filter-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .filter-tabs .pixel-btn { min-height: 34px; padding: 4px 10px; font-size: 12px; }
 
-    .modal-body {
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
+    .settings-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; background-color: var(--sand-bg); border: 2px solid var(--wood-dark); }
+    .settings-label-title { font-weight: 700; font-size: 14px; }
+    .settings-label-sub { font-size: 12px; color: var(--ink-soft); }
 
-    .encyclopedia-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
+    .preview-after-list { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px; background-color: var(--sand-bg); border: 2px solid var(--wood-dark); }
+    .preview-item-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; background-color: #fff9ea; border: 2px solid var(--ink); font-size: 13px; font-weight: 700; }
+    .preview-warn { padding: 10px; background-color: var(--crimson-soft); border: 2px solid var(--crimson); color: var(--crimson); font-size: 13px; font-weight: 700; }
 
-    .ency-card {
-      padding: 12px;
-      background-color: var(--sand-bg);
-      border: 2px solid var(--ink);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    .quest-choices { display: flex; flex-direction: column; gap: 8px; }
+    .quest-choice-btn { width: 100%; justify-content: flex-start; text-align: left; white-space: normal; line-height: 1.35; padding: 10px 12px; }
 
-    .ency-top {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .outcome-banner { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: 4px; }
+    .outcome-stars { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 4px 0; }
+    .outcome-stats { width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    .outcome-stat-box { padding: 8px 6px; background-color: var(--sand-bg); border: 2px solid var(--wood-dark); text-align: center; }
+    .outcome-stat-num { font-family: var(--font-display); font-size: 16px; font-weight: 900; color: var(--ink); }
+    .outcome-stat-lbl { font-size: 11px; color: var(--ink-soft); }
+    .lesson-callout { padding: 10px 12px; background-color: var(--emerald-soft); border: 2px solid var(--emerald-ink); color: var(--emerald-ink); font-size: 13px; line-height: 1.45; }
+    .victory-history-box { padding: 10px 12px; background-color: var(--sand-bg); border: 2px solid var(--wood-dark); font-size: 12px; }
+    .victory-history-box ol { margin-left: 18px; margin-top: 4px; display: flex; flex-direction: column; gap: 3px; }
 
-    .ency-sprite-wrap {
-      width: 44px;
-      height: 44px;
-      background-color: var(--parchment);
-      border: 2px solid var(--wood-dark);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
+    .modal-footer-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; padding-top: 4px; }
 
-    .ency-item-title {
-      font-family: var(--font-display);
-      font-weight: 900;
-      font-size: 14px;
-    }
+    .tutorial-steps { display: flex; flex-direction: column; gap: 10px; }
+    .tutorial-step { display: flex; gap: 10px; padding: 10px 12px; background-color: var(--sand-bg); border: 2px solid var(--wood-dark); align-items: flex-start; }
+    .tutorial-num { width: 26px; height: 26px; flex-shrink: 0; background-color: var(--wood-dark); color: var(--gold-bright); font-family: var(--font-display); font-weight: 900; display: flex; align-items: center; justify-content: center; border: 2px solid var(--ink); }
 
-    .ency-item-sub {
-      font-size: 11px;
-      color: var(--wood-mid);
-      font-weight: 700;
-    }
-
-    .ency-desc {
-      font-size: 12px;
-      line-height: 1.45;
-      color: var(--ink-soft);
-    }
-
-    .settings-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 10px 12px;
-      background-color: var(--sand-bg);
-      border: 2px solid var(--wood-dark);
-    }
-
-    .settings-label-title {
-      font-weight: 700;
-      font-size: 14px;
-    }
-
-    .settings-label-sub {
-      font-size: 12px;
-      color: var(--ink-soft);
-    }
-
-    .outcome-banner {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 10px;
-      padding: 8px 4px;
-    }
-
-    .outcome-stars {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      margin: 4px 0;
-    }
-
-    .outcome-stats {
-      width: 100%;
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
-    }
-
-    .outcome-stat-box {
-      padding: 10px 8px;
-      background-color: var(--sand-bg);
-      border: 2px solid var(--wood-dark);
-      text-align: center;
-    }
-
-    .outcome-stat-num {
-      font-family: var(--font-display);
-      font-size: 18px;
-      font-weight: 900;
-      color: var(--ink);
-    }
-
-    .outcome-stat-lbl {
-      font-size: 11px;
-      color: var(--ink-soft);
-    }
-
-    .modal-footer-actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-      gap: 10px;
-      padding-top: 6px;
-    }
-
-    .tutorial-steps {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .tutorial-step {
-      display: flex;
-      gap: 10px;
-      padding: 10px 12px;
-      background-color: var(--sand-bg);
-      border: 2px solid var(--wood-dark);
-      align-items: flex-start;
-    }
-
-    .tutorial-num {
-      width: 26px;
-      height: 26px;
-      flex-shrink: 0;
-      background-color: var(--wood-dark);
-      color: var(--gold-bright);
-      font-family: var(--font-display);
-      font-weight: 900;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: 2px solid var(--ink);
-    }
-
-    /* Responsive adjustments for tablet & mobile */
-    @media (max-width: 1040px) {
-      .main-grid {
-        grid-template-columns: 1fr;
-      }
-      .right-sidebar {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
+    @media (max-width: 1060px) {
+      .main-grid { grid-template-columns: 1fr; }
+      .right-sidebar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     @media (max-width: 760px) {
-      .app-viewport {
-        padding: 4px;
-        align-items: flex-start;
-      }
-      .top-hud {
-        padding: 8px 10px;
-      }
-      .hud-stats {
-        width: 100%;
-        justify-content: space-between;
-        gap: 6px;
-      }
-      .hud-stat {
-        flex: 1;
-        justify-content: center;
-        padding: 4px 6px;
-        font-size: 12px;
-      }
-      .booth-strip {
-        grid-template-columns: 1fr;
-      }
-      .bottom-panels {
-        grid-template-columns: 1fr;
-      }
-      .right-sidebar {
-        grid-template-columns: 1fr;
-      }
-      .trade-exchange-row {
-        grid-template-columns: 1fr;
-      }
-      .trade-center-arrow {
-        transform: rotate(90deg);
-        padding: 2px 0;
-      }
-      .encyclopedia-grid {
-        grid-template-columns: 1fr;
-      }
-      .outcome-stats {
-        grid-template-columns: 1fr;
-      }
-      .rumor-text {
-        white-space: normal;
-      }
+      .app-viewport { padding: 4px; align-items: flex-start; }
+      .hud-stats { width: 100%; justify-content: space-between; gap: 6px; }
+      .hud-stat { flex: 1; justify-content: center; padding: 4px 6px; font-size: 12px; }
+      .booth-strip { grid-template-columns: 1fr !important; }
+      .bottom-panels { grid-template-columns: 1fr; }
+      .right-sidebar { grid-template-columns: 1fr; }
+      .trade-exchange-row { grid-template-columns: 1fr; }
+      .trade-center-arrow { transform: rotate(90deg); padding: 2px 0; }
+      .encyclopedia-grid { grid-template-columns: 1fr; }
+      .outcome-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
   </style>
 </head>
@@ -1298,41 +885,103 @@
   <div class="app-viewport">
     <main class="game-frame" aria-label="Gim Ancient Merchant">
 
-      <!-- LAYAR JUDUL -->
+      <!-- 1. LAYAR JUDUL -->
       <section id="title-screen" class="title-screen" aria-label="Layar Judul">
         <canvas id="title-bg-canvas" class="title-bg-canvas" width="480" height="270"></canvas>
         <div class="title-scrim"></div>
         <div class="title-content">
           <div class="title-plaque">
-            <div class="title-kicker">Teka-Teki Barter Pesisir Gorontalo</div>
+            <div class="title-kicker">Teka-Teki Barter &amp; Ekonomi Nusantara</div>
             <h1 class="title-main">ANCIENT MERCHANT</h1>
-            <div class="title-sub">Jejak Barter Gorontalo</div>
+            <div class="title-sub">Jejak Barter Nusantara</div>
             <p class="title-desc">
-              Melangkahlah ke Pasar Desa Pesisir di tepian Teluk Tomini. Tukarkan garam laut dengan perajin lokal,
-              pantau stok pedagang, dan tempa Pedang Besi dalam tiga giliran.
+              Jelajahi tujuh babak pasar tradisional dari pesisir Teluk Tomini hingga Benteng Otanaha.
+              Hadapi kelangkaan, event kapal niaga, biaya peluang, dan barang mudah rusak tanpa menggunakan uang.
             </p>
             <div class="title-actions">
-              <button id="btn-start-game" class="pixel-btn pixel-btn-gold title-btn-lg" type="button">
-                Mulai Permainan
-              </button>
-              <button id="btn-continue-game" class="pixel-btn title-btn-lg" type="button" style="display: none;">
-                Lanjutkan Permainan
-              </button>
-              <button id="btn-title-tutorial" class="pixel-btn pixel-btn-wood title-btn-lg" type="button">
-                Cara Bermain
-              </button>
+              <button id="btn-start-game" class="pixel-btn pixel-btn-gold title-btn-lg" type="button">Mulai Petualangan</button>
+              <button id="btn-continue-game" class="pixel-btn title-btn-lg" type="button" style="display: none;">Lanjutkan</button>
+              <button id="btn-title-map" class="pixel-btn title-btn-lg" type="button">Peta Perjalanan</button>
+              <button id="btn-title-ency" class="pixel-btn pixel-btn-wood title-btn-lg" type="button">Ensiklopedia</button>
+              <button id="btn-title-tutorial" class="pixel-btn pixel-btn-wood title-btn-lg" type="button">Cara Bermain</button>
+              <button id="btn-title-settings" class="pixel-btn pixel-btn-wood title-btn-lg" type="button">Pengaturan</button>
             </div>
           </div>
         </div>
         <div class="title-hint-bar">
-          Pilih Kios Pedagang · Periksa Penawaran Barter · Selesaikan dalam 3 Giliran · Esc untuk Menu
+          7 Bab Perjalanan · Barter Berantai · Kelangkaan &amp; Event Pasar · Jurnal Budaya Terverifikasi
         </div>
       </section>
 
-      <!-- ANTARMUKA PERMAINAN -->
-      <section id="game-shell" class="game-shell" aria-label="Antarmuka Pasar Permainan">
+      <!-- 2. LAYAR CERITA (PROLOG / EPILOG) -->
+      <section id="story-screen" class="story-screen" aria-label="Cerita Perjalanan">
+        <header class="top-hud">
+          <div class="hud-brand">
+            <div class="hud-logo-icon" aria-hidden="true">
+              <canvas data-sprite="scroll" data-scale="2" width="32" height="32"></canvas>
+            </div>
+            <div class="hud-title-wrap">
+              <span class="hud-title">ANCIENT MERCHANT</span>
+              <span id="story-kicker" class="hud-subtitle">Prolog Perjalanan</span>
+            </div>
+          </div>
+          <div class="hud-actions">
+            <button id="btn-story-skip" class="pixel-btn pixel-btn-wood" type="button">Lewati</button>
+          </div>
+        </header>
+        <div class="story-wrap">
+          <div class="pixel-panel story-card">
+            <h2 id="story-title" style="font-family: var(--font-display); font-size: 22px; font-weight: 900;">Mimpi Dua Takar Garam</h2>
+            <div class="story-canvas-frame">
+              <canvas id="story-scene-canvas" width="480" height="210" data-region="coastal"></canvas>
+            </div>
+            <div class="story-dialog-row" aria-live="polite">
+              <div id="story-avatar" class="merchant-portrait-box"></div>
+              <div>
+                <div id="story-speaker" style="font-family: var(--font-display); font-size: 12px; font-weight: 900; color: var(--wood-mid);">Narator</div>
+                <p id="story-line" style="font-size: 14px; line-height: 1.5; margin-top: 4px;"></p>
+              </div>
+            </div>
+            <div class="modal-footer-actions">
+              <button id="btn-story-next" class="pixel-btn pixel-btn-gold" type="button">Lanjut</button>
+            </div>
+          </div>
+        </div>
+      </section>
 
-        <!-- HUD ATAS -->
+      <!-- 3. PETA PERJALANAN -->
+      <section id="map-screen" class="map-screen" aria-label="Peta Perjalanan">
+        <header class="top-hud">
+          <div class="hud-brand">
+            <div class="hud-logo-icon" aria-hidden="true">
+              <canvas data-sprite="map" data-scale="2" width="32" height="32"></canvas>
+            </div>
+            <div class="hud-title-wrap">
+              <span class="hud-title">PETA PERJALANAN</span>
+              <span id="map-summary-text" class="hud-subtitle tabular">0 / 7 Bab Selesai</span>
+            </div>
+          </div>
+          <div class="hud-actions">
+            <button id="btn-map-village" class="pixel-btn pixel-btn-gold" type="button">Desa &amp; Pencapaian</button>
+            <button id="btn-map-ency" class="pixel-btn" type="button">Ensiklopedia</button>
+            <button id="btn-map-back-title" class="pixel-btn pixel-btn-wood" type="button">Layar Judul</button>
+          </div>
+        </header>
+        <div class="map-body">
+          <div class="pixel-panel map-hero">
+            <div>
+              <h2 style="font-family: var(--font-display); font-size: 20px; font-weight: 900;">Jejak Barter Nusantara</h2>
+              <p style="font-size: 13px; color: var(--ink-soft); margin-top: 3px;">
+                Selesaikan setiap bab untuk membuka jalur dagang berikutnya, memperoleh Poin Kemajuan Desa (PKD), dan melengkapi Jurnal Komoditas.
+              </p>
+            </div>
+          </div>
+          <div id="map-grid" class="map-grid"></div>
+        </div>
+      </section>
+
+      <!-- 4. ANTARMUKA PASAR PERMAINAN -->
+      <section id="game-shell" class="game-shell" aria-label="Antarmuka Pasar Permainan">
         <header class="top-hud">
           <div class="hud-brand">
             <div class="hud-logo-icon" aria-hidden="true">
@@ -1340,12 +989,12 @@
             </div>
             <div class="hud-title-wrap">
               <span class="hud-title">ANCIENT MERCHANT</span>
-              <span class="hud-subtitle">Jejak Barter Gorontalo</span>
+              <span id="hud-subtitle" class="hud-subtitle">Bab 1 · Pasar Desa Pesisir</span>
             </div>
           </div>
 
           <div class="hud-stats">
-            <button id="btn-weather-toggle" class="hud-stat" type="button" title="Klik untuk mengganti cuaca pasar (Cerah / Hujan)">
+            <button id="btn-weather-toggle" class="hud-stat" type="button">
               <canvas id="hud-weather-icon" data-sprite="sun" data-scale="1.5" width="24" height="24" aria-hidden="true"></canvas>
               <div>
                 <span class="hud-stat-label">Cuaca:</span>
@@ -1359,8 +1008,8 @@
                 <span id="hud-turns" class="hud-stat-value tabular">3 / 3</span>
               </div>
             </div>
-            <div class="hud-stat" title="Target misi tahap ini">
-              <canvas data-sprite="sword" data-scale="1.5" width="24" height="24" aria-hidden="true"></canvas>
+            <div class="hud-stat" title="Target misi bab ini">
+              <canvas data-sprite="star" data-scale="1.5" width="24" height="24" aria-hidden="true"></canvas>
               <div>
                 <span class="hud-stat-label">Target:</span>
                 <span id="hud-target" class="hud-stat-value tabular">Pedang Besi (0/1)</span>
@@ -1369,34 +1018,33 @@
           </div>
 
           <div class="hud-actions">
+            <button id="btn-hud-map" class="pixel-btn pixel-btn-wood" type="button">Peta</button>
             <button id="btn-sound-quick" class="pixel-btn pixel-btn-wood" type="button" aria-label="Ubah Suara">
               <canvas id="hud-sound-icon" data-sprite="soundOn" data-scale="1.5" width="24" height="24" aria-hidden="true"></canvas>
               <span id="hud-sound-label">Suara Aktif</span>
             </button>
-            <button id="btn-encyclopedia" class="pixel-btn" type="button">
-              <canvas data-sprite="book" data-scale="1.5" width="24" height="24" aria-hidden="true"></canvas>
-              <span>Ensiklopedia</span>
-            </button>
-            <button id="btn-settings" class="pixel-btn" type="button">
-              <canvas data-sprite="gear" data-scale="1.5" width="24" height="24" aria-hidden="true"></canvas>
-              <span>Pengaturan</span>
-            </button>
+            <button id="btn-encyclopedia" class="pixel-btn" type="button">Ensiklopedia</button>
+            <button id="btn-settings" class="pixel-btn" type="button">Pengaturan</button>
           </div>
         </header>
 
-        <!-- AREA UTAMA -->
         <div class="main-grid">
-
-          <!-- PANGGUNG KIRI & TENGAH -->
           <div class="left-stage">
+            <section class="market-container" aria-label="Area Pasar">
+              <div id="market-condition-bar" class="market-condition-bar" role="status">
+                <div class="market-cond-top">
+                  <span id="market-cond-title" class="market-cond-title">Kondisi Pasar</span>
+                  <span id="market-cond-badge" class="market-cond-badge">Stabil</span>
+                </div>
+                <div id="market-cond-reason" class="market-cond-reason"></div>
+                <div id="market-cond-comp" class="market-cond-comp" style="display: none;"></div>
+              </div>
 
-            <!-- PASAR TENGAH -->
-            <section class="market-container" aria-label="Pasar Desa Pesisir">
               <div class="market-rumor-bar" role="status" aria-live="polite">
                 <div class="rumor-left">
                   <canvas data-sprite="scroll" data-scale="1.5" width="24" height="24" aria-hidden="true"></canvas>
                   <span class="rumor-tag">Kabar Pasar:</span>
-                  <span id="rumor-text" class="rumor-text">Pandai Besi membutuhkan ikan segar pesisir dan kayu bakar kering sebelum menyalakan tungku.</span>
+                  <span id="rumor-text" class="rumor-text"></span>
                 </div>
                 <button id="btn-next-rumor" class="rumor-next-btn" type="button">Kabar Lain</button>
               </div>
@@ -1405,25 +1053,20 @@
                 <canvas id="market-canvas" width="480" height="210" aria-label="Kanvas pasar piksel interaktif"></canvas>
               </div>
 
-              <!-- Panel Kios Pedagang Interaktif -->
               <div id="booth-strip" class="booth-strip" role="listbox" aria-label="Pedagang Pasar"></div>
             </section>
 
-            <!-- PANEL BAWAH KIRI & TENGAH -->
             <div class="bottom-panels">
-
-              <!-- BAWAH KIRI: INVENTARIS -->
               <section class="pixel-panel" aria-label="Inventaris Pemain">
                 <div class="panel-header">
-                  <span>INVENTARIS</span>
-                  <span id="inv-total-count" class="panel-header-meta tabular">2 barang</span>
+                  <span>TAS RAKA</span>
+                  <span id="inv-total-count" class="panel-header-meta tabular">0 barang</span>
                 </div>
                 <div class="panel-body">
                   <div id="inventory-grid" class="inventory-grid"></div>
                 </div>
               </section>
 
-              <!-- BAWAH TENGAH: PANEL BARTER -->
               <section class="pixel-panel" aria-label="Meja Barter Pedagang">
                 <div class="panel-header">
                   <span>MEJA BARTER</span>
@@ -1431,64 +1074,61 @@
                 </div>
                 <div id="trade-panel-body" class="panel-body trade-panel-body"></div>
               </section>
-
             </div>
           </div>
 
-          <!-- BILAH KANAN: MISI + PEMANDU -->
           <aside class="right-sidebar" aria-label="Misi dan Pemandu">
-
-            <!-- Kondisi Tahap & Target -->
             <section class="pixel-panel">
               <div class="panel-header">
-                <span>TAHAP 1</span>
-                <span class="panel-header-meta">Pasar Desa Pesisir</span>
+                <span id="side-chapter-badge">TAHAP 1</span>
+                <span id="side-level-name" class="panel-header-meta">Pasar Desa Pesisir</span>
               </div>
               <div class="panel-body">
                 <div class="mission-detail-list">
                   <div class="mission-row">
                     <span class="mission-label">Misi</span>
-                    <span class="mission-val">Dapatkan 1 Pedang Besi</span>
+                    <span id="side-mission-goal" class="mission-val">Dapatkan 1 Pedang Besi</span>
                   </div>
                   <div class="mission-row">
-                    <span class="mission-label">Batas Giliran</span>
+                    <span class="mission-label">Giliran</span>
                     <span id="side-turns" class="mission-val tabular">3 Tersisa</span>
                   </div>
                   <div class="mission-row">
                     <span class="mission-label">Cuaca</span>
-                    <span id="side-weather" class="mission-val">Cerah (Laut Tenang)</span>
+                    <span id="side-weather" class="mission-val">Cerah</span>
                   </div>
                   <div class="mission-row">
-                    <span class="mission-label">Efisiensi Barter</span>
-                    <span id="side-efficiency" class="mission-val tabular">100% (Optimal)</span>
+                    <span class="mission-label">Konsep</span>
+                    <span id="side-topic" class="mission-val">Barter berantai</span>
                   </div>
                   <div class="mission-row">
                     <span class="mission-label">Hadiah</span>
-                    <span class="mission-val">
-                      <canvas data-sprite="star" data-scale="1.25" width="20" height="20" aria-hidden="true"></canvas>
-                      <span>Lencana Pelabuhan</span>
-                    </span>
+                    <span id="side-reward" class="mission-val">Lencana Pelabuhan</span>
                   </div>
                 </div>
 
                 <div id="target-card" class="target-card">
                   <div class="inv-icon-box">
-                    <canvas data-sprite="sword" data-scale="2" width="32" height="32" aria-hidden="true"></canvas>
+                    <canvas id="side-target-sprite" width="32" height="32" aria-hidden="true"></canvas>
                   </div>
                   <div>
                     <div style="font-size: 11px; color: var(--wood-mid); font-weight: 700;">BARANG TARGET</div>
-                    <div style="font-size: 14px; font-weight: 800;">Pedang Besi</div>
+                    <div id="side-target-name" style="font-size: 14px; font-weight: 800;">Pedang Besi</div>
                     <div id="side-target-progress" style="font-size: 12px; color: var(--ink-soft);" class="tabular">Progres: 0 / 1</div>
                   </div>
+                </div>
+
+                <div class="side-tool-row">
+                  <button id="btn-hints" class="pixel-btn" type="button">Petunjuk</button>
+                  <button id="btn-history" class="pixel-btn" type="button">Riwayat</button>
                 </div>
               </div>
             </section>
 
-            <!-- Karakter Pemandu & Dialog -->
             <section class="pixel-panel companion-panel">
               <div class="panel-header">
                 <span>PEMANDU PASAR</span>
-                <span class="panel-header-meta">Gorontalo</span>
+                <span class="panel-header-meta">Ka'ani</span>
               </div>
               <div class="companion-body">
                 <div>
@@ -1498,39 +1138,117 @@
                     </div>
                     <div>
                       <div class="companion-name">Ka'ani</div>
-                      <div class="companion-role">Pemagang Barter Pelabuhan</div>
+                      <div class="companion-role">Pemagang Barter Nusantara</div>
                     </div>
                   </div>
-                  <div id="companion-dialogue" class="dialogue-box" style="margin-top: 10px;" aria-live="polite">
-                    Selamat datang di Pasar Desa Pesisir! Kita membawa 2 kantong garam laut. Mari periksa penawaran Nelayan dan Penebang Kayu terlebih dahulu.
-                  </div>
+                  <div id="companion-dialogue" class="dialogue-box" style="margin-top: 8px;" aria-live="polite"></div>
                 </div>
 
                 <div class="companion-actions">
-                  <button id="btn-tutorial" class="pixel-btn" type="button">Panduan</button>
+                  <button id="btn-side-quest" class="pixel-btn pixel-btn-gold" type="button">Misi Sampingan</button>
                   <button id="btn-restart-side" class="pixel-btn pixel-btn-wood" type="button">Ulangi</button>
                 </div>
               </div>
             </section>
-
           </aside>
-
         </div>
       </section>
     </main>
   </div>
 
-  <!-- MODAL ENSIKLOPEDIA -->
+  <!-- MODAL KONFIRMASI PRATINJAU BARTER -->
+  <div id="modal-trade-preview" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="preview-modal-title">
+    <div class="modal-box" style="max-width: 500px;">
+      <div class="modal-head">
+        <h2 id="preview-modal-title" class="modal-title">Konfirmasi Barter</h2>
+        <button class="modal-close" type="button" data-close-modal="modal-trade-preview" aria-label="Tutup">X</button>
+      </div>
+      <div class="modal-body">
+        <div id="preview-merchant-name" style="font-family: var(--font-display); font-weight: 900; font-size: 15px;"></div>
+        <p id="preview-exchange-text" style="font-size: 14px; line-height: 1.45;"></p>
+        <div>
+          <div style="font-size: 12px; font-weight: 700; color: var(--wood-dark); margin-bottom: 6px;">Isi Tas Setelah Barter:</div>
+          <div id="preview-after-list" class="preview-after-list"></div>
+        </div>
+        <div id="preview-perish-warn" class="preview-warn" style="display: none;"></div>
+        <div class="modal-footer-actions">
+          <button class="pixel-btn" type="button" data-close-modal="modal-trade-preview">Batal</button>
+          <button id="btn-confirm-trade-modal" class="pixel-btn pixel-btn-gold" type="button">Konfirmasi Barter</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PETUNJUK BERTINGKAT -->
+  <div id="modal-hints" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="hints-modal-title">
+    <div class="modal-box" style="max-width: 560px;">
+      <div class="modal-head">
+        <h2 id="hints-modal-title" class="modal-title">Petunjuk Bertingkat</h2>
+        <button class="modal-close" type="button" data-close-modal="modal-hints" aria-label="Tutup">X</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 13px; color: var(--ink-soft);">Membuka petunjuk tidak menghabiskan giliran. Membuka solusi lengkap mengurangi bonus bintang maksimal menjadi 2.</p>
+        <div id="hints-container" class="tutorial-steps"></div>
+        <div class="modal-footer-actions">
+          <button class="pixel-btn pixel-btn-gold" type="button" data-close-modal="modal-hints">Tutup</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL RIWAYAT TRANSAKSI -->
+  <div id="modal-history" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="history-modal-title">
+    <div class="modal-box" style="max-width: 520px;">
+      <div class="modal-head">
+        <h2 id="history-modal-title" class="modal-title">Riwayat Transaksi</h2>
+        <button class="modal-close" type="button" data-close-modal="modal-history" aria-label="Tutup">X</button>
+      </div>
+      <div class="modal-body">
+        <div id="history-list" class="tutorial-steps"></div>
+        <div class="modal-footer-actions">
+          <button class="pixel-btn pixel-btn-gold" type="button" data-close-modal="modal-history">Tutup</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL MISI SAMPINGAN -->
+  <div id="modal-quest" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="quest-modal-title">
+    <div class="modal-box" style="max-width: 560px;">
+      <div class="modal-head">
+        <h2 id="quest-modal-title" class="modal-title">Misi Sampingan</h2>
+        <button class="modal-close" type="button" data-close-modal="modal-quest" aria-label="Tutup">X</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 12px; color: var(--wood-mid); font-weight: 700;">Opsional · Tidak memakai giliran barter · +1 PKD saat benar</p>
+        <p id="quest-prompt" style="font-size: 15px; font-weight: 700; line-height: 1.45;"></p>
+        <div id="quest-choices" class="quest-choices"></div>
+        <div id="quest-feedback" class="lesson-callout" style="display: none;"></div>
+        <div class="modal-footer-actions">
+          <button id="btn-quest-open-journal" class="pixel-btn" type="button">Baca Jurnal Terkait</button>
+          <button class="pixel-btn pixel-btn-gold" type="button" data-close-modal="modal-quest">Kembali</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL ENSIKLOPEDIA & JURNAL -->
   <div id="modal-encyclopedia" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="ency-modal-title">
     <div class="modal-box">
       <div class="modal-head">
-        <h2 id="ency-modal-title" class="modal-title">Ensiklopedia Barter</h2>
-        <button class="modal-close" type="button" data-close-modal="modal-encyclopedia" aria-label="Tutup Ensiklopedia">X</button>
+        <h2 id="ency-modal-title" class="modal-title">Jurnal &amp; Ensiklopedia Nusantara</h2>
+        <button class="modal-close" type="button" data-close-modal="modal-encyclopedia" aria-label="Tutup">X</button>
       </div>
       <div class="modal-body">
-        <p style="font-size: 13px; color: var(--ink-soft); line-height: 1.45;">
-          Pasar pesisir di sekitar Teluk Tomini sejak dahulu mengandalkan pertukaran langsung antara garam laut, hasil tangkapan segar, kayu bakar, dan perkakas besi tempa.
+        <p style="font-size: 12px; color: var(--ink-soft); line-height: 1.45;">
+          Rasio barter dalam permainan dibuat untuk latihan strategi ekonomi; catatan budaya dan sejarah di bawah mencantumkan sumber rujukan terverifikasi.
         </p>
+        <div class="filter-tabs" role="tablist" aria-label="Filter Ensiklopedia">
+          <button class="pixel-btn pixel-btn-gold" type="button" data-journal-filter="all">Semua</button>
+          <button class="pixel-btn" type="button" data-journal-filter="culture">Budaya &amp; Sejarah</button>
+          <button class="pixel-btn" type="button" data-journal-filter="commodity">Komoditas</button>
+          <button class="pixel-btn" type="button" data-journal-filter="economy">Konsep Ekonomi</button>
+        </div>
         <div id="encyclopedia-grid" class="encyclopedia-grid"></div>
         <div class="modal-footer-actions">
           <button class="pixel-btn pixel-btn-gold" type="button" data-close-modal="modal-encyclopedia">Tutup</button>
@@ -1539,55 +1257,91 @@
     </div>
   </div>
 
-  <!-- MODAL PENGATURAN -->
-  <div id="modal-settings" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
-    <div class="modal-box" style="max-width: 480px;">
+  <!-- MODAL BANGUN DESA & PENCAPAIAN -->
+  <div id="modal-village" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="village-modal-title">
+    <div class="modal-box">
       <div class="modal-head">
-        <h2 id="settings-modal-title" class="modal-title">Pengaturan</h2>
-        <button class="modal-close" type="button" data-close-modal="modal-settings" aria-label="Tutup Pengaturan">X</button>
+        <h2 id="village-modal-title" class="modal-title">Kemajuan Desa &amp; Pencapaian</h2>
+        <button class="modal-close" type="button" data-close-modal="modal-village" aria-label="Tutup">X</button>
       </div>
       <div class="modal-body">
         <div class="settings-row">
           <div>
-            <div class="settings-label-title">Efek Suara</div>
-            <div class="settings-label-sub">Dentingan Web Audio 16-bit dan umpan balik barter</div>
+            <div class="settings-label-title">Poin Kemajuan Desa (PKD)</div>
+            <div class="settings-label-sub">Diperoleh dari menyelesaikan bab perjalanan dan misi sampingan.</div>
+          </div>
+          <div id="village-pkd-count" style="font-family: var(--font-display); font-weight: 900; font-size: 16px;">0 PKD</div>
+        </div>
+        <div id="village-buildings-grid" class="encyclopedia-grid"></div>
+        <div style="font-family: var(--font-display); font-weight: 900; font-size: 14px; margin-top: 6px;">Riwayat Pencapaian</div>
+        <div id="achievements-list" class="tutorial-steps"></div>
+        <div class="modal-footer-actions">
+          <button class="pixel-btn pixel-btn-gold" type="button" data-close-modal="modal-village">Tutup</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PENGATURAN -->
+  <div id="modal-settings" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+    <div class="modal-box" style="max-width: 520px;">
+      <div class="modal-head">
+        <h2 id="settings-modal-title" class="modal-title">Pengaturan</h2>
+        <button class="modal-close" type="button" data-close-modal="modal-settings" aria-label="Tutup">X</button>
+      </div>
+      <div class="modal-body">
+        <div class="settings-row">
+          <div>
+            <div class="settings-label-title">Efek Suara Utama</div>
+            <div class="settings-label-sub">Suara tombol, dentingan barter, dan notifikasi event</div>
           </div>
           <button id="btn-toggle-sound" class="pixel-btn pixel-btn-green" type="button">Aktif</button>
         </div>
         <div class="settings-row">
           <div>
-            <div class="settings-label-title">Suara Latar Pesisir</div>
-            <div class="settings-label-sub">Deburan ombak Teluk Tomini dan keramaian pasar</div>
+            <div class="settings-label-title">Musik Latar Wilayah</div>
+            <div class="settings-label-sub">Melodi pentatonis 16-bit menyesuaikan wilayah</div>
+          </div>
+          <button id="btn-toggle-music" class="pixel-btn pixel-btn-green" type="button">Aktif</button>
+        </div>
+        <div class="settings-row">
+          <div>
+            <div class="settings-label-title">Suara Latar Pasar</div>
+            <div class="settings-label-sub">Ombak Teluk Tomini, angin, dan suasana pasar</div>
           </div>
           <button id="btn-toggle-ambience" class="pixel-btn pixel-btn-green" type="button">Aktif</button>
         </div>
         <div class="settings-row">
           <div>
-            <div class="settings-label-title">Cuaca Pasar</div>
-            <div class="settings-label-sub">Ubah antara Cerah (100%) dan Hujan (efisiensi 75%)</div>
+            <div class="settings-label-title">Volume Audio (<span id="settings-volume-val" class="tabular">65%</span>)</div>
+            <div class="settings-label-sub">Atur kenyaringan seluruh audio permainan</div>
+          </div>
+          <input id="settings-volume" type="range" min="0" max="100" value="65" style="width: 130px;" aria-label="Volume Audio" />
+        </div>
+        <div class="settings-row">
+          <div>
+            <div class="settings-label-title">Animasi &amp; Gerakan</div>
+            <div class="settings-label-sub">Kurangi animasi ombak, hujan, dan partikel di kanvas</div>
+          </div>
+          <button id="btn-toggle-motion" class="pixel-btn pixel-btn-green" type="button">Normal</button>
+        </div>
+        <div class="settings-row">
+          <div>
+            <div class="settings-label-title">Cuaca Bab 1</div>
+            <div class="settings-label-sub">Ubah antara Cerah (100%) dan Hujan (skor 75%)</div>
           </div>
           <button id="btn-toggle-weather-settings" class="pixel-btn" type="button">Cerah</button>
         </div>
         <div class="settings-row">
           <div>
-            <div class="settings-label-title">Panduan Bermain</div>
-            <div class="settings-label-sub">Lihat langkah-langkah cara melakukan barter</div>
+            <div class="settings-label-title">Panduan &amp; Reset</div>
+            <div class="settings-label-sub">Buka panduan, ulangi bab ini, atau hapus seluruh progres</div>
           </div>
-          <button id="btn-open-tutorial-from-settings" class="pixel-btn" type="button">Buka Panduan</button>
-        </div>
-        <div class="settings-row">
-          <div>
-            <div class="settings-label-title">Ulangi Tahap Ini</div>
-            <div class="settings-label-sub">Atur ulang giliran ke 3 dan Garam menjadi x2</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;">
+            <button id="btn-open-tutorial-from-settings" class="pixel-btn" type="button">Panduan</button>
+            <button id="btn-restart-from-settings" class="pixel-btn pixel-btn-wood" type="button">Ulangi Bab</button>
+            <button id="btn-clear-save" class="pixel-btn" type="button">Hapus Data</button>
           </div>
-          <button id="btn-restart-from-settings" class="pixel-btn pixel-btn-wood" type="button">Ulangi</button>
-        </div>
-        <div class="settings-row">
-          <div>
-            <div class="settings-label-title">Hapus Progres Tersimpan</div>
-            <div class="settings-label-sub">Hapus skor dan catatan permainan di LocalStorage</div>
-          </div>
-          <button id="btn-clear-save" class="pixel-btn" type="button">Hapus Data</button>
         </div>
         <div class="modal-footer-actions">
           <button id="btn-back-title" class="pixel-btn" type="button">Layar Judul</button>
@@ -1599,37 +1353,46 @@
 
   <!-- MODAL PANDUAN -->
   <div id="modal-tutorial" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="tutorial-modal-title">
-    <div class="modal-box" style="max-width: 540px;">
+    <div class="modal-box" style="max-width: 560px;">
       <div class="modal-head">
         <h2 id="tutorial-modal-title" class="modal-title">Cara Bermain Barter</h2>
-        <button class="modal-close" type="button" data-close-modal="modal-tutorial" aria-label="Tutup Panduan">X</button>
+        <button class="modal-close" type="button" data-close-modal="modal-tutorial" aria-label="Tutup">X</button>
       </div>
       <div class="modal-body">
         <div class="tutorial-steps">
           <div class="tutorial-step">
             <div class="tutorial-num">1</div>
             <div>
-              <strong>Periksa Ketiga Pedagang</strong>
+              <strong>Periksa Pedagang &amp; Kondisi Pasar</strong>
               <p style="font-size: 13px; color: var(--ink-soft); margin-top: 3px;">
-                Klik salah satu kios di pasar pelabuhan (Nelayan, Penebang Kayu, atau Pandai Besi) untuk melihat barang yang diminta dan ditawarkan.
+                Pilih kios di kanvas atau kartu pedagang di bawahnya. Perhatikan barang yang diminta, stok, dan panel kondisi pasar (kelangkaan atau kapal yang akan tiba).
               </p>
             </div>
           </div>
           <div class="tutorial-step">
             <div class="tutorial-num">2</div>
             <div>
-              <strong>Rencanakan 3 Giliran &amp; Cuaca</strong>
+              <strong>Tinjau Pratinjau Sebelum Mengonfirmasi</strong>
               <p style="font-size: 13px; color: var(--ink-soft); margin-top: 3px;">
-                Kamu memulai dengan <strong>Garam x2</strong> dan <strong>3 giliran</strong>. Setiap transaksi memakai 1 giliran. Saat cuaca <strong>Hujan</strong>, efisiensi skor barter turun menjadi 75%.
+                Menekan <em>Periksa Barter</em> menampilkan isi tas setelah transaksi tanpa memotong giliran. Giliran hanya berkurang 1 setelah kamu menekan <em>Konfirmasi Barter</em>.
               </p>
             </div>
           </div>
           <div class="tutorial-step">
             <div class="tutorial-num">3</div>
             <div>
-              <strong>Rangkai Barter Menuju Pedang Besi</strong>
+              <strong>Waspadai Biaya Peluang &amp; Barang Mudah Rusak</strong>
               <p style="font-size: 13px; color: var(--ink-soft); margin-top: 3px;">
-                Tukarkan barang secara bertahap hingga kamu memiliki kedua bahan yang diminta Pandai Besi, lalu tempa <strong>Pedang Besi</strong>!
+                Tidak semua penawaran perlu diambil! Pada bab tertentu ada barang mudah rusak yang harus segera ditukarkan pada giliran berikutnya.
+              </p>
+            </div>
+          </div>
+          <div class="tutorial-step">
+            <div class="tutorial-num">4</div>
+            <div>
+              <strong>Misi Sampingan &amp; Petunjuk Gratis Giliran</strong>
+              <p style="font-size: 13px; color: var(--ink-soft); margin-top: 3px;">
+                Misi Sampingan, Petunjuk Bertingkat, Riwayat Transaksi, dan Ensiklopedia dapat dibuka kapan saja tanpa menghabiskan giliran.
               </p>
             </div>
           </div>
@@ -1643,42 +1406,51 @@
 
   <!-- MODAL KEMENANGAN -->
   <div id="modal-victory" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="victory-modal-title">
-    <div class="modal-box" style="max-width: 500px;">
+    <div class="modal-box" style="max-width: 560px;">
       <div class="modal-head">
-        <h2 id="victory-modal-title" class="modal-title">Misi Selesai!</h2>
+        <h2 id="victory-modal-title" class="modal-title">Misi Bab Selesai!</h2>
       </div>
       <div class="modal-body">
         <div class="outcome-banner">
-          <div class="inv-icon-box" style="width: 64px; height: 64px;">
-            <canvas data-sprite="sword" data-scale="3.5" width="56" height="56" aria-hidden="true"></canvas>
+          <div class="inv-icon-box" style="width: 60px; height: 60px;">
+            <canvas id="victory-target-sprite" width="52" height="52" aria-hidden="true"></canvas>
           </div>
-          <div style="font-family: var(--font-display); font-size: 19px; font-weight: 900; color: var(--emerald-ink);">
-            Pedang Besi Diperoleh!
-          </div>
-          <p id="victory-summary-desc" style="font-size: 13px; color: var(--ink-soft); max-width: 380px; line-height: 1.45;">
-            Berkat strategi barter yang cermat di Pasar Desa Pesisir, kamu berhasil mengumpulkan hasil tangkapan dan kayu bakar untuk menempa bilah terbaik Pandai Besi.
-          </p>
-          <div id="victory-stars" class="outcome-stars" aria-label="3 Bintang Diraih"></div>
+          <div id="victory-item-title" style="font-family: var(--font-display); font-size: 18px; font-weight: 900; color: var(--emerald-ink);"></div>
+          <p id="victory-summary-desc" style="font-size: 13px; color: var(--ink-soft); line-height: 1.45;"></p>
+          <div id="victory-stars" class="outcome-stars"></div>
         </div>
 
         <div class="outcome-stats">
           <div class="outcome-stat-box">
-            <div id="victory-score" class="outcome-stat-num tabular">1200</div>
+            <div id="victory-score" class="outcome-stat-num tabular">0</div>
             <div class="outcome-stat-lbl">Skor</div>
           </div>
           <div class="outcome-stat-box">
-            <div id="victory-turns-used" class="outcome-stat-num tabular">3 / 3</div>
-            <div class="outcome-stat-lbl">Giliran Terpakai</div>
+            <div id="victory-turns-used" class="outcome-stat-num tabular">0 / 3</div>
+            <div class="outcome-stat-lbl">Giliran</div>
           </div>
           <div class="outcome-stat-box">
-            <div id="victory-best-score" class="outcome-stat-num tabular">1200</div>
+            <div id="victory-best-score" class="outcome-stat-num tabular">0</div>
             <div class="outcome-stat-lbl">Skor Terbaik</div>
+          </div>
+          <div class="outcome-stat-box">
+            <div id="victory-pkd" class="outcome-stat-num tabular">+2 PKD</div>
+            <div class="outcome-stat-lbl">Kemajuan Desa</div>
           </div>
         </div>
 
+        <div id="victory-lesson" class="lesson-callout"></div>
+
+        <div class="victory-history-box">
+          <strong>Catatan Saudagar (Rangkaian Bartermu):</strong>
+          <ol id="victory-history"></ol>
+        </div>
+
         <div class="modal-footer-actions" style="justify-content: center;">
+          <button id="btn-victory-quest" class="pixel-btn" type="button">Misi Sampingan</button>
           <button id="btn-victory-play-again" class="pixel-btn" type="button">Main Lagi</button>
-          <button id="btn-victory-continue" class="pixel-btn pixel-btn-gold" type="button">Lanjut</button>
+          <button id="btn-victory-map" class="pixel-btn pixel-btn-wood" type="button">Peta</button>
+          <button id="btn-victory-next" class="pixel-btn pixel-btn-gold" type="button">Bab Berikutnya</button>
         </div>
       </div>
     </div>
@@ -1695,2460 +1467,21 @@
           <div class="inv-icon-box" style="width: 56px; height: 56px;">
             <canvas data-sprite="hourglass" data-scale="3" width="48" height="48" aria-hidden="true"></canvas>
           </div>
-          <div style="font-family: var(--font-display); font-size: 18px; font-weight: 900; color: var(--crimson);">
-            Misi Belum Selesai
-          </div>
-          <p id="failure-reason" style="font-size: 13px; color: var(--ink-soft); line-height: 1.45;">
-            Pasang sore telah tiba sebelum kamu memperoleh Pedang Besi. Rencanakan urutan bartermu dan coba lagi!
-          </p>
+          <div style="font-family: var(--font-display); font-size: 18px; font-weight: 900; color: var(--crimson);">Misi Belum Selesai</div>
+          <p id="failure-reason" style="font-size: 13px; color: var(--ink-soft); line-height: 1.45;"></p>
         </div>
         <div class="modal-footer-actions" style="justify-content: center;">
+          <button id="btn-failure-hint" class="pixel-btn" type="button">Lihat Petunjuk</button>
           <button id="btn-failure-retry" class="pixel-btn pixel-btn-gold" type="button">Coba Lagi</button>
         </div>
       </div>
     </div>
   </div>
 
-  <script>
-    (function () {
-      "use strict";
-
-      /* =========================================================================
-         1. GAME DATA & SPRITE DEFINITIONS (Embedded Pixel Art + Gorontalo Lore)
-         ========================================================================= */
-      var ITEMS = {
-        salt: {
-          id: "salt",
-          name: "Garam",
-          localName: "Garam Pesisir",
-          origin: "Tambak Garam Tomini",
-          role: "Komoditas Barter Dasar",
-          description: "Garam laut yang dijemur di bawah terik matahari pesisir dan dikemas dalam anyaman daun. Sangat bernilai di desa-desa Gorontalo untuk mengawetkan ikan dan membumbui masakan."
-        },
-        fish: {
-          id: "fish",
-          name: "Ikan Segar",
-          localName: "Ikan Segar Teluk Tomini",
-          origin: "Dermaga Teluk Tomini",
-          role: "Bahan Pangan Barter",
-          description: "Ikan pesisir perak yang baru mendarat saat fajar menggunakan perahu katir tradisional. Menjadi sumber pangan utama bagi para perajin desa."
-        },
-        firewood: {
-          id: "firewood",
-          name: "Kayu Bakar",
-          localName: "Kayu Bakar Kering",
-          origin: "Perbukitan Pesisir",
-          role: "Bahan Bakar Tungku",
-          description: "Ikatan kayu keras yang dibelah rapi oleh penebang bukit. Membakar panas dan stabil untuk menjaga bara tungku pandai besi tetap menyala."
-        },
-        sword: {
-          id: "sword",
-          name: "Pedang Besi",
-          localName: "Pedang Besi Tempa",
-          origin: "Bengkel Pandai Besi Desa",
-          role: "Target Misi",
-          description: "Bilah pedang yang ditempa di atas bara api dan disepuh dengan air pesisir. Siap digunakan untuk pengawalan kapal dagang."
-        }
-      };
-
-      var WEATHER_TYPES = {
-        sunny: {
-          id: "sunny",
-          label: "Cerah",
-          detail: "Cerah (Laut Tenang)",
-          efficiency: 1.0,
-          efficiencyText: "100% (Optimal)"
-        },
-        rainy: {
-          id: "rainy",
-          label: "Hujan",
-          detail: "Hujan (Efisiensi 75%)",
-          efficiency: 0.75,
-          efficiencyText: "75% (Dermaga Basah)"
-        }
-      };
-
-      var RUMORS = [
-        "Pandai Besi hanya akan menyalakan tungkunya jika sudah mendapat Ikan Segar dan Kayu Bakar kering.",
-        "Garam laut dari pasang pagi sangat dicari oleh Nelayan maupun Penebang Kayu.",
-        "Setiap kios pedagang hanya menyimpan 1 unit stok selama berlangsungnya Pasar Desa Pesisir.",
-        "Saat cuaca Hujan, efisiensi skor barter turun menjadi 75%, tetapi seluruh transaksi tetap bisa diselesaikan dalam 3 giliran!"
-      ];
-
-      /* 16x16 Pixel Sprite Matrices */
-      var PALETTE = {
-        ".": null,
-        "K": "#231710", // deep ink
-        "W": "#fff9eb", // warm white
-        "S": "#efe0b9", // sand
-        "B": "#8c5a32", // wood brown
-        "D": "#54321c", // dark brown
-        "L": "#c68b52", // light wood
-        "G": "#d39a2b", // muted gold
-        "Y": "#f4d263", // bright gold
-        "O": "#e07a2c", // forge orange
-        "R": "#b3382c", // crimson
-        "C": "#4ea5bd", // ocean cyan
-        "U": "#235c7a", // deep ocean
-        "I": "#a9b7c2", // iron mid
-        "H": "#dce6ee", // iron highlight
-        "M": "#5d6a75", // iron shadow
-        "E": "#478342", // leaf green
-        "P": "#79b45d", // bright green
-        "F": "#e8b48a", // skin light
-        "T": "#c6865c"  // skin tan
-      };
-
-      var SPRITES = {
-        salt: [
-          "................",
-          "......KKKK......",
-          ".....KWWWWK.....",
-          ".....KSSSSK.....",
-          "......KKKK......",
-          "....KKGGGGKK....",
-          "...KWWWWWWWWK...",
-          "..KWWWWSSWWWWK..",
-          "..KWWWSSSSWWWK..",
-          "..KWWSSSSSSWWK..",
-          "..KWWSSSSSSWWK..",
-          "..KWWWSSSSWWWK..",
-          "...KWWWWWWWWK...",
-          "...KSSSSSSSSK...",
-          "....KKKKKKKK....",
-          "................"
-        ],
-        fish: [
-          "................",
-          "................",
-          "..........KKK...",
-          "........KKCCCK..",
-          "..KK..KKCHHHCK..",
-          ".KCCKKCHHHHCK...",
-          ".KCCCHHHWKHHCK..",
-          "..KCCHHHKKHCK...",
-          "..KCCHHHHHCCK...",
-          ".KCCKKCCCCCK....",
-          ".KCK..KKCCK.....",
-          "..K.....KK......",
-          "................",
-          "................",
-          "................",
-          "................"
-        ],
-        firewood: [
-          "................",
-          ".......KKKK.....",
-          "......KLLLLK....",
-          "....KKDDDDLLK...",
-          "...KBBBBBBDDK...",
-          "..KLLLLBBBBKK...",
-          ".KLLSSKBBBBK....",
-          ".KSSSKBBDDK.....",
-          ".KLLKBBBBKLLK...",
-          "..KKKBBBKLSSSK..",
-          "....KDDKBBLLK...",
-          ".....KKKBBBBK...",
-          "........KKKK....",
-          "................",
-          "................",
-          "................"
-        ],
-        sword: [
-          "................",
-          "............KKK.",
-          "...........KHHK.",
-          "..........KHIIK.",
-          ".........KHIIK..",
-          "........KHIIK...",
-          ".......KHIIK....",
-          "......KHIIK.....",
-          "...KKKHIIK......",
-          "..KGGGHIK.......",
-          "...KGYGK........",
-          "...KBDK.........",
-          "..KBDK..........",
-          ".KGGK...........",
-          ".KKK............",
-          "................"
-        ],
-        sun: [
-          ".......YY.......",
-          "..Y....YY....Y..",
-          "...Y..KKKK..Y...",
-          "....KKYYYYKK....",
-          "...KYYYYYYYYK...",
-          "..KYYGGGGGGYYK..",
-          "YYKYYGYYYYGYYKYY",
-          "YYKYYGYYYYGYYKYY",
-          "..KYYGGGGGGYYK..",
-          "...KYYYYYYYYK...",
-          "....KKYYYYKK....",
-          "...Y..KKKK..Y...",
-          "..Y....YY....Y..",
-          ".......YY.......",
-          "................",
-          "................"
-        ],
-        rain: [
-          "................",
-          ".....KKKKKK.....",
-          "...KKHHHHHHKK...",
-          "..KHHHHHHHHHHK..",
-          ".KHHIIIIIIIIHHK.",
-          ".KMMMMMMMMMMMMK.",
-          "..KKKKKKKKKKKK..",
-          "................",
-          "...CC..CC..CC...",
-          "..CC..CC..CC....",
-          "................",
-          "....CC..CC..CC..",
-          "...CC..CC..CC...",
-          "................",
-          "................",
-          "................"
-        ],
-        hourglass: [
-          "................",
-          "..KKKKKKKKKKKK..",
-          "..KGGGGGGGGGGK..",
-          "...KWWWWWWWWK...",
-          "...KWYYYYYYWK...",
-          "....KWYYYYWK....",
-          ".....KWYYWK.....",
-          "......KKKK......",
-          ".....KWYYWK.....",
-          "....KWWYYWWK....",
-          "...KWWYYYYWWK...",
-          "...KWYYYYYYWK...",
-          "..KGGGGGGGGGGK..",
-          "..KKKKKKKKKKKK..",
-          "................",
-          "................"
-        ],
-        star: [
-          ".......KK.......",
-          "......KYYK......",
-          "......KYYK......",
-          ".KKKKKKYYKKKKKK.",
-          "KYYYYYYYYYYYYYYK",
-          ".KYYYYYYYYYYYYK.",
-          "..KYYYYGGGGYYK..",
-          "...KYYYGGGGYK...",
-          "...KYYYYYYYYK...",
-          "..KYYYYKKYYYYK..",
-          ".KYYYYK..KYYYYK.",
-          ".KYYKK....KKYYK.",
-          ".KKK........KKK.",
-          "................",
-          "................",
-          "................"
-        ],
-        starEmpty: [
-          ".......KK.......",
-          "......KMMK......",
-          "......KMMK......",
-          ".KKKKKKMMKKKKKK.",
-          "KMMMMMMMMMMMMMMK",
-          ".KMMMMMMMMMMMMK.",
-          "..KMMMMMMMMMMK..",
-          "...KMMMMMMMMK...",
-          "...KMMMMMMMMK...",
-          "..KMMMMKKMMMMK..",
-          ".KMMMMK..KMMMMK.",
-          ".KMMKK....KKMMK.",
-          ".KKK........KKK.",
-          "................",
-          "................",
-          "................"
-        ],
-        book: [
-          "................",
-          "..KKKKKKKKKKK...",
-          ".KRRRRRRRRRRWK..",
-          ".KRRRRRRRRRRWK..",
-          ".KRRRRGGGRRRWK..",
-          ".KRRRRGYGRRRWK..",
-          ".KRRRRGGGRRRWK..",
-          ".KRRRRRRRRRRWK..",
-          ".KRRRRRRRRRRWK..",
-          ".KRRRRRRRRRRWK..",
-          ".KDDDDDDDDDDWK..",
-          ".KWWWWWWWWWWWK..",
-          "..KKKKKKKKKKK...",
-          "................",
-          "................",
-          "................"
-        ],
-        gear: [
-          "................",
-          "......KKKK......",
-          "....KKIIIIKK....",
-          "...KIIKKKKIIK...",
-          "..KIIK....KIIK..",
-          ".KIIK..KK..KIIK.",
-          ".KIIK.KMMK.KIIK.",
-          ".KIIK..KK..KIIK.",
-          "..KIIK....KIIK..",
-          "...KIIKKKKIIK...",
-          "....KKIIIIKK....",
-          "......KKKK......",
-          "................",
-          "................",
-          "................",
-          "................"
-        ],
-        scroll: [
-          "................",
-          "....KKKKKKKKK...",
-          "...KSSSSSSSSSK..",
-          "..KSSKKKKKKSSK..",
-          "..KSSSSSSSSSSK..",
-          "..KSSKKKKKSSSK..",
-          "..KSSSSSSSSSSK..",
-          "..KSSKKKKKKSSK..",
-          "..KSSSSSSSSSSK..",
-          "..KGGGGGGGGGGK..",
-          "...KKKKKKKKKK...",
-          "................",
-          "................",
-          "................",
-          "................",
-          "................"
-        ],
-        soundOn: [
-          "................",
-          ".......KK.......",
-          "......KIIK..Y...",
-          "....KKIIIK...Y..",
-          "..KKIIIIIK.Y..Y.",
-          ".KIIIIIIIK..Y.Y.",
-          ".KIIIIIIIK..Y.Y.",
-          ".KIIIIIIIK..Y.Y.",
-          "..KKIIIIIK.Y..Y.",
-          "....KKIIIK...Y..",
-          "......KIIK..Y...",
-          ".......KK.......",
-          "................",
-          "................",
-          "................",
-          "................"
-        ],
-        soundOff: [
-          "................",
-          ".......KK.......",
-          "......KMMK.R..R.",
-          "....KKMMMK..RR..",
-          "..KKMMMMMK..RR..",
-          ".KMMMMMMMK.R..R.",
-          ".KMMMMMMMK......",
-          ".KMMMMMMMK.R..R.",
-          "..KKMMMMMK..RR..",
-          "....KKMMMK..RR..",
-          "......KMMK.R..R.",
-          ".......KK.......",
-          "................",
-          "................",
-          "................",
-          "................"
-        ],
-        fisherman: [
-          "......KKKK......",
-          "....KKGGGGKK....",
-          "...KGGGGGGGGK...",
-          "..KKKKKKKKKKKK..",
-          "...KFFFFFFFFK...",
-          "...KFKFFFFKFK...",
-          "...KFFFFFFFFK...",
-          "....KTTTTTTK....",
-          "...KKCCCCCCKK...",
-          "..KCCCCCCCCCCK..",
-          "..KCCUUUUUUCCK..",
-          "..KTTCCCCCCCTK..",
-          "...KKDDDDDDKK...",
-          "...KDDK..KDDK...",
-          "...KKK....KKK...",
-          "................"
-        ],
-        woodcutter: [
-          ".....KKKKKK.....",
-          "....KEEEEEEK....",
-          "...KEEEEEEEEK...",
-          "...KKKKKKKKKK...",
-          "...KTTTTTTTTK...",
-          "...KTKTTTTKTK...",
-          "...KTTTTTTTTK...",
-          "....KDDDDDDK....",
-          "..KKBBBBBBBBKK..",
-          ".KBBBBGGGGGBBBK.",
-          ".KBBDDDDDDDDBBK.",
-          ".KTTBBBBBBBBTTK.",
-          "...KKDDDDDDKK...",
-          "...KDDK..KDDK...",
-          "...KKK....KKK...",
-          "................"
-        ],
-        blacksmith: [
-          ".....KKKKKK.....",
-          "....KDDDDDDK....",
-          "...KRRRRRRRRK...",
-          "...KKKKKKKKKK...",
-          "...KTTTTTTTTK...",
-          "...KTKTTTTKTK...",
-          "...KTTTTTTTTK...",
-          "....KDDDDDDK....",
-          "..KKMMMMMMMMKK..",
-          ".KMMDDDDDDDDMMK.",
-          ".KMMDDDDDDDDMMK.",
-          ".KTTMMMMMMMMTTK.",
-          "...KKDDDDDDKK...",
-          "...KDDK..KDDK...",
-          "...KKK....KKK...",
-          "................"
-        ],
-        kaani: [
-          ".....KKKKKK.....",
-          "....KGGGGGGK....",
-          "...KRRRRRRRRK...",
-          "...KKKKKKKKKK...",
-          "...KFFFFFFFFK...",
-          "...KFKFFFFKFK...",
-          "...KFFFFFFFFK...",
-          "....KTTTTTTK....",
-          "..KKYYYYYYYYKK..",
-          ".KYYCCCCCCCCYYK.",
-          ".KYYCCCCCCCCYYK.",
-          ".KFFYYYYYYYYFFK.",
-          "...KKUUUUUUKK...",
-          "...KUUK..KUUK...",
-          "...KKK....KKK...",
-          "................"
-        ]
-      };
-
-      function drawSpriteOnCanvas(canvas, spriteKey, customScale) {
-        if (!canvas) return;
-        var matrix = SPRITES[spriteKey];
-        if (!matrix) return;
-        var ctx = canvas.getContext("2d");
-        ctx.imageSmoothingEnabled = false;
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        var scale = customScale || Math.floor(Math.min(canvas.width, canvas.height) / 16);
-        var ox = Math.floor((canvas.width - 16 * scale) / 2);
-        var oy = Math.floor((canvas.height - 16 * scale) / 2);
-        for (var y = 0; y < matrix.length; y++) {
-          var row = matrix[y];
-          for (var x = 0; x < row.length; x++) {
-            var color = PALETTE[row[x]];
-            if (color) {
-              ctx.fillStyle = color;
-              ctx.fillRect(ox + x * scale, oy + y * scale, scale, scale);
-            }
-          }
-        }
-      }
-
-      function renderAllStaticSprites() {
-        var nodes = document.querySelectorAll("canvas[data-sprite]");
-        for (var i = 0; i < nodes.length; i++) {
-          var el = nodes[i];
-          var key = el.getAttribute("data-sprite");
-          var scale = parseFloat(el.getAttribute("data-scale")) || 2;
-          drawSpriteOnCanvas(el, key, scale);
-        }
-        drawSpriteOnCanvas(document.getElementById("companion-canvas"), "kaani", 3);
-      }
-
-      /* =========================================================================
-         2. AUDIO FX (Procedural Web Audio 16-bit Chimes — Zero External Files)
-         ========================================================================= */
-      var AudioFX = (function () {
-        var ctx = null;
-        var enabled = true;
-        var ambienceEnabled = true;
-        var ambienceStarted = false;
-        var currentScreen = "title";
-        var currentWeather = "sunny";
-
-        var masterGain = null;
-        var ambienceBus = null;
-        var waveGainNode = null;
-        var rainGainNode = null;
-        var chatterTimer = null;
-
-        function ensureCtx() {
-          if (!enabled) return null;
-          if (!ctx) {
-            var AudioContext = window.AudioContext || window.webkitAudioContext;
-            if (AudioContext) {
-              ctx = new AudioContext();
-            }
-          }
-          if (!ctx) return null;
-          if (!masterGain && typeof ctx.createGain === "function") {
-            masterGain = ctx.createGain();
-            masterGain.gain.setValueAtTime(enabled ? 1 : 0, ctx.currentTime);
-            masterGain.connect(ctx.destination);
-          }
-          if (ctx.state === "suspended" && typeof ctx.resume === "function") {
-            ctx.resume().catch(function () {});
-          }
-          return ctx;
-        }
-
-        function createLoopNoiseBuffer(ac, seconds, smoothFactor) {
-          var sampleRate = ac.sampleRate || 44100;
-          var length = Math.floor(sampleRate * seconds);
-          var buffer = ac.createBuffer(1, length, sampleRate);
-          var data = buffer.getChannelData(0);
-          var lastOut = 0;
-          for (var i = 0; i < length; i++) {
-            var white = Math.random() * 2 - 1;
-            lastOut = (lastOut + smoothFactor * white) / (1 + smoothFactor);
-            data[i] = lastOut * 2.4;
-          }
-          // Crossfade edges so buffer loops seamlessly without clicks
-          var fadeLen = Math.min(2048, Math.floor(length * 0.08));
-          for (var f = 0; f < fadeLen; f++) {
-            var t = f / fadeLen;
-            var tailIdx = length - fadeLen + f;
-            data[f] = data[f] * t + data[tailIdx] * (1 - t);
-          }
-          return buffer;
-        }
-
-        function syncAmbienceLevels() {
-          if (!ctx || !ambienceBus || !waveGainNode || !rainGainNode) return;
-          var now = ctx.currentTime;
-          var active = enabled && ambienceEnabled && !document.hidden;
-          ambienceBus.gain.setTargetAtTime(active ? 1.0 : 0.0001, now, 0.15);
-          waveGainNode.gain.setTargetAtTime(currentWeather === "rainy" ? 0.045 : 0.036, now, 0.35);
-          rainGainNode.gain.setTargetAtTime(currentWeather === "rainy" ? 0.028 : 0.0001, now, 0.35);
-        }
-
-        function scheduleMarketplaceChatter() {
-          if (chatterTimer) {
-            window.clearTimeout(chatterTimer);
-          }
-          var nextDelay = 650 + Math.floor(Math.random() * 1150);
-          chatterTimer = window.setTimeout(function () {
-            if (enabled && ambienceEnabled && currentScreen === "playing" && !document.hidden) {
-              playChatterBurst();
-            }
-            scheduleMarketplaceChatter();
-          }, nextDelay);
-        }
-
-        function playChatterBurst() {
-          var ac = ensureCtx();
-          if (!ac || !ambienceBus || typeof ac.createBiquadFilter !== "function") return;
-          var now = ac.currentTime;
-          var roll = Math.random();
-
-          // Optional stereo pan across the 3 market stalls
-          var dest = ambienceBus;
-          if (typeof ac.createStereoPanner === "function") {
-            var panner = ac.createStereoPanner();
-            panner.pan.setValueAtTime((Math.random() * 1.4) - 0.7, now);
-            panner.connect(ambienceBus);
-            dest = panner;
-          }
-
-          if (roll < 0.72) {
-            // 16-bit village market chatter: 2 to 4 soft speech-like syllables
-            var syllables = 2 + Math.floor(Math.random() * 3);
-            var basePitch = 185 + Math.random() * 170;
-            for (var i = 0; i < syllables; i++) {
-              var t0 = now + i * (0.065 + Math.random() * 0.035);
-              var dur = 0.045 + Math.random() * 0.035;
-              var osc = ac.createOscillator();
-              var filter = ac.createBiquadFilter();
-              var g = ac.createGain();
-
-              osc.type = Math.random() > 0.4 ? "triangle" : "square";
-              var pitch = basePitch * (0.9 + Math.random() * 0.25);
-              osc.frequency.setValueAtTime(pitch, t0);
-              osc.frequency.linearRampToValueAtTime(pitch * (0.92 + Math.random() * 0.16), t0 + dur);
-
-              filter.type = "bandpass";
-              filter.frequency.setValueAtTime(650 + Math.random() * 450, t0);
-              filter.Q.setValueAtTime(2.2, t0);
-
-              g.gain.setValueAtTime(0.0001, t0);
-              g.gain.linearRampToValueAtTime(0.011, t0 + 0.01);
-              g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-
-              osc.connect(filter);
-              filter.connect(g);
-              g.connect(dest);
-              osc.start(t0);
-              osc.stop(t0 + dur + 0.015);
-            }
-          } else if (roll < 0.9) {
-            // Distant blacksmith anvil clink or wooden stall knock
-            var clink = ac.createOscillator();
-            var cg = ac.createGain();
-            clink.type = "triangle";
-            var cFreq = Math.random() > 0.5 ? 1120 : 420;
-            clink.frequency.setValueAtTime(cFreq, now);
-            clink.frequency.exponentialRampToValueAtTime(cFreq * 0.85, now + 0.09);
-            cg.gain.setValueAtTime(0.009, now);
-            cg.gain.exponentialRampToValueAtTime(0.0001, now + 0.11);
-            clink.connect(cg);
-            cg.connect(dest);
-            clink.start(now);
-            clink.stop(now + 0.12);
-          } else if (currentWeather !== "rainy") {
-            // Distant Tomini Bay coastal seabird chirp
-            var gull = ac.createOscillator();
-            var gg = ac.createGain();
-            gull.type = "sine";
-            gull.frequency.setValueAtTime(1480, now);
-            gull.frequency.exponentialRampToValueAtTime(1920, now + 0.08);
-            gull.frequency.exponentialRampToValueAtTime(1320, now + 0.18);
-            gg.gain.setValueAtTime(0.0001, now);
-            gg.gain.linearRampToValueAtTime(0.008, now + 0.03);
-            gg.gain.exponentialRampToValueAtTime(0.0001, now + 0.2);
-            gull.connect(gg);
-            gg.connect(dest);
-            gull.start(now);
-            gull.stop(now + 0.22);
-          }
-        }
-
-        function startAmbience() {
-          var ac = ensureCtx();
-          if (!ac || typeof ac.createBuffer !== "function") return;
-          if (ambienceStarted) {
-            syncAmbienceLevels();
-            return;
-          }
-          ambienceStarted = true;
-
-          ambienceBus = ac.createGain();
-          ambienceBus.gain.setValueAtTime(enabled && ambienceEnabled ? 1.0 : 0.0001, ac.currentTime);
-          ambienceBus.connect(masterGain);
-
-          // 1. Looping Coastal Waves (Filtered Noise + Slow Swell LFO)
-          var waveBuffer = createLoopNoiseBuffer(ac, 4.0, 0.06);
-          var waveSource = ac.createBufferSource();
-          waveSource.buffer = waveBuffer;
-          waveSource.loop = true;
-
-          var waveFilter = ac.createBiquadFilter();
-          waveFilter.type = "lowpass";
-          waveFilter.frequency.setValueAtTime(420, ac.currentTime);
-          waveFilter.Q.setValueAtTime(0.7, ac.currentTime);
-
-          waveGainNode = ac.createGain();
-          waveGainNode.gain.setValueAtTime(0.036, ac.currentTime);
-
-          var swellLfo = ac.createOscillator();
-          swellLfo.type = "sine";
-          swellLfo.frequency.setValueAtTime(0.14, ac.currentTime); // ~7s wave cycle
-          var lfoFilterDepth = ac.createGain();
-          lfoFilterDepth.gain.setValueAtTime(240, ac.currentTime);
-          swellLfo.connect(lfoFilterDepth);
-          lfoFilterDepth.connect(waveFilter.frequency);
-
-          waveSource.connect(waveFilter);
-          waveFilter.connect(waveGainNode);
-          waveGainNode.connect(ambienceBus);
-          waveSource.start(0);
-          swellLfo.start(0);
-
-          // 2. Gentle Rain Layer (activated during Rainy weather)
-          var rainBuffer = createLoopNoiseBuffer(ac, 3.0, 0.45);
-          var rainSource = ac.createBufferSource();
-          rainSource.buffer = rainBuffer;
-          rainSource.loop = true;
-
-          var rainFilter = ac.createBiquadFilter();
-          rainFilter.type = "bandpass";
-          rainFilter.frequency.setValueAtTime(1750, ac.currentTime);
-          rainFilter.Q.setValueAtTime(0.8, ac.currentTime);
-
-          rainGainNode = ac.createGain();
-          rainGainNode.gain.setValueAtTime(0.0001, ac.currentTime);
-
-          rainSource.connect(rainFilter);
-          rainFilter.connect(rainGainNode);
-          rainGainNode.connect(ambienceBus);
-          rainSource.start(0);
-
-          // 3. Marketplace Chatter Loop
-          scheduleMarketplaceChatter();
-          syncAmbienceLevels();
-        }
-
-        function tone(freq, duration, type, delay, vol) {
-          var ac = ensureCtx();
-          if (!ac) return;
-          var start = ac.currentTime + (delay || 0);
-          var osc = ac.createOscillator();
-          var gain = ac.createGain();
-          osc.type = type || "square";
-          osc.frequency.setValueAtTime(freq, start);
-          gain.gain.setValueAtTime(vol || 0.06, start);
-          gain.gain.exponentialRampToValueAtTime(0.001, start + duration);
-          osc.connect(gain);
-          gain.connect(masterGain || ac.destination);
-          osc.start(start);
-          osc.stop(start + duration + 0.02);
-        }
-
-        if (typeof document !== "undefined" && typeof document.addEventListener === "function") {
-          document.addEventListener("visibilitychange", function () {
-            syncAmbienceLevels();
-          });
-        }
-
-        return {
-          setEnabled: function (val) {
-            enabled = !!val;
-            if (ctx && masterGain) {
-              masterGain.gain.setTargetAtTime(enabled ? 1.0 : 0.0001, ctx.currentTime, 0.05);
-            }
-            if (enabled && !ambienceStarted && currentScreen === "playing") {
-              startAmbience();
-            }
-            syncAmbienceLevels();
-          },
-          isEnabled: function () {
-            return enabled;
-          },
-          setAmbienceEnabled: function (val) {
-            ambienceEnabled = !!val;
-            if (ambienceEnabled && enabled && !ambienceStarted && currentScreen === "playing") {
-              startAmbience();
-            }
-            syncAmbienceLevels();
-          },
-          isAmbienceEnabled: function () {
-            return ambienceEnabled;
-          },
-          updateContext: function (screen, weather, fromUserGesture) {
-            if (screen) currentScreen = screen;
-            if (weather) currentWeather = weather;
-            if (fromUserGesture && enabled && ambienceEnabled) {
-              startAmbience();
-            } else {
-              syncAmbienceLevels();
-            }
-          },
-          playSelect: function () {
-            tone(523.25, 0.07, "triangle", 0, 0.06);
-          },
-          playTrade: function () {
-            tone(523.25, 0.08, "square", 0, 0.05);
-            tone(659.25, 0.08, "square", 0.07, 0.05);
-            tone(783.99, 0.14, "square", 0.14, 0.06);
-          },
-          playError: function () {
-            tone(196, 0.12, "sawtooth", 0, 0.05);
-            tone(164.8, 0.15, "sawtooth", 0.1, 0.05);
-          },
-          playVictory: function () {
-            tone(523.25, 0.1, "square", 0, 0.06);
-            tone(659.25, 0.1, "square", 0.1, 0.06);
-            tone(783.99, 0.1, "square", 0.2, 0.06);
-            tone(1046.5, 0.32, "square", 0.3, 0.07);
-          },
-          playDefeat: function () {
-            tone(392, 0.16, "triangle", 0, 0.06);
-            tone(349.2, 0.16, "triangle", 0.16, 0.06);
-            tone(293.7, 0.3, "triangle", 0.32, 0.06);
-          }
-        };
-      })();
-
-      /* =========================================================================
-         3. SaveManager — LocalStorage Persistence
-         ========================================================================= */
-      var SaveManager = (function () {
-        var STORAGE_KEY = "ancient_merchant_gorontalo_save_v1";
-
-        function defaultData() {
-          return {
-            soundEnabled: true,
-            ambienceEnabled: true,
-            tutorialSeen: false,
-            bestScore: 0,
-            bestStars: 0,
-            completedLevels: [],
-            activeRun: null
-          };
-        }
-
-        function load() {
-          try {
-            var raw = window.localStorage.getItem(STORAGE_KEY);
-            if (!raw) return defaultData();
-            var parsed = JSON.parse(raw);
-            var base = defaultData();
-            for (var k in parsed) {
-              if (Object.prototype.hasOwnProperty.call(parsed, k)) {
-                base[k] = parsed[k];
-              }
-            }
-            return base;
-          } catch (e) {
-            return defaultData();
-          }
-        }
-
-        function save(data) {
-          try {
-            window.localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-          } catch (e) {
-            // Safe fallback when storage is unavailable
-          }
-        }
-
-        function clear() {
-          try {
-            window.localStorage.removeItem(STORAGE_KEY);
-          } catch (e) {
-            // Safe fallback
-          }
-        }
-
-        return {
-          load: load,
-          save: save,
-          clear: clear
-        };
-      })();
-
-      /* =========================================================================
-         4. LevelManager — Level 1 Definition & Merchant Setup
-         ========================================================================= */
-      var LevelManager = (function () {
-        var LEVEL_1 = {
-          id: 1,
-          title: "Pasar Desa Pesisir",
-          weather: "sunny",
-          maxTurns: 3,
-          targetItem: "sword",
-          targetQty: 1,
-          startingInventory: {
-            salt: 2,
-            fish: 0,
-            firewood: 0,
-            sword: 0
-          },
-          merchants: [
-            {
-              id: "fisherman",
-              name: "Nelayan",
-              role: "Nelayan Teluk Tomini",
-              sprite: "fisherman",
-              boothX: 30,
-              boothY: 94,
-              boothW: 118,
-              boothH: 102,
-              requires: [{ item: "salt", qty: 1 }],
-              gives: [{ item: "fish", qty: 1 }],
-              maxStock: 1,
-              greeting: "Pasang pagi membawa ikan perak! Tukar 1 kantong garam laut dan tangkapan segar ini menjadi milikmu."
-            },
-            {
-              id: "woodcutter",
-              name: "Penebang Kayu",
-              role: "Penebang Kayu Pesisir",
-              sprite: "woodcutter",
-              boothX: 181,
-              boothY: 92,
-              boothW: 118,
-              boothH: 104,
-              requires: [{ item: "salt", qty: 1 }],
-              gives: [{ item: "firewood", qty: 1 }],
-              maxStock: 1,
-              greeting: "Aku membelah kayu keras kering saat matahari terbit. Beri aku 1 Garam untuk pengawet dan bawa kayu bakar ini!"
-            },
-            {
-              id: "blacksmith",
-              name: "Pandai Besi",
-              role: "Pandai Besi Desa",
-              sprite: "blacksmith",
-              boothX: 332,
-              boothY: 88,
-              boothW: 122,
-              boothH: 108,
-              requires: [
-                { item: "fish", qty: 1 },
-                { item: "firewood", qty: 1 }
-              ],
-              gives: [{ item: "sword", qty: 1 }],
-              maxStock: 1,
-              greeting: "Paronku sudah siap, pengelana! Bawakan 1 Ikan Segar dan 1 Kayu Bakar untuk tungku—lalu akan kutempa Pedang Besi untukmu."
-            }
-          ]
-        };
-
-        return {
-          getLevelConfig: function () {
-            // Deep clone to ensure clean reset
-            return JSON.parse(JSON.stringify(LEVEL_1));
-          }
-        };
-      })();
-
-      /* =========================================================================
-         5. InventoryManager — Strict Non-Negative Item State
-         ========================================================================= */
-      var InventoryManager = (function () {
-        var items = { salt: 0, fish: 0, firewood: 0, sword: 0 };
-
-        return {
-          init: function (initial) {
-            items = {
-              salt: Math.max(0, (initial && initial.salt) || 0),
-              fish: Math.max(0, (initial && initial.fish) || 0),
-              firewood: Math.max(0, (initial && initial.firewood) || 0),
-              sword: Math.max(0, (initial && initial.sword) || 0)
-            };
-          },
-          getAll: function () {
-            return {
-              salt: items.salt,
-              fish: items.fish,
-              firewood: items.firewood,
-              sword: items.sword
-            };
-          },
-          getCount: function (itemId) {
-            return items[itemId] || 0;
-          },
-          hasAll: function (requirements) {
-            if (!Array.isArray(requirements)) return false;
-            for (var i = 0; i < requirements.length; i++) {
-              var req = requirements[i];
-              if ((items[req.item] || 0) < req.qty || req.qty < 0) {
-                return false;
-              }
-            }
-            return true;
-          },
-          applyExchange: function (requires, gives) {
-            if (!this.hasAll(requires)) {
-              return false;
-            }
-            // Validate no negative outcome
-            for (var i = 0; i < requires.length; i++) {
-              if (items[requires[i].item] - requires[i].qty < 0) {
-                return false;
-              }
-            }
-            for (var j = 0; j < requires.length; j++) {
-              items[requires[j].item] -= requires[j].qty;
-            }
-            for (var k = 0; k < gives.length; k++) {
-              items[gives[k].item] = (items[gives[k].item] || 0) + gives[k].qty;
-            }
-            return true;
-          },
-          totalCount: function () {
-            return items.salt + items.fish + items.firewood + items.sword;
-          }
-        };
-      })();
-
-      /* =========================================================================
-         6. TradeManager — Validation, Duplicate Prevention & Execution
-         ========================================================================= */
-      var TradeManager = (function () {
-        var isLocked = false;
-
-        return {
-          canTrade: function (merchant, turnsRemaining) {
-            if (!merchant) {
-              return { valid: false, reason: "Pilih kios pedagang di pasar terlebih dahulu." };
-            }
-            if (isLocked) {
-              return { valid: false, reason: "Sedang memproses barter..." };
-            }
-            if (turnsRemaining <= 0) {
-              return { valid: false, reason: "Giliran sudah habis." };
-            }
-            if (merchant.stock <= 0) {
-              return { valid: false, reason: "Stok " + merchant.name + " sudah habis." };
-            }
-            if (!InventoryManager.hasAll(merchant.requires)) {
-              var missing = [];
-              for (var i = 0; i < merchant.requires.length; i++) {
-                var r = merchant.requires[i];
-                var have = InventoryManager.getCount(r.item);
-                if (have < r.qty) {
-                  missing.push((r.qty - have) + " " + ITEMS[r.item].name);
-                }
-              }
-              return { valid: false, reason: "Kurang: " + missing.join(" + ") + "." };
-            }
-            return { valid: true, reason: "Siap bertransaksi dengan " + merchant.name + "." };
-          },
-          hasAnyValidTrade: function (merchants, turnsRemaining) {
-            if (turnsRemaining <= 0) return false;
-            for (var i = 0; i < merchants.length; i++) {
-              var m = merchants[i];
-              if (m.stock > 0 && InventoryManager.hasAll(m.requires)) {
-                return true;
-              }
-            }
-            return false;
-          },
-          executeTrade: function (merchant, turnsRemaining, onSuccess, onUnlock) {
-            var check = this.canTrade(merchant, turnsRemaining);
-            if (!check.valid) {
-              return { ok: false, message: check.reason };
-            }
-            isLocked = true;
-            var applied = InventoryManager.applyExchange(merchant.requires, merchant.gives);
-            if (!applied) {
-              isLocked = false;
-              return { ok: false, message: "Transaksi tidak valid dicegah." };
-            }
-            merchant.stock = Math.max(0, merchant.stock - 1);
-            if (typeof onSuccess === "function") {
-              onSuccess(merchant);
-            }
-            window.setTimeout(function () {
-              isLocked = false;
-              if (typeof onUnlock === "function") {
-                onUnlock();
-              }
-            }, 340);
-            return { ok: true, message: "Barter berhasil!" };
-          },
-          resetLock: function () {
-            isLocked = false;
-          }
-        };
-      })();
-
-      /* =========================================================================
-         7. MarketSceneRenderer — 16-Bit Pixel-Art Marketplace & Title Canvas
-         ========================================================================= */
-      var MarketSceneRenderer = (function () {
-        var marketCanvas = null;
-        var titleCanvas = null;
-        var mCtx = null;
-        var tCtx = null;
-        var animTime = 0;
-        var lastTs = 0;
-        var particles = [];
-        var embers = [];
-        var raindrops = [];
-        var splashes = [];
-        var seagulls = [];
-        var seagullSpawnTimer = 1.2;
-
-        for (var e = 0; e < 14; e++) {
-          embers.push({
-            x: 416 + (e % 5) * 3,
-            y: 118 - (e * 3) % 24,
-            speed: 8 + (e % 4) * 4,
-            phase: e * 0.7
-          });
-        }
-
-        for (var r = 0; r < 85; r++) {
-          raindrops.push({
-            x: (r * 37) % 480,
-            y: (r * 23) % 210,
-            speed: 135 + (r % 5) * 20,
-            len: 5 + (r % 3) * 2
-          });
-        }
-
-        function spawnTradeBurst(merchant) {
-          var cx = merchant.boothX + Math.floor(merchant.boothW / 2);
-          var cy = merchant.boothY + 26;
-          for (var i = 0; i < 16; i++) {
-            var angle = (Math.PI * 2 * i) / 16;
-            particles.push({
-              x: cx,
-              y: cy,
-              vx: Math.cos(angle) * (18 + (i % 3) * 10),
-              vy: Math.sin(angle) * (14 + (i % 2) * 8) - 20,
-              life: 0.75,
-              maxLife: 0.75,
-              color: i % 2 === 0 ? "#f4d263" : "#fff9eb"
-            });
-          }
-        }
-
-        function drawPixelPalm(ctx, baseX, baseY, swayOffset) {
-          // Trunk
-          for (var seg = 0; seg < 10; seg++) {
-            var tx = baseX + Math.floor(Math.sin(seg * 0.25) * 3 + (seg > 6 ? swayOffset * 0.4 : 0));
-            var ty = baseY - seg * 5;
-            ctx.fillStyle = seg % 2 === 0 ? "#6b4226" : "#80502f";
-            ctx.fillRect(tx, ty, 5, 5);
-            ctx.fillStyle = "#231710";
-            ctx.fillRect(tx - 1, ty, 1, 5);
-            ctx.fillRect(tx + 5, ty, 1, 5);
-          }
-          var topX = baseX + 2 + Math.floor(swayOffset * 0.6);
-          var topY = baseY - 50;
-          // Coconuts
-          ctx.fillStyle = "#4a2c18";
-          ctx.fillRect(topX - 2, topY + 3, 3, 3);
-          ctx.fillRect(topX + 2, topY + 4, 3, 3);
-          // Fronds
-          var fronds = [
-            [-18, 4], [-14, -4], [-4, -9], [8, -8], [16, -2], [18, 6]
-          ];
-          for (var f = 0; f < fronds.length; f++) {
-            var fx = fronds[f][0];
-            var fy = fronds[f][1];
-            var steps = 6;
-            for (var s = 1; s <= steps; s++) {
-              var px = topX + Math.floor((fx * s) / steps);
-              var py = topY + Math.floor((fy * s) / steps + (s * s) * 0.14);
-              ctx.fillStyle = s % 2 === 0 ? "#478342" : "#6ca653";
-              ctx.fillRect(px - 2, py - 1, 4, 3);
-            }
-          }
-        }
-
-        function drawPerahuBoat(ctx, x, y, bob) {
-          var by = Math.floor(y + bob);
-          // Hull
-          ctx.fillStyle = "#231710";
-          ctx.fillRect(x - 1, by + 4, 34, 6);
-          ctx.fillStyle = "#8c5a32";
-          ctx.fillRect(x, by + 4, 32, 5);
-          ctx.fillStyle = "#d39a2b";
-          ctx.fillRect(x + 2, by + 5, 28, 2);
-          // Outrigger & Mast
-          ctx.fillStyle = "#4a2c18";
-          ctx.fillRect(x + 15, by - 14, 2, 18);
-          // Triangular sail
-          ctx.fillStyle = "#fff6dc";
-          for (var row = 0; row < 12; row++) {
-            ctx.fillRect(x + 17, by - 13 + row, Math.max(1, 12 - row), 1);
-          }
-          ctx.fillStyle = "#b3382c";
-          ctx.fillRect(x + 17, by - 13, 12, 2);
-        }
-
-        function drawDulohupaHouse(ctx, x, y, w, h) {
-          // Stilts
-          ctx.fillStyle = "#4a2c18";
-          ctx.fillRect(x + 4, y + h - 8, 4, 10);
-          ctx.fillRect(x + w - 8, y + h - 8, 4, 10);
-          // Wooden walls
-          ctx.fillStyle = "#231710";
-          ctx.fillRect(x - 1, y - 1, w + 2, h - 6);
-          ctx.fillStyle = "#a36c40";
-          ctx.fillRect(x, y, w, h - 8);
-          ctx.fillStyle = "#7a4c2a";
-          ctx.fillRect(x, y + 10, w, 2);
-          // Window & Door
-          ctx.fillStyle = "#352014";
-          ctx.fillRect(x + 8, y + 6, 8, 8);
-          ctx.fillStyle = "#f4d263";
-          ctx.fillRect(x + 10, y + 8, 4, 4);
-          // Pitched thatch/terracotta roof
-          for (var r = 0; r < 14; r++) {
-            ctx.fillStyle = r % 3 === 0 ? "#8a3622" : "#a8482e";
-            ctx.fillRect(x - 6 + r, y - 14 + r, w + 12 - r * 2, 2);
-          }
-          ctx.fillStyle = "#d39a2b";
-          ctx.fillRect(x + Math.floor(w / 2) - 2, y - 16, 4, 3);
-        }
-
-        function drawBackdropScene(ctx, width, height, t, isRainy) {
-          // 1. Sky (Cerah vs Mendung Hujan)
-          ctx.fillStyle = isRainy ? "#4e7185" : "#88cfe0";
-          ctx.fillRect(0, 0, width, 46);
-          ctx.fillStyle = isRainy ? "#65889c" : "#a8dfec";
-          ctx.fillRect(0, 46, width, 24);
-
-          if (!isRainy) {
-            // Sun
-            ctx.fillStyle = "#f4d263";
-            ctx.fillRect(416, 12, 18, 18);
-            ctx.fillStyle = "#fff6dc";
-            ctx.fillRect(420, 16, 10, 10);
-          }
-
-          // Drifting pixel clouds
-          var cloudSpeed = isRainy ? 10 : 6;
-          var c1 = Math.floor((t * cloudSpeed) % (width + 60)) - 50;
-          var c2 = Math.floor((t * (cloudSpeed * 0.7) + 220) % (width + 60)) - 50;
-          ctx.fillStyle = isRainy ? "#8fa2ad" : "#fff9eb";
-          ctx.fillRect(c1, 14, 38, 10);
-          ctx.fillRect(c1 + 6, 10, 24, 6);
-          ctx.fillRect(c2, 24, 32, 8);
-          ctx.fillRect(c2 + 5, 20, 18, 5);
-          if (isRainy) {
-            var c3 = Math.floor((t * 8 + 110) % (width + 60)) - 50;
-            ctx.fillStyle = "#7a8f9b";
-            ctx.fillRect(c3, 18, 42, 9);
-            ctx.fillRect(c3 + 8, 13, 24, 6);
-          }
-
-          // Distant Gorontalo emerald hills
-          ctx.fillStyle = isRainy ? "#2f5b44" : "#3f7a52";
-          for (var hx = 0; hx < width; hx += 4) {
-            var hh = 14 + Math.floor(Math.sin(hx * 0.025) * 6 + Math.cos(hx * 0.05) * 4);
-            ctx.fillRect(hx, 64 - hh, 4, hh);
-          }
-
-          // 2. Tomini Bay Ocean
-          ctx.fillStyle = isRainy ? "#18465e" : "#1d5e7d";
-          ctx.fillRect(0, 64, width, 28);
-          ctx.fillStyle = isRainy ? "#245d78" : "#2b7fa1";
-          ctx.fillRect(0, 74, width, 18);
-
-          // Sparkling / Choppy waves
-          var waveShift = Math.floor(t * (isRainy ? 16 : 10));
-          ctx.fillStyle = isRainy ? "#6ca4b5" : "#8ad4df";
-          for (var wx = 0; wx < width; wx += 24) {
-            var px = (wx + waveShift) % width;
-            ctx.fillRect(px, 68, 8, 2);
-            ctx.fillRect((px + 12) % width, 80, 10, 2);
-          }
-
-          // Fishing Perahu boats
-          var boatAmp = isRainy ? 2.4 : 1.5;
-          drawPerahuBoat(ctx, 56, 62, Math.sin(t * 2.4) * boatAmp);
-          drawPerahuBoat(ctx, 310, 60, Math.cos(t * 2.1) * boatAmp);
-
-          // Wooden Harbor Pier on Left
-          ctx.fillStyle = "#4a2c18";
-          ctx.fillRect(10, 82, 92, 6);
-          ctx.fillStyle = "#8c5a32";
-          ctx.fillRect(12, 80, 88, 4);
-          for (var p = 18; p <= 90; p += 18) {
-            ctx.fillStyle = "#3a2112";
-            ctx.fillRect(p, 84, 4, 12);
-          }
-
-          // 3. Sandy Shoreline & Market Plaza
-          ctx.fillStyle = isRainy ? "#b8a378" : "#d9c290";
-          ctx.fillRect(0, 92, width, 14);
-          ctx.fillStyle = isRainy ? "#cfb98e" : "#efe0b9";
-          ctx.fillRect(0, 102, width, height - 102);
-
-          // Cobblestone / Warm Earth Path
-          ctx.fillStyle = isRainy ? "#a38d62" : "#c9ae78";
-          ctx.fillRect(0, 166, width, 34);
-          ctx.fillStyle = isRainy ? "#8c754d" : "#b5965d";
-          for (var sx = 12; sx < width; sx += 26) {
-            ctx.fillRect(sx, 172, 14, 6);
-            ctx.fillRect(sx + 10, 184, 12, 6);
-          }
-
-          // Rain puddles when Rainy
-          if (isRainy) {
-            ctx.fillStyle = "#5c99ad";
-            ctx.fillRect(142, 178, 16, 4);
-            ctx.fillRect(298, 184, 18, 4);
-            ctx.fillRect(68, 188, 14, 3);
-          }
-
-          // Traditional Village Houses in background
-          drawDulohupaHouse(ctx, 134, 70, 44, 30);
-          drawDulohupaHouse(ctx, 278, 70, 46, 30);
-
-          // Swaying Palm Trees
-          var sway = Math.sin(t * (isRainy ? 3.2 : 1.6)) * (isRainy ? 3.5 : 2);
-          drawPixelPalm(ctx, 18, 104, sway);
-          drawPixelPalm(ctx, 456, 106, -sway);
-        }
-
-        function drawMerchantBooth(ctx, merchant, isSelected, t) {
-          var x = merchant.boothX;
-          var y = merchant.boothY;
-          var w = merchant.boothW;
-          var h = merchant.boothH;
-
-          // Booth shadow
-          ctx.fillStyle = "rgba(35, 23, 16, 0.22)";
-          ctx.fillRect(x + 4, y + h - 6, w - 8, 8);
-
-          // Wooden back posts
-          ctx.fillStyle = "#3a2112";
-          ctx.fillRect(x + 8, y + 20, 6, h - 26);
-          ctx.fillRect(x + w - 14, y + 20, 6, h - 26);
-
-          // Awning colors per merchant
-          var stripeA = "#2a7b9b";
-          var stripeB = "#fff6dc";
-          if (merchant.id === "woodcutter") {
-            stripeA = "#478342";
-            stripeB = "#f2cb57";
-          } else if (merchant.id === "blacksmith") {
-            stripeA = "#8a3622";
-            stripeB = "#c68b52";
-          }
-
-          // Awning roof
-          ctx.fillStyle = "#231710";
-          ctx.fillRect(x + 2, y + 8, w - 4, 18);
-          for (var i = 0; i < w - 8; i += 8) {
-            ctx.fillStyle = (Math.floor(i / 8) % 2 === 0) ? stripeA : stripeB;
-            ctx.fillRect(x + 4 + i, y + 10, Math.min(8, w - 8 - i), 14);
-          }
-
-          // Merchant-specific props
-          if (merchant.id === "fisherman") {
-            // Hanging fish rack & woven basket
-            ctx.fillStyle = "#4a2c18";
-            ctx.fillRect(x + 12, y + 26, 28, 3);
-            ctx.fillStyle = "#8ad4df";
-            ctx.fillRect(x + 16, y + 29, 4, 9);
-            ctx.fillRect(x + 26, y + 29, 4, 9);
-            ctx.fillStyle = "#c68b52";
-            ctx.fillRect(x + w - 30, y + 54, 16, 12);
-          } else if (merchant.id === "woodcutter") {
-            // Stacked firewood logs & chopping stump
-            ctx.fillStyle = "#6b4226";
-            ctx.fillRect(x + 12, y + 48, 22, 16);
-            ctx.fillStyle = "#efe0b9";
-            ctx.fillRect(x + 14, y + 50, 5, 5);
-            ctx.fillRect(x + 22, y + 50, 5, 5);
-            ctx.fillRect(x + 18, y + 57, 5, 5);
-            // Stump + Axe
-            ctx.fillStyle = "#8c5a32";
-            ctx.fillRect(x + w - 28, y + 54, 14, 12);
-            ctx.fillStyle = "#dce6ee";
-            ctx.fillRect(x + w - 24, y + 47, 6, 5);
-          } else if (merchant.id === "blacksmith") {
-            // Stone furnace & animated fire!
-            ctx.fillStyle = "#4d5259";
-            ctx.fillRect(x + w - 42, y + 24, 30, 42);
-            ctx.fillStyle = "#231710";
-            ctx.fillRect(x + w - 36, y + 40, 18, 18);
-            // Animated fire pixels
-            var flicker = Math.floor(t * 10) % 3;
-            ctx.fillStyle = "#d94b27";
-            ctx.fillRect(x + w - 34, y + 46 - flicker, 14, 12 + flicker);
-            ctx.fillStyle = "#f4d263";
-            ctx.fillRect(x + w - 31, y + 49 - (flicker % 2), 8, 9);
-            // Rising embers
-            for (var eb = 0; eb < embers.length; eb++) {
-              var em = embers[eb];
-              var ey = 118 - ((t * em.speed + eb * 5) % 28);
-              var ex = x + w - 30 + Math.floor(Math.sin(t * 4 + em.phase) * 5);
-              ctx.fillStyle = eb % 2 === 0 ? "#f4d263" : "#e07a2c";
-              ctx.fillRect(ex, Math.floor(ey), 2, 2);
-            }
-            // Anvil
-            ctx.fillStyle = "#5d6a75";
-            ctx.fillRect(x + 14, y + 54, 18, 8);
-            ctx.fillStyle = "#231710";
-            ctx.fillRect(x + 18, y + 62, 10, 6);
-          }
-
-          // Merchant NPC standing behind counter (idle breathing animation)
-          var bobY = Math.round(Math.sin(t * 3 + x) * 1);
-          var npcMatrix = SPRITES[merchant.sprite];
-          var npcX = x + Math.floor(w / 2) - 16;
-          var npcY = y + 28 + bobY;
-          for (var ry = 0; ry < npcMatrix.length; ry++) {
-            var row = npcMatrix[ry];
-            for (var rx = 0; rx < row.length; rx++) {
-              var col = PALETTE[row[rx]];
-              if (col) {
-                ctx.fillStyle = col;
-                ctx.fillRect(npcX + rx * 2, npcY + ry * 2, 2, 2);
-              }
-            }
-          }
-
-          // Wooden Counter Front
-          ctx.fillStyle = "#231710";
-          ctx.fillRect(x + 4, y + 64, w - 8, 28);
-          ctx.fillStyle = "#8c5a32";
-          ctx.fillRect(x + 6, y + 66, w - 12, 24);
-          ctx.fillStyle = "#b9824f";
-          ctx.fillRect(x + 4, y + 64, w - 8, 5);
-
-          // Offered item icon sitting on counter (unless sold out)
-          if (merchant.stock > 0 && merchant.gives && merchant.gives[0]) {
-            var itemMatrix = SPRITES[merchant.gives[0].item];
-            var ix = x + Math.floor(w / 2) - 8;
-            var iy = y + 52;
-            for (var iyRow = 0; iyRow < itemMatrix.length; iyRow++) {
-              var iLine = itemMatrix[iyRow];
-              for (var ixCol = 0; ixCol < iLine.length; ixCol++) {
-                var iColor = PALETTE[iLine[ixCol]];
-                if (iColor) {
-                  ctx.fillStyle = iColor;
-                  ctx.fillRect(ix + ixCol, iy + iyRow, 1, 1);
-                }
-              }
-            }
-          }
-
-          // Selection Highlight & Bouncing Golden Arrow
-          if (isSelected) {
-            ctx.strokeStyle = "#f4d263";
-            ctx.lineWidth = 2;
-            ctx.strokeRect(x + 1, y + 1, w - 2, h - 2);
-            var arrowY = y - 6 + Math.round(Math.sin(t * 6) * 2);
-            var ax = x + Math.floor(w / 2);
-            ctx.fillStyle = "#231710";
-            ctx.fillRect(ax - 5, arrowY - 5, 10, 7);
-            ctx.fillStyle = "#f4d263";
-            ctx.fillRect(ax - 4, arrowY - 4, 8, 3);
-            ctx.fillRect(ax - 2, arrowY - 1, 4, 2);
-            ctx.fillRect(ax - 1, arrowY + 1, 2, 1);
-          }
-        }
-
-        function drawRainWeather(ctx, width, height, dt) {
-          // Subtle cool rain atmosphere tint
-          ctx.fillStyle = "rgba(24, 52, 72, 0.14)";
-          ctx.fillRect(0, 0, width, height);
-
-          // Gentle diagonal pixel rain particles
-          for (var i = 0; i < raindrops.length; i++) {
-            var d = raindrops[i];
-            d.y += d.speed * dt;
-            d.x -= (d.speed * 0.18) * dt;
-            if (d.y > height - 8) {
-              if (splashes.length < 28 && i % 3 === 0) {
-                splashes.push({ x: d.x, y: Math.max(106, d.y), life: 0.24 });
-              }
-              d.y = -4;
-              d.x = ((d.x + 60) % width);
-            }
-            if (d.x < 0) d.x += width;
-
-            ctx.fillStyle = i % 2 === 0 ? "rgba(182, 229, 245, 0.72)" : "rgba(138, 212, 223, 0.52)";
-            var rx = Math.floor(d.x);
-            var ry = Math.floor(d.y);
-            ctx.fillRect(rx, ry, 1, Math.min(3, d.len));
-            ctx.fillRect(rx - 1, ry + 3, 1, Math.max(1, d.len - 3));
-          }
-
-          // Ground splash ripples
-          for (var s = splashes.length - 1; s >= 0; s--) {
-            var sp = splashes[s];
-            sp.life -= dt;
-            if (sp.life <= 0) {
-              splashes.splice(s, 1);
-              continue;
-            }
-            ctx.fillStyle = "rgba(218, 245, 255, 0.65)";
-            var sx = Math.floor(sp.x);
-            var sy = Math.floor(sp.y);
-            ctx.fillRect(sx - 2, sy, 1, 1);
-            ctx.fillRect(sx + 2, sy, 1, 1);
-          }
-        }
-
-        function updateSeagulls(dt, width, isRainy) {
-          seagullSpawnTimer -= dt;
-          if (seagullSpawnTimer <= 0) {
-            var count = isRainy ? 1 : (1 + Math.floor(Math.random() * 3));
-            var fromLeft = Math.random() > 0.45;
-            var baseY = 10 + Math.floor(Math.random() * 28);
-            var baseSpeed = 20 + Math.random() * 14;
-            for (var c = 0; c < count; c++) {
-              seagulls.push({
-                x: fromLeft ? (-12 - c * 16) : (width + 12 + c * 16),
-                y: baseY + (c % 2 === 0 ? -c * 3 : c * 4),
-                vx: fromLeft ? baseSpeed : -baseSpeed,
-                flapPhase: Math.random() * Math.PI * 2,
-                flapSpeed: 6 + Math.random() * 2.5,
-                bobPhase: Math.random() * Math.PI * 2
-              });
-            }
-            seagullSpawnTimer = isRainy ? (5.5 + Math.random() * 4.0) : (2.8 + Math.random() * 3.8);
-          }
-
-          for (var i = seagulls.length - 1; i >= 0; i--) {
-            var g = seagulls[i];
-            g.x += g.vx * dt;
-            g.flapPhase += g.flapSpeed * dt;
-            g.bobPhase += 2.2 * dt;
-            if ((g.vx > 0 && g.x > width + 24) || (g.vx < 0 && g.x < -24)) {
-              seagulls.splice(i, 1);
-            }
-          }
-        }
-
-        function drawSeagulls(ctx, isRainy) {
-          var bodyColor = isRainy ? "#dce6ee" : "#fff9eb";
-          var outlineColor = isRainy ? "#2b3e4c" : "#4a3324";
-          for (var i = 0; i < seagulls.length; i++) {
-            var g = seagulls[i];
-            var gx = Math.floor(g.x);
-            var gy = Math.floor(g.y + Math.sin(g.bobPhase) * 1.5);
-            var flap = Math.sin(g.flapPhase);
-
-            // Pixel body (3x1) + subtle dark wingtip/eye pixel
-            ctx.fillStyle = outlineColor;
-            ctx.fillRect(gx, gy + 1, 3, 1);
-            ctx.fillStyle = bodyColor;
-            ctx.fillRect(gx, gy, 3, 1);
-
-            if (flap > 0.25) {
-              // Wings raised ("V" shape)
-              ctx.fillStyle = outlineColor;
-              ctx.fillRect(gx - 3, gy - 2, 2, 1);
-              ctx.fillRect(gx + 4, gy - 2, 2, 1);
-              ctx.fillStyle = bodyColor;
-              ctx.fillRect(gx - 2, gy - 1, 2, 1);
-              ctx.fillRect(gx + 3, gy - 1, 2, 1);
-            } else if (flap < -0.25) {
-              // Wings dipped downward
-              ctx.fillStyle = outlineColor;
-              ctx.fillRect(gx - 3, gy + 2, 2, 1);
-              ctx.fillRect(gx + 4, gy + 2, 2, 1);
-              ctx.fillStyle = bodyColor;
-              ctx.fillRect(gx - 2, gy + 1, 2, 1);
-              ctx.fillRect(gx + 3, gy + 1, 2, 1);
-            } else {
-              // Gliding flat wings
-              ctx.fillStyle = bodyColor;
-              ctx.fillRect(gx - 3, gy, 3, 1);
-              ctx.fillRect(gx + 3, gy, 3, 1);
-            }
-          }
-        }
-
-        function drawParticles(ctx, dt) {
-          for (var i = particles.length - 1; i >= 0; i--) {
-            var p = particles[i];
-            p.life -= dt;
-            if (p.life <= 0) {
-              particles.splice(i, 1);
-              continue;
-            }
-            p.x += p.vx * dt;
-            p.y += p.vy * dt;
-            p.vy += 45 * dt;
-            ctx.fillStyle = p.color;
-            ctx.fillRect(Math.floor(p.x), Math.floor(p.y), 3, 3);
-          }
-        }
-
-        function tick(ts) {
-          if (!lastTs) lastTs = ts;
-          var dt = Math.min((ts - lastTs) / 1000, 0.05);
-          lastTs = ts;
-          animTime += dt;
-
-          var state = GameManager.getState();
-          var isRainy = state.weather === "rainy";
-          updateSeagulls(dt, 480, isRainy);
-
-          // Render title canvas if visible
-          var titleScreen = document.getElementById("title-screen");
-          if (titleCanvas && titleScreen && titleScreen.style.display !== "none") {
-            tCtx.imageSmoothingEnabled = false;
-            drawBackdropScene(tCtx, titleCanvas.width, titleCanvas.height, animTime, isRainy);
-            drawSeagulls(tCtx, isRainy);
-            if (isRainy) {
-              drawRainWeather(tCtx, titleCanvas.width, titleCanvas.height, dt);
-            }
-          }
-
-          // Render active market canvas
-          if (marketCanvas && mCtx) {
-            mCtx.imageSmoothingEnabled = false;
-            drawBackdropScene(mCtx, marketCanvas.width, marketCanvas.height, animTime, isRainy);
-            drawSeagulls(mCtx, isRainy);
-            for (var i = 0; i < state.merchants.length; i++) {
-              var m = state.merchants[i];
-              drawMerchantBooth(mCtx, m, m.id === state.selectedMerchantId, animTime);
-            }
-            drawParticles(mCtx, dt);
-            if (isRainy) {
-              drawRainWeather(mCtx, marketCanvas.width, marketCanvas.height, dt);
-            }
-          }
-
-          window.requestAnimationFrame(tick);
-        }
-
-        return {
-          init: function () {
-            marketCanvas = document.getElementById("market-canvas");
-            titleCanvas = document.getElementById("title-bg-canvas");
-            mCtx = marketCanvas.getContext("2d");
-            tCtx = titleCanvas.getContext("2d");
-
-            marketCanvas.addEventListener("click", function (ev) {
-              var rect = marketCanvas.getBoundingClientRect();
-              var scaleX = marketCanvas.width / rect.width;
-              var scaleY = marketCanvas.height / rect.height;
-              var cx = (ev.clientX - rect.left) * scaleX;
-              var cy = (ev.clientY - rect.top) * scaleY;
-              var merchants = GameManager.getState().merchants;
-              for (var i = 0; i < merchants.length; i++) {
-                var m = merchants[i];
-                if (cx >= m.boothX && cx <= m.boothX + m.boothW && cy >= m.boothY - 10 && cy <= m.boothY + m.boothH) {
-                  GameManager.selectMerchant(m.id);
-                  return;
-                }
-              }
-            });
-
-            window.requestAnimationFrame(tick);
-          },
-          spawnTradeBurst: spawnTradeBurst,
-          drawSeagulls: drawSeagulls
-        };
-      })();
-
-      /* =========================================================================
-         8. UIManager — DOM Updates, Panels, Dialogue, Modals
-         ========================================================================= */
-      var UIManager = (function () {
-        var lastInventorySnapshot = { salt: 2, fish: 0, firewood: 0, sword: 0 };
-
-        function createMiniSpriteCanvas(spriteKey, scale, size) {
-          var c = document.createElement("canvas");
-          c.width = size;
-          c.height = size;
-          drawSpriteOnCanvas(c, spriteKey, scale);
-          return c;
-        }
-
-        function renderTopHud(state) {
-          var weatherCfg = WEATHER_TYPES[state.weather] || WEATHER_TYPES.sunny;
-          var weatherEl = document.getElementById("hud-weather");
-          weatherEl.textContent = weatherCfg.label;
-          weatherEl.classList.toggle("rainy", state.weather === "rainy");
-          drawSpriteOnCanvas(
-            document.getElementById("hud-weather-icon"),
-            state.weather === "rainy" ? "rain" : "sun",
-            1.5
-          );
-
-          var turnsEl = document.getElementById("hud-turns");
-          turnsEl.textContent = state.turnsRemaining + " / " + state.maxTurns;
-          turnsEl.classList.toggle("warn", state.turnsRemaining <= 1 && state.outcome === "playing");
-
-          var swordCount = InventoryManager.getCount("sword");
-          document.getElementById("hud-target").textContent = "Pedang Besi (" + swordCount + "/1)";
-
-          document.getElementById("side-turns").textContent = state.turnsRemaining + " Tersisa";
-          document.getElementById("side-weather").textContent = weatherCfg.detail;
-          document.getElementById("side-efficiency").textContent = weatherCfg.efficiencyText;
-          document.getElementById("trade-efficiency-badge").textContent =
-            "Efisiensi: " + Math.round(weatherCfg.efficiency * 100) + "% · 1 Giliran";
-          document.getElementById("side-target-progress").textContent = "Progres: " + swordCount + " / 1";
-          document.getElementById("target-card").classList.toggle("complete", swordCount >= 1);
-
-          var soundOn = AudioFX.isEnabled();
-          document.getElementById("hud-sound-label").textContent = soundOn ? "Suara Aktif" : "Bisu";
-          drawSpriteOnCanvas(document.getElementById("hud-sound-icon"), soundOn ? "soundOn" : "soundOff", 1.5);
-
-          var toggleBtn = document.getElementById("btn-toggle-sound");
-          if (toggleBtn) {
-            toggleBtn.textContent = soundOn ? "Aktif" : "Mati";
-            toggleBtn.className = "pixel-btn " + (soundOn ? "pixel-btn-green" : "");
-          }
-
-          var ambOn = AudioFX.isAmbienceEnabled();
-          var ambBtn = document.getElementById("btn-toggle-ambience");
-          if (ambBtn) {
-            ambBtn.textContent = ambOn ? "Aktif" : "Mati";
-            ambBtn.className = "pixel-btn " + (ambOn ? "pixel-btn-green" : "");
-          }
-
-          var weatherSetBtn = document.getElementById("btn-toggle-weather-settings");
-          if (weatherSetBtn) {
-            weatherSetBtn.textContent = weatherCfg.label;
-            weatherSetBtn.className = "pixel-btn " + (state.weather === "rainy" ? "pixel-btn-wood" : "pixel-btn-gold");
-          }
-        }
-
-        function renderBoothStrip(state) {
-          var strip = document.getElementById("booth-strip");
-          strip.innerHTML = "";
-          for (var i = 0; i < state.merchants.length; i++) {
-            (function (m) {
-              var card = document.createElement("button");
-              card.type = "button";
-              card.className = "booth-card" +
-                (m.id === state.selectedMerchantId ? " selected" : "") +
-                (m.stock <= 0 ? " sold-out" : "");
-              card.setAttribute("role", "option");
-              card.setAttribute("aria-selected", m.id === state.selectedMerchantId ? "true" : "false");
-
-              var top = document.createElement("div");
-              top.className = "booth-card-top";
-
-              var nameEl = document.createElement("span");
-              nameEl.className = "booth-name";
-              nameEl.textContent = m.name;
-
-              var stockEl = document.createElement("span");
-              stockEl.className = "booth-stock tabular";
-              stockEl.textContent = m.stock > 0 ? "Stok: " + m.stock : "Stok Habis";
-
-              top.appendChild(nameEl);
-              top.appendChild(stockEl);
-
-              var offerRow = document.createElement("div");
-              offerRow.className = "booth-offer-row";
-
-              var reqSide = document.createElement("span");
-              reqSide.className = "booth-offer-side";
-              for (var r = 0; r < m.requires.length; r++) {
-                if (r > 0) {
-                  var plus = document.createElement("span");
-                  plus.textContent = "+";
-                  reqSide.appendChild(plus);
-                }
-                reqSide.appendChild(createMiniSpriteCanvas(m.requires[r].item, 1, 16));
-                var rTxt = document.createElement("span");
-                rTxt.textContent = m.requires[r].qty + " " + ITEMS[m.requires[r].item].name;
-                reqSide.appendChild(rTxt);
-              }
-
-              var arrow = document.createElement("span");
-              arrow.className = "booth-arrow";
-              arrow.textContent = "->";
-
-              var giveSide = document.createElement("span");
-              giveSide.className = "booth-offer-side";
-              for (var g = 0; g < m.gives.length; g++) {
-                giveSide.appendChild(createMiniSpriteCanvas(m.gives[g].item, 1, 16));
-                var gTxt = document.createElement("span");
-                gTxt.textContent = m.gives[g].qty + " " + ITEMS[m.gives[g].item].name;
-                giveSide.appendChild(gTxt);
-              }
-
-              offerRow.appendChild(reqSide);
-              offerRow.appendChild(arrow);
-              offerRow.appendChild(giveSide);
-
-              card.appendChild(top);
-              card.appendChild(offerRow);
-              card.addEventListener("click", function () {
-                GameManager.selectMerchant(m.id);
-              });
-              strip.appendChild(card);
-            })(state.merchants[i]);
-          }
-        }
-
-        function renderInventory() {
-          var inv = InventoryManager.getAll();
-          var grid = document.getElementById("inventory-grid");
-          grid.innerHTML = "";
-          var keys = ["salt", "fish", "firewood", "sword"];
-          for (var i = 0; i < keys.length; i++) {
-            var id = keys[i];
-            var qty = inv[id] || 0;
-            var changed = qty !== lastInventorySnapshot[id];
-
-            var slot = document.createElement("div");
-            slot.className = "inv-slot " + (qty > 0 ? "has-item" : "empty-item") + (changed ? " flash" : "");
-
-            var iconBox = document.createElement("div");
-            iconBox.className = "inv-icon-box";
-            iconBox.appendChild(createMiniSpriteCanvas(id, 1.75, 28));
-
-            var meta = document.createElement("div");
-            meta.className = "inv-meta";
-
-            var nameEl = document.createElement("span");
-            nameEl.className = "inv-name";
-            nameEl.textContent = ITEMS[id].name;
-
-            var qtyEl = document.createElement("span");
-            qtyEl.className = "inv-qty tabular";
-            qtyEl.textContent = "x" + qty;
-
-            meta.appendChild(nameEl);
-            meta.appendChild(qtyEl);
-            slot.appendChild(iconBox);
-            slot.appendChild(meta);
-            grid.appendChild(slot);
-          }
-          document.getElementById("inv-total-count").textContent = InventoryManager.totalCount() + " barang";
-          lastInventorySnapshot = inv;
-        }
-
-        function renderTradePanel(state) {
-          var body = document.getElementById("trade-panel-body");
-          body.innerHTML = "";
-
-          var merchant = null;
-          for (var i = 0; i < state.merchants.length; i++) {
-            if (state.merchants[i].id === state.selectedMerchantId) {
-              merchant = state.merchants[i];
-              break;
-            }
-          }
-
-          if (!merchant) {
-            var emptyMsg = document.createElement("div");
-            emptyMsg.style.padding = "20px 8px";
-            emptyMsg.style.textAlign = "center";
-            emptyMsg.style.color = "var(--ink-soft)";
-            emptyMsg.textContent = "Pilih salah satu dari tiga kios pedagang di atas untuk memeriksa penawaran barter.";
-            body.appendChild(emptyMsg);
-            return;
-          }
-
-          var check = TradeManager.canTrade(merchant, state.turnsRemaining);
-
-          // Header Pedagang
-          var head = document.createElement("div");
-          head.className = "trade-merchant-header";
-
-          var idWrap = document.createElement("div");
-          idWrap.className = "trade-merchant-id";
-
-          var pBox = document.createElement("div");
-          pBox.className = "merchant-portrait-box";
-          pBox.appendChild(createMiniSpriteCanvas(merchant.sprite, 2.5, 40));
-
-          var info = document.createElement("div");
-          var mName = document.createElement("div");
-          mName.className = "trade-merchant-name";
-          mName.textContent = merchant.name;
-          var mRole = document.createElement("div");
-          mRole.className = "trade-merchant-role";
-          mRole.textContent = merchant.role;
-          info.appendChild(mName);
-          info.appendChild(mRole);
-
-          idWrap.appendChild(pBox);
-          idWrap.appendChild(info);
-
-          var stockBadge = document.createElement("div");
-          stockBadge.className = "trade-stock-text tabular" + (merchant.stock <= 0 ? " out" : "");
-          stockBadge.textContent = merchant.stock > 0 ? "Stok Tersedia: " + merchant.stock : "Stok Habis";
-
-          head.appendChild(idWrap);
-          head.appendChild(stockBadge);
-          body.appendChild(head);
-
-          // Baris Pertukaran
-          var exRow = document.createElement("div");
-          exRow.className = "trade-exchange-row";
-
-          // Kotak Barang yang Diberikan Pemain
-          var giveBox = document.createElement("div");
-          giveBox.className = "trade-box";
-          var giveLbl = document.createElement("div");
-          giveLbl.className = "trade-box-label";
-          giveLbl.textContent = "Anda Berikan";
-          giveBox.appendChild(giveLbl);
-
-          var reqList = document.createElement("div");
-          reqList.className = "trade-item-list";
-          for (var r = 0; r < merchant.requires.length; r++) {
-            var req = merchant.requires[r];
-            var have = InventoryManager.getCount(req.item);
-            var enough = have >= req.qty;
-
-            var line = document.createElement("div");
-            line.className = "trade-item-line";
-
-            var left = document.createElement("span");
-            left.className = "trade-item-left";
-            left.appendChild(createMiniSpriteCanvas(req.item, 1.25, 20));
-            var txt = document.createElement("span");
-            txt.textContent = req.qty + " " + ITEMS[req.item].name;
-            left.appendChild(txt);
-
-            var stat = document.createElement("span");
-            stat.className = "trade-req-status tabular " + (enough ? "ok" : "missing");
-            stat.textContent = enough ? "Punya " + have : "Perlu " + req.qty + " (Punya " + have + ")";
-
-            line.appendChild(left);
-            line.appendChild(stat);
-            reqList.appendChild(line);
-          }
-          giveBox.appendChild(reqList);
-
-          // Panah Tengah
-          var centerArrow = document.createElement("div");
-          centerArrow.className = "trade-center-arrow";
-          centerArrow.textContent = "=>";
-
-          // Kotak Barang yang Diterima Pemain
-          var recBox = document.createElement("div");
-          recBox.className = "trade-box";
-          var recLbl = document.createElement("div");
-          recLbl.className = "trade-box-label";
-          recLbl.textContent = "Anda Terima";
-          recBox.appendChild(recLbl);
-
-          var recList = document.createElement("div");
-          recList.className = "trade-item-list";
-          for (var g = 0; g < merchant.gives.length; g++) {
-            var gv = merchant.gives[g];
-            var gLine = document.createElement("div");
-            gLine.className = "trade-item-line";
-            var gLeft = document.createElement("span");
-            gLeft.className = "trade-item-left";
-            gLeft.appendChild(createMiniSpriteCanvas(gv.item, 1.25, 20));
-            var gTxt = document.createElement("span");
-            gTxt.textContent = gv.qty + " " + ITEMS[gv.item].name;
-            gLeft.appendChild(gTxt);
-            gLine.appendChild(gLeft);
-            recList.appendChild(gLine);
-          }
-          recBox.appendChild(recList);
-
-          exRow.appendChild(giveBox);
-          exRow.appendChild(centerArrow);
-          exRow.appendChild(recBox);
-          body.appendChild(exRow);
-
-          // Bagian Bawah: Umpan Balik + Tombol Tukar
-          var footer = document.createElement("div");
-          footer.className = "trade-footer";
-
-          var fb = document.createElement("div");
-          fb.className = "trade-feedback" + (state.feedbackType ? " " + state.feedbackType : "");
-          fb.textContent = state.feedbackMessage || check.reason;
-
-          var btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "pixel-btn pixel-btn-gold trade-confirm-btn";
-          btn.textContent = "TUKAR";
-          btn.disabled = !check.valid || state.outcome !== "playing";
-          btn.addEventListener("click", function () {
-            GameManager.confirmTrade();
-          });
-
-          footer.appendChild(fb);
-          footer.appendChild(btn);
-          body.appendChild(footer);
-        }
-
-        function renderCompanionDialogue(state) {
-          var inv = InventoryManager.getAll();
-          var text = "";
-          if (inv.sword >= 1) {
-            text = "Luar biasa! Pedang Besi berkilau gagah. Perjalanan barter kita di pesisir Gorontalo selesai dengan gemilang!";
-          } else if (state.turnsRemaining === 0) {
-            text = "Lonceng pasar sudah berbunyi dan giliran kita habis. Mari ulangi tahap ini dan susun rute barter yang lebih tepat.";
-          } else if (inv.fish >= 1 && inv.firewood >= 1) {
-            text = "Kita sudah punya Ikan Segar dan Kayu Bakar! Segera temui Pandai Besi untuk menempa Pedang Besi.";
-          } else if (inv.fish >= 1 && inv.firewood === 0) {
-            text = "Tangkapan bagus! Sekarang tukarkan 1 Garam tersisa dengan Penebang Kayu untuk memperoleh Kayu Bakar.";
-          } else if (inv.firewood >= 1 && inv.fish === 0) {
-            text = "Kayu bakar sudah aman! Sekarang tukarkan 1 Garam tersisa dengan Nelayan untuk memperoleh Ikan Segar.";
-          } else if (state.weather === "rainy") {
-            text = "Hujan turun di Teluk Tomini—efisiensi skor barter berkurang menjadi 75%, tetapi 2 Garam kita tetap cukup untuk menukar Ikan dan Kayu Bakar!";
-          } else {
-            text = "Kita membawa 2 Garam dan memiliki 3 giliran. Tukarkan masing-masing 1 Garam dengan Nelayan dan Penebang Kayu terlebih dahulu!";
-          }
-          document.getElementById("companion-dialogue").textContent = text;
-        }
-
-        function renderEncyclopedia() {
-          var grid = document.getElementById("encyclopedia-grid");
-          grid.innerHTML = "";
-          var keys = ["salt", "fish", "firewood", "sword"];
-          for (var i = 0; i < keys.length; i++) {
-            var item = ITEMS[keys[i]];
-            var card = document.createElement("div");
-            card.className = "ency-card";
-
-            var top = document.createElement("div");
-            top.className = "ency-top";
-
-            var sWrap = document.createElement("div");
-            sWrap.className = "ency-sprite-wrap";
-            sWrap.appendChild(createMiniSpriteCanvas(item.id, 2.25, 36));
-
-            var meta = document.createElement("div");
-            var t = document.createElement("div");
-            t.className = "ency-item-title";
-            t.textContent = item.name;
-            var s = document.createElement("div");
-            s.className = "ency-item-sub";
-            s.textContent = item.localName + " · " + item.origin;
-            meta.appendChild(t);
-            meta.appendChild(s);
-
-            top.appendChild(sWrap);
-            top.appendChild(meta);
-
-            var desc = document.createElement("p");
-            desc.className = "ency-desc";
-            desc.textContent = item.description;
-
-            card.appendChild(top);
-            card.appendChild(desc);
-            grid.appendChild(card);
-          }
-        }
-
-        function openModal(id) {
-          var el = document.getElementById(id);
-          if (el) el.classList.add("open");
-        }
-
-        function closeModal(id) {
-          var el = document.getElementById(id);
-          if (el) el.classList.remove("open");
-        }
-
-        function closeAllModals() {
-          var modals = document.querySelectorAll(".modal-backdrop.open");
-          for (var i = 0; i < modals.length; i++) {
-            modals[i].classList.remove("open");
-          }
-        }
-
-        function showVictoryModal(score, stars, turnsUsed, maxTurns, bestScore, weatherLabel) {
-          document.getElementById("victory-score").textContent = String(score);
-          document.getElementById("victory-turns-used").textContent = turnsUsed + " / " + maxTurns;
-          document.getElementById("victory-best-score").textContent = String(bestScore);
-          document.getElementById("victory-summary-desc").textContent =
-            "Berkat strategi barter yang cermat di Pasar Desa Pesisir (Cuaca: " + weatherLabel + "), kamu berhasil mengumpulkan hasil tangkapan dan kayu bakar untuk menempa Pedang Besi.";
-
-          var starsWrap = document.getElementById("victory-stars");
-          starsWrap.innerHTML = "";
-          starsWrap.setAttribute("aria-label", stars + " dari 3 Bintang Diraih");
-          for (var s = 1; s <= 3; s++) {
-            starsWrap.appendChild(createMiniSpriteCanvas(s <= stars ? "star" : "starEmpty", 2.25, 36));
-          }
-          openModal("modal-victory");
-        }
-
-        function showFailureModal(reason) {
-          document.getElementById("failure-reason").textContent = reason;
-          openModal("modal-failure");
-        }
-
-        return {
-          renderAll: function (state) {
-            renderTopHud(state);
-            renderBoothStrip(state);
-            renderInventory();
-            renderTradePanel(state);
-            renderCompanionDialogue(state);
-          },
-          renderRumor: function (text) {
-            document.getElementById("rumor-text").textContent = text;
-          },
-          renderEncyclopedia: renderEncyclopedia,
-          openModal: openModal,
-          closeModal: closeModal,
-          closeAllModals: closeAllModals,
-          showVictoryModal: showVictoryModal,
-          showFailureModal: showFailureModal,
-          showScreen: function (screen) {
-            var title = document.getElementById("title-screen");
-            var game = document.getElementById("game-shell");
-            if (screen === "title") {
-              title.style.display = "flex";
-              game.classList.remove("active");
-            } else {
-              title.style.display = "none";
-              game.classList.add("active");
-            }
-          }
-        };
-      })();
-
-      /* =========================================================================
-         9. GameManager — Central State Machine & Coordinator
-         ========================================================================= */
-      var GameManager = (function () {
-        var saveData = SaveManager.load();
-        var state = {
-          levelId: 1,
-          weather: "sunny",
-          maxTurns: 3,
-          turnsRemaining: 3,
-          merchants: [],
-          selectedMerchantId: "fisherman",
-          rumorIndex: 0,
-          feedbackMessage: "",
-          feedbackType: "",
-          outcome: "playing" // "playing" | "victory" | "failure"
-        };
-
-        function persistActiveRun() {
-          if (state.outcome === "playing") {
-            saveData.activeRun = {
-              turnsRemaining: state.turnsRemaining,
-              weather: state.weather,
-              inventory: InventoryManager.getAll(),
-              stocks: state.merchants.map(function (m) {
-                return { id: m.id, stock: m.stock };
-              }),
-              selectedMerchantId: state.selectedMerchantId
-            };
-          } else {
-            saveData.activeRun = null;
-          }
-          SaveManager.save(saveData);
-        }
-
-        function startFreshLevel() {
-          var cfg = LevelManager.getLevelConfig();
-          TradeManager.resetLock();
-          InventoryManager.init(cfg.startingInventory);
-          state.levelId = cfg.id;
-          state.weather = cfg.weather;
-          state.maxTurns = cfg.maxTurns;
-          state.turnsRemaining = cfg.maxTurns;
-          state.merchants = cfg.merchants.map(function (m) {
-            m.stock = m.maxStock;
-            return m;
-          });
-          state.selectedMerchantId = "fisherman";
-          state.feedbackMessage = "Pilih pedagang dan konfirmasi barter pertamamu.";
-          state.feedbackType = "";
-          state.outcome = "playing";
-          UIManager.closeAllModals();
-          UIManager.showScreen("playing");
-          AudioFX.updateContext("playing", state.weather, true);
-          UIManager.renderAll(state);
-          persistActiveRun();
-
-          if (!saveData.tutorialSeen) {
-            saveData.tutorialSeen = true;
-            SaveManager.save(saveData);
-            UIManager.openModal("modal-tutorial");
-          }
-        }
-
-        function resumeSavedRun() {
-          if (!saveData.activeRun) {
-            startFreshLevel();
-            return;
-          }
-          var cfg = LevelManager.getLevelConfig();
-          TradeManager.resetLock();
-          InventoryManager.init(saveData.activeRun.inventory);
-          state.levelId = cfg.id;
-          state.weather = WEATHER_TYPES[saveData.activeRun.weather] ? saveData.activeRun.weather : cfg.weather;
-          state.maxTurns = cfg.maxTurns;
-          state.turnsRemaining = saveData.activeRun.turnsRemaining;
-          state.merchants = cfg.merchants.map(function (m) {
-            m.stock = m.maxStock;
-            for (var s = 0; s < saveData.activeRun.stocks.length; s++) {
-              if (saveData.activeRun.stocks[s].id === m.id) {
-                m.stock = saveData.activeRun.stocks[s].stock;
-              }
-            }
-            return m;
-          });
-          state.selectedMerchantId = saveData.activeRun.selectedMerchantId || "fisherman";
-          state.feedbackMessage = "Melanjutkan perjalanan pasarmu di Teluk Tomini.";
-          state.feedbackType = "";
-          state.outcome = "playing";
-          UIManager.closeAllModals();
-          UIManager.showScreen("playing");
-          AudioFX.updateContext("playing", state.weather, true);
-          UIManager.renderAll(state);
-        }
-
-        function getSelectedMerchant() {
-          for (var i = 0; i < state.merchants.length; i++) {
-            if (state.merchants[i].id === state.selectedMerchantId) {
-              return state.merchants[i];
-            }
-          }
-          return null;
-        }
-
-        function checkOutcome() {
-          if (InventoryManager.getCount("sword") >= 1) {
-            state.outcome = "victory";
-            var turnsUsed = state.maxTurns - state.turnsRemaining;
-            var weatherCfg = WEATHER_TYPES[state.weather] || WEATHER_TYPES.sunny;
-            var stars = (turnsUsed <= 3 && state.weather === "sunny") ? 3 : 2;
-            var rawScore = 1000 + state.turnsRemaining * 150 + InventoryManager.totalCount() * 100;
-            var score = Math.round(rawScore * weatherCfg.efficiency);
-            if (score > saveData.bestScore) saveData.bestScore = score;
-            if (stars > saveData.bestStars) saveData.bestStars = stars;
-            if (saveData.completedLevels.indexOf(1) === -1) {
-              saveData.completedLevels.push(1);
-            }
-            saveData.activeRun = null;
-            SaveManager.save(saveData);
-            AudioFX.playVictory();
-            UIManager.renderAll(state);
-            window.setTimeout(function () {
-              UIManager.showVictoryModal(score, stars, turnsUsed, state.maxTurns, saveData.bestScore, weatherCfg.label);
-            }, 320);
-            return;
-          }
-
-          if (state.turnsRemaining <= 0) {
-            state.outcome = "failure";
-            saveData.activeRun = null;
-            SaveManager.save(saveData);
-            AudioFX.playDefeat();
-            UIManager.renderAll(state);
-            window.setTimeout(function () {
-              UIManager.showFailureModal("Seluruh 3 giliran telah terpakai sebelum Pedang Besi berhasil ditempa.");
-            }, 260);
-            return;
-          }
-
-          if (!TradeManager.hasAnyValidTrade(state.merchants, state.turnsRemaining)) {
-            state.outcome = "failure";
-            saveData.activeRun = null;
-            SaveManager.save(saveData);
-            AudioFX.playDefeat();
-            UIManager.renderAll(state);
-            window.setTimeout(function () {
-              UIManager.showFailureModal("Tidak ada jalur barter tersisa untuk mendapatkan Pedang Besi.");
-            }, 260);
-          }
-        }
-
-        function toggleWeather() {
-          if (state.outcome !== "playing") return;
-          state.weather = state.weather === "sunny" ? "rainy" : "sunny";
-          var cfg = WEATHER_TYPES[state.weather];
-          state.feedbackMessage = state.weather === "rainy"
-            ? "Cuaca berubah menjadi Hujan! Efisiensi skor barter menjadi 75%."
-            : "Cuaca kembali Cerah! Efisiensi barter kembali optimal (100%).";
-          state.feedbackType = "";
-          AudioFX.playSelect();
-          AudioFX.updateContext("playing", state.weather, true);
-          persistActiveRun();
-          UIManager.renderAll(state);
-        }
-
-        function bindEvents() {
-          // Tombol layar judul
-          document.getElementById("btn-start-game").addEventListener("click", function () {
-            AudioFX.playSelect();
-            startFreshLevel();
-          });
-
-          document.getElementById("btn-continue-game").addEventListener("click", function () {
-            AudioFX.playSelect();
-            resumeSavedRun();
-          });
-
-          document.getElementById("btn-title-tutorial").addEventListener("click", function () {
-            AudioFX.playSelect();
-            UIManager.openModal("modal-tutorial");
-          });
-
-          // Tombol HUD & Bilah Kanan
-          document.getElementById("btn-weather-toggle").addEventListener("click", toggleWeather);
-          document.getElementById("btn-toggle-weather-settings").addEventListener("click", toggleWeather);
-
-          document.getElementById("btn-encyclopedia").addEventListener("click", function () {
-            AudioFX.playSelect();
-            UIManager.openModal("modal-encyclopedia");
-          });
-
-          document.getElementById("btn-settings").addEventListener("click", function () {
-            AudioFX.playSelect();
-            UIManager.openModal("modal-settings");
-          });
-
-          document.getElementById("btn-tutorial").addEventListener("click", function () {
-            AudioFX.playSelect();
-            UIManager.openModal("modal-tutorial");
-          });
-
-          document.getElementById("btn-restart-side").addEventListener("click", function () {
-            AudioFX.playSelect();
-            startFreshLevel();
-          });
-
-          document.getElementById("btn-next-rumor").addEventListener("click", function () {
-            AudioFX.playSelect();
-            state.rumorIndex = (state.rumorIndex + 1) % RUMORS.length;
-            UIManager.renderRumor(RUMORS[state.rumorIndex]);
-          });
-
-          function toggleSound() {
-            var next = !AudioFX.isEnabled();
-            AudioFX.setEnabled(next);
-            saveData.soundEnabled = next;
-            SaveManager.save(saveData);
-            if (next) AudioFX.playSelect();
-            UIManager.renderAll(state);
-          }
-
-          function toggleAmbience() {
-            var next = !AudioFX.isAmbienceEnabled();
-            AudioFX.setAmbienceEnabled(next);
-            saveData.ambienceEnabled = next;
-            SaveManager.save(saveData);
-            if (next && AudioFX.isEnabled()) AudioFX.playSelect();
-            UIManager.renderAll(state);
-          }
-
-          document.getElementById("btn-sound-quick").addEventListener("click", toggleSound);
-          document.getElementById("btn-toggle-sound").addEventListener("click", toggleSound);
-          document.getElementById("btn-toggle-ambience").addEventListener("click", toggleAmbience);
-
-          document.getElementById("btn-open-tutorial-from-settings").addEventListener("click", function () {
-            UIManager.closeModal("modal-settings");
-            UIManager.openModal("modal-tutorial");
-          });
-
-          document.getElementById("btn-restart-from-settings").addEventListener("click", function () {
-            AudioFX.playSelect();
-            startFreshLevel();
-          });
-
-          document.getElementById("btn-clear-save").addEventListener("click", function () {
-            SaveManager.clear();
-            saveData = SaveManager.load();
-            AudioFX.setEnabled(saveData.soundEnabled);
-            AudioFX.setAmbienceEnabled(saveData.ambienceEnabled);
-            document.getElementById("btn-continue-game").style.display = "none";
-            UIManager.closeModal("modal-settings");
-            startFreshLevel();
-          });
-
-          document.getElementById("btn-back-title").addEventListener("click", function () {
-            UIManager.closeAllModals();
-            document.getElementById("btn-continue-game").style.display = saveData.activeRun ? "inline-flex" : "none";
-            UIManager.showScreen("title");
-            AudioFX.updateContext("title", state.weather, false);
-          });
-
-          document.getElementById("btn-victory-play-again").addEventListener("click", function () {
-            AudioFX.playSelect();
-            startFreshLevel();
-          });
-
-          document.getElementById("btn-victory-continue").addEventListener("click", function () {
-            AudioFX.playSelect();
-            UIManager.closeAllModals();
-            document.getElementById("btn-continue-game").style.display = "none";
-            UIManager.showScreen("title");
-            AudioFX.updateContext("title", state.weather, false);
-          });
-
-          document.getElementById("btn-failure-retry").addEventListener("click", function () {
-            AudioFX.playSelect();
-            startFreshLevel();
-          });
-
-          // Tutup modal & klik latar belakang
-          var closeButtons = document.querySelectorAll("[data-close-modal]");
-          for (var i = 0; i < closeButtons.length; i++) {
-            closeButtons[i].addEventListener("click", function () {
-              UIManager.closeModal(this.getAttribute("data-close-modal"));
-            });
-          }
-
-          var backdrops = document.querySelectorAll(".modal-backdrop");
-          for (var j = 0; j < backdrops.length; j++) {
-            backdrops[j].addEventListener("click", function (ev) {
-              if (ev.target === this && this.id !== "modal-victory" && this.id !== "modal-failure") {
-                this.classList.remove("open");
-              }
-            });
-          }
-
-          // Pintasan keyboard
-          window.addEventListener("keydown", function (ev) {
-            var titleVisible = document.getElementById("title-screen").style.display !== "none";
-            if (titleVisible && (ev.key === "Enter" || ev.key === " ")) {
-              ev.preventDefault();
-              AudioFX.playSelect();
-              startFreshLevel();
-              return;
-            }
-            if (ev.key === "Escape") {
-              var anyOpen = document.querySelector(".modal-backdrop.open");
-              if (anyOpen) {
-                if (anyOpen.id !== "modal-victory" && anyOpen.id !== "modal-failure") {
-                  UIManager.closeAllModals();
-                }
-              } else if (!titleVisible) {
-                UIManager.openModal("modal-settings");
-              }
-            }
-          });
-        }
-
-        return {
-          init: function () {
-            AudioFX.setEnabled(saveData.soundEnabled);
-            AudioFX.setAmbienceEnabled(saveData.ambienceEnabled !== false);
-            renderAllStaticSprites();
-            UIManager.renderEncyclopedia();
-            UIManager.renderRumor(RUMORS[0]);
-
-            // Isi data awal untuk pratinjau latar
-            var cfg = LevelManager.getLevelConfig();
-            InventoryManager.init(cfg.startingInventory);
-            state.merchants = cfg.merchants.map(function (m) {
-              m.stock = m.maxStock;
-              return m;
-            });
-
-            if (saveData.activeRun) {
-              document.getElementById("btn-continue-game").style.display = "inline-flex";
-            }
-
-            MarketSceneRenderer.init();
-            bindEvents();
-            UIManager.showScreen("title");
-            AudioFX.updateContext("title", state.weather, false);
-          },
-          getState: function () {
-            return state;
-          },
-          selectMerchant: function (merchantId) {
-            if (state.outcome !== "playing") return;
-            state.selectedMerchantId = merchantId;
-            var m = getSelectedMerchant();
-            state.feedbackMessage = m ? m.greeting : "";
-            state.feedbackType = "";
-            AudioFX.playSelect();
-            UIManager.renderAll(state);
-          },
-          confirmTrade: function () {
-            if (state.outcome !== "playing") return;
-            var merchant = getSelectedMerchant();
-            var result = TradeManager.executeTrade(
-              merchant,
-              state.turnsRemaining,
-              function (tradedMerchant) {
-                state.turnsRemaining = Math.max(0, state.turnsRemaining - 1);
-                var reqText = tradedMerchant.requires.map(function (r) {
-                  return r.qty + " " + ITEMS[r.item].name;
-                }).join(" + ");
-                var giveText = tradedMerchant.gives.map(function (g) {
-                  return g.qty + " " + ITEMS[g.item].name;
-                }).join(" + ");
-                var effNote = state.weather === "rainy" ? " (Cuaca Hujan: efisiensi 75%)" : "";
-                state.feedbackMessage = "Berhasil menukar " + reqText + " dengan " + giveText + "!" + effNote;
-                state.feedbackType = "success";
-                AudioFX.playTrade();
-                MarketSceneRenderer.spawnTradeBurst(tradedMerchant);
-                persistActiveRun();
-                UIManager.renderAll(state);
-                checkOutcome();
-              },
-              function () {
-                UIManager.renderAll(state);
-              }
-            );
-            if (!result.ok) {
-              state.feedbackMessage = result.message;
-              state.feedbackType = "error";
-              AudioFX.playError();
-              UIManager.renderAll(state);
-            }
-          }
-        };
-      })();
-
-      window.addEventListener("DOMContentLoaded", function () {
-        GameManager.init();
-      });
-    })();
-  </script>
+  <script src="/game/data.js"></script>
+  <script src="/game/audio.js"></script>
+  <script src="/game/engine.js"></script>
+  <script src="/game/renderer.js"></script>
+  <script src="/game/ui.js"></script>
 </body>
 </html>
