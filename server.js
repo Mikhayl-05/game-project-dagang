@@ -8,7 +8,6 @@ const __dirname = path.dirname(__filename);
 const app = express();
 const PORT = 3000;
 
-app.use('/game', express.static(path.join(__dirname, 'public/game')));
 app.use('/assets', express.static(path.join(__dirname, 'public/assets')));
 
 app.get('/', (_req, res) => {
