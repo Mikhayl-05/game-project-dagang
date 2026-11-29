@@ -1,0 +1,8 @@
+# Daftar Berkas Dubbing - pedagang/bab_5
+# Simpan berkas audio (.mp3 / .wav / .ogg / .m4a) sesuai nama file di bawah:
+
+ilham_sapaan.mp3 | [Ilham · Nelayan] Kapal belum datang! Kalau tukar 1 Garam sekarang, aku beri 2 Ikan Segar.
+ilham_event.mp3 | [Ilham · Nelayan] Kapal sudah berlabuh! Garam kembali melimpah, jadi sekarang 1 Garam hanya kutukar dengan 1 Ikan Segar.
+amina_sapaan.mp3 | [Amina · Kain] Bawa 2 Ikan Segar kemari, akan kutukar dengan 1 gulung Kain Polos!
+suri_terkunci.mp3 | [Suri · Panitia] Tunggu kapal tiba setelah giliran ke-1; aku akan membuka kain cadangan jika kamu masih menyimpan 1 Garam!
+suri_sapaan.mp3 | [Suri · Panitia] Kapal sudah tiba! Kalau kamu masih menyimpan 1 Garam untuk dapur gelar karya, tukar dengan Kain Polos cadanganku.

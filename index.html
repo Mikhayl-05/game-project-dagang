@@ -2,12 +2,81 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Ancient Merchant: Jejak Barter Nusantara</title>
-  <meta name="description" content="Ancient Merchant: Jejak Barter Nusantara — Gim strategi teka-teki perdagangan dan barter piksel 16-bit bernuansa pesisir Gorontalo dan Nusantara." />
-  <meta property="og:title" content="Ancient Merchant: Jejak Barter Nusantara" />
-  <meta property="og:description" content="Gim strategi teka-teki perdagangan dan barter piksel 16-bit dengan dinamika kelangkaan, biaya peluang, event kapal, dan ensiklopedia budaya Nusantara." />
+  <meta name="description" content="Gim strategi teka-teki barter HD-2D 16-bit bernuansa pesisir Gorontalo dan Nusantara. Kelola kelangkaan, biaya peluang, dan event kapal niaga!" />
+  <meta name="keywords" content="Ancient Merchant, Jejak Barter Nusantara, gim edukasi ekonomi, barter nusantara, pixel art HD-2D, Gorontalo, Teluk Tomini, Benteng Otanaha, strategi teka-teki" />
+  <meta name="author" content="Ancient Merchant Nusantara" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#4a2c18" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Ancient Merchant" />
+  <meta name="msapplication-TileColor" content="#4a2c18" />
+  <meta name="msapplication-TileImage" content="/assets/ikon.png" />
+
+  <link rel="canonical" href="/" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/assets/ikon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/ikon-192.png" />
+  <link rel="shortcut icon" type="image/png" href="/assets/ikon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/ikon-180.png" />
+  <link rel="manifest" href="/assets/site.webmanifest" />
+
+  <!-- OpenGraph Social Share Metadata -->
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Ancient Merchant: Jejak Barter Nusantara" />
+  <meta property="og:locale" content="id_ID" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:url" content="/" />
+  <meta property="og:title" content="Ancient Merchant: Jejak Barter Nusantara" />
+  <meta property="og:description" content="Jelajahi 7 babak pasar tradisional dari Teluk Tomini hingga Benteng Otanaha dalam gim strategi teka-teki barter HD-2D 16-bit tanpa uang!" />
+  <meta property="og:image" content="/assets/preview.jpg" />
+  <meta property="og:image:secure_url" content="/assets/preview.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="675" />
+  <meta property="og:image:alt" content="Cuplikan HD-2D Ancient Merchant: Jejak Barter Nusantara di dermaga Teluk Tomini bersama Raka dan Ka'ani" />
+  <meta property="og:image" content="/assets/ikon.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="512" />
+  <meta property="og:image:height" content="512" />
+  <meta property="og:image:alt" content="Ikon Ancient Merchant: Jejak Barter Nusantara" />
+
+  <!-- Twitter / X Social Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Ancient Merchant: Jejak Barter Nusantara" />
+  <meta name="twitter:description" content="Gim strategi teka-teki barter HD-2D 16-bit bernuansa pesisir Gorontalo dan Nusantara. Kelola kelangkaan, biaya peluang, dan event kapal niaga!" />
+  <meta name="twitter:image" content="/assets/preview.jpg" />
+  <meta name="twitter:image:alt" content="Cuplikan layar HD-2D Ancient Merchant: Jejak Barter Nusantara" />
+
+  <!-- Schema.org VideoGame Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "Ancient Merchant: Jejak Barter Nusantara",
+    "alternateName": "Jejak Barter Nusantara",
+    "url": "/",
+    "image": "/assets/preview.jpg",
+    "thumbnailUrl": "/assets/ikon.png",
+    "description": "Gim strategi teka-teki perdagangan dan barter piksel HD-2D 16-bit bernuansa pesisir Gorontalo dan Nusantara dengan 7 bab perjalanan, event kapal dagang, barang mudah rusak, serta ensiklopedia budaya.",
+    "applicationCategory": "GameApplication",
+    "gamePlatform": ["Web Browser", "Android Web", "Mobile Web"],
+    "genre": ["Strategy", "Puzzle", "Educational"],
+    "inLanguage": "id-ID",
+    "operatingSystem": "All",
+    "numberOfPlayers": {
+      "@type": "QuantitativeValue",
+      "value": 1
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "IDR"
+    }
+  }
+  </script>
   <style>
     :root {
       --ink: #231710;
@@ -38,6 +107,10 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     html, body {
       width: 100%;
       height: 100%;
@@ -46,6 +119,68 @@
       font-family: var(--font-ui);
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
+    }
+
+    /* Custom Nusantara Wood & Gold Scrollbars */
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: var(--wood-light) rgba(35, 23, 16, 0.14);
+    }
+
+    *::-webkit-scrollbar {
+      width: 9px;
+      height: 9px;
+    }
+
+    *::-webkit-scrollbar-track {
+      background: rgba(74, 44, 24, 0.12);
+      border-radius: 999px;
+      margin: 4px;
+    }
+
+    *::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, var(--wood-trim) 0%, var(--wood-light) 55%, var(--wood-mid) 100%);
+      border-radius: 999px;
+      border: 2px solid transparent;
+      background-clip: content-box;
+      box-shadow: inset 0 1px 0 rgba(242, 203, 87, 0.45);
+      transition: background 180ms ease;
+    }
+
+    *::-webkit-scrollbar-thumb:hover {
+      background: linear-gradient(180deg, var(--gold-bright) 0%, var(--gold-mid) 60%, var(--gold-dark) 100%);
+      border: 1px solid transparent;
+      background-clip: content-box;
+    }
+
+    *::-webkit-scrollbar-thumb:active {
+      background: linear-gradient(180deg, var(--gold-mid) 0%, var(--wood-dark) 100%);
+    }
+
+    *::-webkit-scrollbar-corner {
+      background: transparent;
+    }
+
+    html::-webkit-scrollbar {
+      width: 10px;
+    }
+    html::-webkit-scrollbar-track {
+      background: #1a120c;
+      border-radius: 0;
+      margin: 0;
+    }
+    html::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, var(--gold-mid) 0%, var(--wood-light) 65%, var(--wood-dark) 100%);
+      border: 2px solid #1a120c;
+      border-radius: 999px;
+    }
+    html::-webkit-scrollbar-thumb:hover {
+      background: linear-gradient(180deg, var(--gold-bright) 0%, var(--gold-mid) 100%);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html, .modal-body { scroll-behavior: auto; }
+      .modal-backdrop, .modal-box { animation: none; }
     }
 
     canvas {
@@ -60,6 +195,13 @@
       border: none;
       background: none;
       color: inherit;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    canvas {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
     }
 
     button:focus-visible,
@@ -225,6 +367,14 @@
       box-shadow: inset 0 0 0 3px var(--gold-mid), inset 0 0 0 6px var(--wood-dark), 0 8px 0 rgba(20, 12, 6, 0.7);
     }
 
+    .share-feedback {
+      margin-top: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--emerald-ink);
+      min-height: 16px;
+    }
+
     .title-kicker {
       font-family: var(--font-display);
       font-size: 12px;
@@ -300,28 +450,74 @@
     }
 
     .story-wrap {
-      padding: 24px;
+      padding: 20px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
+      background: radial-gradient(circle at 50% 25%, #3a2315 0%, #1a100a 100%);
+      flex: 1;
     }
 
     .story-card {
       width: 100%;
-      max-width: 780px;
-      padding: 18px;
+      max-width: 980px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
+      background-color: #21150e;
+      color: var(--parchment);
+      border: 3px solid var(--ink);
+      box-shadow: inset 0 0 0 2px var(--gold-dark), 0 12px 32px rgba(0, 0, 0, 0.7);
+    }
+
+    .story-cinema-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .story-cinema-title {
+      font-family: var(--font-display);
+      font-size: clamp(18px, 2.4vw, 24px);
+      font-weight: 900;
+      color: var(--gold-bright);
+      text-wrap: balance;
+    }
+
+    .story-cinema-meta {
+      font-family: var(--font-display);
+      font-size: 12px;
+      color: var(--sand-bg);
     }
 
     .story-canvas-frame {
+      position: relative;
       width: 100%;
-      aspect-ratio: 16 / 7;
+      aspect-ratio: 21 / 9;
       border: 3px solid var(--ink);
-      background-color: var(--ocean-mid);
+      background-color: #101d28;
       overflow: hidden;
+      box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.55);
+    }
+
+    .story-letterbox-top,
+    .story-letterbox-bottom {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 8%;
+      background: linear-gradient(180deg, rgba(12, 8, 5, 0.94), rgba(12, 8, 5, 0));
+      pointer-events: none;
+      z-index: 2;
+    }
+    .story-letterbox-top { top: 0; }
+    .story-letterbox-bottom {
+      bottom: 0;
+      background: linear-gradient(0deg, rgba(12, 8, 5, 0.94), rgba(12, 8, 5, 0));
     }
 
     #story-scene-canvas { width: 100%; height: 100%; }
@@ -329,10 +525,45 @@
     .story-dialog-row {
       display: flex;
       align-items: flex-start;
-      gap: 12px;
-      padding: 12px;
-      background-color: #fff9ea;
-      border: 2px solid var(--ink);
+      gap: 14px;
+      padding: 14px;
+      background-color: var(--parchment);
+      color: var(--ink);
+      border: 3px solid var(--ink);
+      box-shadow: inset 0 0 0 2px var(--wood-trim);
+    }
+
+    .story-avatar-box {
+      width: 56px;
+      height: 56px;
+      transition: transform 120ms ease, box-shadow 120ms ease;
+    }
+
+    .story-avatar-box.speaking {
+      transform: translateY(-2px);
+      box-shadow: 0 0 0 3px var(--gold-mid);
+    }
+
+    .story-line-text {
+      font-size: 15px;
+      line-height: 1.55;
+      margin-top: 4px;
+      min-height: 46px;
+    }
+
+    .story-cursor {
+      display: inline-block;
+      width: 8px;
+      height: 14px;
+      margin-left: 3px;
+      background-color: var(--wood-mid);
+      vertical-align: middle;
+      animation: storyBlink 0.7s steps(2) infinite;
+    }
+
+    @keyframes storyBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
     }
 
     /* SCREEN 3: JOURNEY MAP */
@@ -793,10 +1024,12 @@
       inset: 0;
       z-index: 50;
       background-color: rgba(18, 11, 7, 0.78);
+      backdrop-filter: blur(2px);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
+      animation: backdropFadeIn 180ms ease-out;
     }
     .modal-backdrop.open { display: flex; }
 
@@ -804,16 +1037,20 @@
       width: 100%;
       max-width: 680px;
       max-height: 90vh;
-      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
       background-color: var(--parchment);
       border: 4px solid var(--ink);
       box-shadow: inset 0 0 0 3px var(--gold-mid), inset 0 0 0 6px var(--wood-dark), 0 12px 32px rgba(0, 0, 0, 0.65);
+      animation: modalPopIn 220ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .modal-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-shrink: 0;
       padding: 12px 16px;
       background-color: var(--wood-dark);
       color: var(--gold-bright);
@@ -821,7 +1058,33 @@
     }
     .modal-title { font-family: var(--font-display); font-size: 17px; font-weight: 900; }
     .modal-close { min-width: 36px; min-height: 36px; padding: 4px 10px; font-family: var(--font-display); font-weight: 900; font-size: 15px; background-color: var(--parchment); color: var(--ink); border: 2px solid var(--ink); }
-    .modal-body { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .modal-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scroll-behavior: smooth;
+      scrollbar-gutter: stable;
+      -webkit-overflow-scrolling: touch;
+      flex: 1;
+    }
+
+    @keyframes backdropFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes modalPopIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes sheetSlideUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
     .encyclopedia-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     .ency-card { padding: 11px; background-color: var(--sand-bg); border: 2px solid var(--ink); display: flex; flex-direction: column; gap: 8px; }
@@ -862,22 +1125,232 @@
     .tutorial-step { display: flex; gap: 10px; padding: 10px 12px; background-color: var(--sand-bg); border: 2px solid var(--wood-dark); align-items: flex-start; }
     .tutorial-num { width: 26px; height: 26px; flex-shrink: 0; background-color: var(--wood-dark); color: var(--gold-bright); font-family: var(--font-display); font-weight: 900; display: flex; align-items: center; justify-content: center; border: 2px solid var(--ink); }
 
+    /* ANDROID STICKY BARTER BAR & BOTTOM TAB BAR (Hidden on Desktop) */
+    .mobile-sticky-trade,
+    .mobile-bottom-nav {
+      display: none;
+    }
+
     @media (max-width: 1060px) {
       .main-grid { grid-template-columns: 1fr; }
       .right-sidebar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     @media (max-width: 760px) {
-      .app-viewport { padding: 4px; align-items: flex-start; }
-      .hud-stats { width: 100%; justify-content: space-between; gap: 6px; }
-      .hud-stat { flex: 1; justify-content: center; padding: 4px 6px; font-size: 12px; }
-      .booth-strip { grid-template-columns: 1fr !important; }
-      .bottom-panels { grid-template-columns: 1fr; }
-      .right-sidebar { grid-template-columns: 1fr; }
+      .app-viewport {
+        padding: 0;
+        align-items: stretch;
+        background: #1a120c;
+      }
+      .game-frame {
+        min-height: 100vh;
+        min-height: 100dvh;
+        border-width: 0;
+        box-shadow: none;
+      }
+      .top-hud {
+        padding: 8px 10px;
+        gap: 8px;
+        position: sticky;
+        top: 0;
+        z-index: 30;
+      }
+      .hud-brand { gap: 8px; }
+      .hud-logo-icon { width: 30px; height: 30px; }
+      .hud-title { font-size: 13px; }
+      .hud-subtitle { font-size: 11px; max-width: 170px; overflow: hidden; text-overflow: ellipsis; }
+      .hud-actions { gap: 5px; }
+      .hud-actions .pixel-btn {
+        min-height: 40px;
+        min-width: 40px;
+        padding: 6px 9px;
+        font-size: 11px;
+      }
+      #hud-sound-label { display: none; }
+
+      .hud-stats {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 5px;
+      }
+      .hud-stat {
+        justify-content: center;
+        padding: 5px 6px;
+        font-size: 11px;
+        min-height: 36px;
+      }
+      .hud-stat canvas { display: none; }
+      .hud-stat-label { display: none; }
+
+      /* Story screen mobile optimizations */
+      .story-wrap { padding: 10px; justify-content: center; }
+      .story-card { padding: 10px; gap: 10px; }
+      .story-canvas-frame { aspect-ratio: 16 / 9; }
+      .story-dialog-row { padding: 10px; gap: 10px; }
+      .story-line-text { font-size: 14px; min-height: 58px; }
+      .story-card .modal-footer-actions { justify-content: stretch; }
+      .story-card .modal-footer-actions .pixel-btn { flex: 1; min-height: 46px; }
+
+      /* Title & Map mobile optimizations */
+      .title-screen { min-height: 100dvh; }
+      .title-plaque { padding: 18px 14px; }
+      .title-actions .pixel-btn { width: 100%; min-height: 46px; }
+      .map-body { padding: 10px; padding-bottom: calc(18px + env(safe-area-inset-bottom)); }
+      .map-grid { grid-template-columns: 1fr; }
+
+      /* Game Shell Android Bottom Tab Architecture */
+      .game-shell {
+        padding-bottom: calc(124px + env(safe-area-inset-bottom));
+      }
+      .main-grid {
+        padding: 8px;
+        gap: 8px;
+      }
+      .market-condition-bar { padding: 7px 10px; font-size: 12px; }
+      .market-rumor-bar { padding: 6px 10px; font-size: 11px; }
+      .rumor-next-btn { min-height: 36px; padding: 4px 10px; }
+      .market-canvas-wrap { min-height: 175px; aspect-ratio: 16 / 8; }
+
+      .booth-strip {
+        grid-template-columns: 1fr !important;
+        gap: 7px;
+        padding: 8px;
+      }
+      .booth-card {
+        min-height: 56px;
+        padding: 10px 11px;
+      }
+      .bottom-panels { grid-template-columns: 1fr; gap: 8px; }
+      .right-sidebar { grid-template-columns: 1fr; gap: 8px; }
       .trade-exchange-row { grid-template-columns: 1fr; }
       .trade-center-arrow { transform: rotate(90deg); padding: 2px 0; }
+      .trade-footer .trade-confirm-btn { display: none; }
+      .pixel-btn { min-height: 44px; }
+      .inv-slot { min-height: 56px; padding: 9px; }
+
+      /* Tab-controlled visibility on Android */
+      .game-shell[data-mobile-tab="market"] #panel-bag { display: none; }
+      .game-shell[data-mobile-tab="market"] .right-sidebar { display: none; }
+
+      .game-shell[data-mobile-tab="bag"] .market-container { display: none; }
+      .game-shell[data-mobile-tab="bag"] #panel-trade { display: none; }
+      .game-shell[data-mobile-tab="bag"] .right-sidebar { display: none; }
+      .game-shell[data-mobile-tab="bag"] #panel-bag { display: block; }
+
+      .game-shell[data-mobile-tab="mission"] .market-container { display: none; }
+      .game-shell[data-mobile-tab="mission"] .bottom-panels { display: none; }
+      .game-shell[data-mobile-tab="mission"] .right-sidebar { display: grid; }
+
+      /* Sticky Barter Controls above Bottom Tabs */
+      .mobile-sticky-trade {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: calc(58px + env(safe-area-inset-bottom));
+        z-index: 38;
+        padding: 7px 12px;
+        background-color: var(--wood-dark);
+        color: var(--parchment);
+        border-top: 3px solid var(--ink);
+        box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.35);
+      }
+      .mobile-sticky-info {
+        min-width: 0;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        line-height: 1.25;
+      }
+      .mobile-sticky-merchant {
+        font-family: var(--font-display);
+        font-size: 12px;
+        font-weight: 900;
+        color: var(--gold-bright);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .mobile-sticky-offer {
+        font-size: 12px;
+        color: var(--parchment);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .mobile-sticky-cta {
+        min-height: 44px;
+        padding: 8px 14px;
+        font-size: 13px;
+        flex-shrink: 0;
+      }
+
+      /* Fixed Android Bottom Navigation Tab Bar */
+      .mobile-bottom-nav {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 40;
+        background-color: #231710;
+        border-top: 3px solid var(--wood-trim);
+        padding-bottom: env(safe-area-inset-bottom);
+      }
+      .mobile-tab-btn {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        min-height: 56px;
+        padding: 5px 4px;
+        color: #ccb793;
+        font-size: 11px;
+        font-weight: 700;
+        border-right: 1px solid rgba(185, 130, 79, 0.25);
+        transition: background-color 120ms ease, color 120ms ease;
+      }
+      .mobile-tab-btn:last-child { border-right: none; }
+      .mobile-tab-btn.active {
+        background-color: var(--wood-mid);
+        color: var(--gold-bright);
+        box-shadow: inset 0 3px 0 0 var(--gold-bright);
+      }
+      .mobile-tab-label {
+        white-space: nowrap;
+        font-family: var(--font-display);
+        font-size: 11px;
+      }
+
+      /* Bottom-sheet modal ergonomics & compact scrollbar on Android */
+      *::-webkit-scrollbar {
+        width: 5px;
+        height: 5px;
+      }
+      .modal-backdrop {
+        padding: 0;
+        align-items: flex-end;
+      }
+      .modal-box {
+        max-width: 100% !important;
+        max-height: 88dvh;
+        border-radius: 10px 10px 0 0;
+        animation: sheetSlideUp 220ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .modal-body {
+        padding-bottom: calc(16px + env(safe-area-inset-bottom));
+      }
       .encyclopedia-grid { grid-template-columns: 1fr; }
       .outcome-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .settings-row { flex-direction: column; align-items: stretch; }
+      .settings-row > button,
+      .settings-row > input { width: 100% !important; }
     }
   </style>
 </head>
@@ -905,7 +1378,9 @@
               <button id="btn-title-ency" class="pixel-btn pixel-btn-wood title-btn-lg" type="button">Ensiklopedia</button>
               <button id="btn-title-tutorial" class="pixel-btn pixel-btn-wood title-btn-lg" type="button">Cara Bermain</button>
               <button id="btn-title-settings" class="pixel-btn pixel-btn-wood title-btn-lg" type="button">Pengaturan</button>
+              <button id="btn-title-share" class="pixel-btn title-btn-lg" type="button">Bagikan Gim</button>
             </div>
+            <div id="title-share-feedback" class="share-feedback" aria-live="polite"></div>
           </div>
         </div>
         <div class="title-hint-bar">
@@ -931,18 +1406,24 @@
         </header>
         <div class="story-wrap">
           <div class="pixel-panel story-card">
-            <h2 id="story-title" style="font-family: var(--font-display); font-size: 22px; font-weight: 900;">Mimpi Dua Takar Garam</h2>
+            <div class="story-cinema-header">
+              <h2 id="story-title" class="story-cinema-title">Mimpi Dua Takar Garam</h2>
+              <span id="story-scene-badge" class="story-cinema-meta">Teluk Tomini · Fajar</span>
+            </div>
             <div class="story-canvas-frame">
+              <div class="story-letterbox-top" aria-hidden="true"></div>
               <canvas id="story-scene-canvas" width="480" height="210" data-region="coastal"></canvas>
+              <div class="story-letterbox-bottom" aria-hidden="true"></div>
             </div>
             <div class="story-dialog-row" aria-live="polite">
-              <div id="story-avatar" class="merchant-portrait-box"></div>
-              <div>
+              <div id="story-avatar" class="merchant-portrait-box story-avatar-box"></div>
+              <div style="flex:1;min-width:0;">
                 <div id="story-speaker" style="font-family: var(--font-display); font-size: 12px; font-weight: 900; color: var(--wood-mid);">Narator</div>
-                <p id="story-line" style="font-size: 14px; line-height: 1.5; margin-top: 4px;"></p>
+                <p id="story-line" class="story-line-text"></p>
               </div>
             </div>
             <div class="modal-footer-actions">
+              <button id="btn-story-replay" class="pixel-btn" type="button">Putar Ulang</button>
               <button id="btn-story-next" class="pixel-btn pixel-btn-gold" type="button">Lanjut</button>
             </div>
           </div>
@@ -981,7 +1462,7 @@
       </section>
 
       <!-- 4. ANTARMUKA PASAR PERMAINAN -->
-      <section id="game-shell" class="game-shell" aria-label="Antarmuka Pasar Permainan">
+      <section id="game-shell" class="game-shell" data-mobile-tab="market" aria-label="Antarmuka Pasar Permainan">
         <header class="top-hud">
           <div class="hud-brand">
             <div class="hud-logo-icon" aria-hidden="true">
@@ -1057,7 +1538,7 @@
             </section>
 
             <div class="bottom-panels">
-              <section class="pixel-panel" aria-label="Inventaris Pemain">
+              <section id="panel-bag" class="pixel-panel" aria-label="Inventaris Pemain">
                 <div class="panel-header">
                   <span>TAS RAKA</span>
                   <span id="inv-total-count" class="panel-header-meta tabular">0 barang</span>
@@ -1067,7 +1548,7 @@
                 </div>
               </section>
 
-              <section class="pixel-panel" aria-label="Meja Barter Pedagang">
+              <section id="panel-trade" class="pixel-panel" aria-label="Meja Barter Pedagang">
                 <div class="panel-header">
                   <span>MEJA BARTER</span>
                   <span id="trade-efficiency-badge" class="panel-header-meta tabular">Efisiensi: 100% · 1 Giliran</span>
@@ -1145,6 +1626,7 @@
                 </div>
 
                 <div class="companion-actions">
+                  <button id="btn-kaani-speak" class="pixel-btn" type="button" aria-label="Putar suara dialog Ka'ani">Suara</button>
                   <button id="btn-side-quest" class="pixel-btn pixel-btn-gold" type="button">Misi Sampingan</button>
                   <button id="btn-restart-side" class="pixel-btn pixel-btn-wood" type="button">Ulangi</button>
                 </div>
@@ -1152,6 +1634,31 @@
             </section>
           </aside>
         </div>
+
+        <!-- BILAH BARTER MENEMPEL ANDROID -->
+        <div id="mobile-sticky-trade" class="mobile-sticky-trade" aria-label="Aksi Barter Cepat">
+          <div class="mobile-sticky-info">
+            <span id="mobile-sticky-merchant" class="mobile-sticky-merchant">Pilih Pedagang</span>
+            <span id="mobile-sticky-offer" class="mobile-sticky-offer">Ketuk kios di pasar untuk menukar barang</span>
+          </div>
+          <button id="mobile-btn-trade" class="pixel-btn pixel-btn-gold mobile-sticky-cta" type="button">Periksa Barter</button>
+        </div>
+
+        <!-- BILAH TAB BAWAH ANDROID -->
+        <nav class="mobile-bottom-nav" aria-label="Navigasi Pasar Ponsel">
+          <button class="mobile-tab-btn active" type="button" data-mobile-tab="market">
+            <canvas data-sprite="salt" data-scale="1.25" width="20" height="20" aria-hidden="true"></canvas>
+            <span class="mobile-tab-label">Pasar</span>
+          </button>
+          <button class="mobile-tab-btn" type="button" data-mobile-tab="bag">
+            <canvas data-sprite="scroll" data-scale="1.25" width="20" height="20" aria-hidden="true"></canvas>
+            <span id="mobile-tab-bag-label" class="mobile-tab-label tabular">Tas (0)</span>
+          </button>
+          <button class="mobile-tab-btn" type="button" data-mobile-tab="mission">
+            <canvas data-sprite="kaani" data-scale="1.25" width="20" height="20" aria-hidden="true"></canvas>
+            <span id="mobile-tab-mission-label" class="mobile-tab-label">Misi &amp; Ka'ani</span>
+          </button>
+        </nav>
       </section>
     </main>
   </div>
@@ -1320,6 +1827,20 @@
         </div>
         <div class="settings-row">
           <div>
+            <div class="settings-label-title">Suara Bicara 16-Bit</div>
+            <div class="settings-label-sub">Efek suara bicara khas Raka, Ka'ani, dan Narator</div>
+          </div>
+          <button id="btn-toggle-voice-blip" class="pixel-btn pixel-btn-green" type="button">Aktif</button>
+        </div>
+        <div class="settings-row">
+          <div>
+            <div class="settings-label-title">Kualitas Grafis Shader</div>
+            <div class="settings-label-sub">HD-2D (Ray-Traced &amp; Pantulan Air) atau Klasik</div>
+          </div>
+          <button id="btn-toggle-graphics" class="pixel-btn pixel-btn-green" type="button">HD-2D</button>
+        </div>
+        <div class="settings-row">
+          <div>
             <div class="settings-label-title">Animasi &amp; Gerakan</div>
             <div class="settings-label-sub">Kurangi animasi ombak, hujan, dan partikel di kanvas</div>
           </div>
@@ -1447,11 +1968,13 @@
         </div>
 
         <div class="modal-footer-actions" style="justify-content: center;">
+          <button id="btn-victory-share" class="pixel-btn" type="button">Bagikan</button>
           <button id="btn-victory-quest" class="pixel-btn" type="button">Misi Sampingan</button>
           <button id="btn-victory-play-again" class="pixel-btn" type="button">Main Lagi</button>
           <button id="btn-victory-map" class="pixel-btn pixel-btn-wood" type="button">Peta</button>
           <button id="btn-victory-next" class="pixel-btn pixel-btn-gold" type="button">Bab Berikutnya</button>
         </div>
+        <div id="victory-share-feedback" class="share-feedback" style="text-align:center;" aria-live="polite"></div>
       </div>
     </div>
   </div>
@@ -1640,40 +2163,109 @@
       var PROLOGUE_LINES = [
         {
           speaker: "Narator",
+          voiceProfile: "narrator",
+          voiceKey: "prolog/01_narator_fajar",
           scene: "coastal",
-          text: "Pagi mulai terang di pesisir Teluk Tomini. Di rumah panggung dekat dermaga, Raka terbangun setelah bermimpi tentang sebuah kapal niaga yang penuh kain dan rempah."
+          sceneLabel: "Teluk Tomini · Fajar Pesisir",
+          timeOfDay: "dawn",
+          camera: { zoom: 1.08, panX: -14, panY: -2 },
+          rakaPose: "waking",
+          kaaniPose: "watching",
+          shipX: 355,
+          text: "Fajar menyingsing di pesisir Teluk Tomini. Di dermaga rumah panggung, Raka terbangun setelah bermimpi tentang kapal niaga yang penuh kain sulam dan rempah Nusantara."
         },
         {
           speaker: "Raka",
+          voiceProfile: "raka",
+          voiceKey: "prolog/02_raka_garam",
           scene: "coastal",
-          text: "Ka'ani, warga desa ingin menyiapkan barang untuk pasar dan gelar karya. Kita hanya punya dua kantong garam laut untuk memulai."
+          sceneLabel: "Dermaga Rumah Panggung",
+          timeOfDay: "dawn",
+          camera: { zoom: 1.22, panX: -28, panY: 4 },
+          rakaPose: "holding_salt",
+          kaaniPose: "smiling",
+          shipX: 328,
+          text: "Ka'ani, warga desa ingin menyiapkan barang untuk pasar dan gelar karya. Aku hanya membawa dua takar garam laut untuk memulai."
         },
         {
           speaker: "Ka'ani",
+          voiceProfile: "kaani",
+          voiceKey: "prolog/03_kaani_nilai",
           scene: "coastal",
-          text: "Jangan khawatir! Di pasar barter, nilai barang lahir dari kebutuhan. Dengarkan kabar pasar, periksa stok pedagang, dan susun urutan tukarmu dengan cermat."
+          sceneLabel: "Tepian Pasar Pesisir",
+          timeOfDay: "morning",
+          camera: { zoom: 1.24, panX: 26, panY: 4 },
+          rakaPose: "holding_salt",
+          kaaniPose: "explaining",
+          shipX: 304,
+          text: "Jangan khawatir, Raka! Di pasar barter, nilai lahir dari kebutuhan. Dengarkan kabar pasar, periksa stok pedagang, dan susun urutan tukarmu dengan cermat."
+        },
+        {
+          speaker: "Raka",
+          voiceProfile: "raka",
+          voiceKey: "prolog/04_raka_kapal",
+          scene: "harbor",
+          sceneLabel: "Cakrawala Kapal Niaga",
+          timeOfDay: "morning",
+          camera: { zoom: 1.15, panX: 10, panY: -4 },
+          rakaPose: "pointing",
+          kaaniPose: "beckoning",
+          shipX: 280,
+          text: "Lihat di kejauhan—perahu-perahu sudah mulai merapat! Mari kita telusuri pasar dan wujudkan impian saudagar kita."
         },
         {
           speaker: "Narator",
+          voiceProfile: "narrator",
+          voiceKey: "prolog/05_narator_langkah",
           scene: "coastal",
-          text: "Dengan bekal garam di tas, Raka dan Ka'ani melangkah ke Pasar Desa Pesisir. Petualangan Saudagar Nusantara dimulai!"
+          sceneLabel: "Gerbang Pasar Desa Pesisir",
+          timeOfDay: "morning",
+          camera: { zoom: 1.02, panX: 0, panY: 0 },
+          rakaPose: "walking",
+          kaaniPose: "walking",
+          shipX: 290,
+          text: "Dengan dua takar garam di tas, Raka dan Ka'ani melangkah ke Pasar Desa Pesisir. Petualangan Jejak Barter Nusantara dimulai!"
         }
       ];
 
       var EPILOGUE_LINES = [
         {
           speaker: "Narator",
+          voiceProfile: "narrator",
+          voiceKey: "epilog/01_narator_otanaha",
           scene: "otanaha",
+          sceneLabel: "Bukit Benteng Otanaha",
+          timeOfDay: "golden",
+          camera: { zoom: 1.12, panX: -12, panY: -2 },
+          rakaPose: "holding_salt",
+          kaaniPose: "smiling",
+          shipX: 295,
           text: "Dari dermaga Teluk Tomini hingga perbukitan Benteng Otanaha, setiap pertukaran telah mengajarkan arti kelangkaan, waktu, dan pilihan strategis."
         },
         {
           speaker: "Ka'ani",
+          voiceProfile: "kaani",
+          voiceKey: "epilog/02_kaani_gelar_karya",
           scene: "festival",
+          sceneLabel: "Gelar Karya Desa Nusantara",
+          timeOfDay: "golden",
+          camera: { zoom: 1.22, panX: 20, panY: 4 },
+          rakaPose: "celebrate",
+          kaaniPose: "explaining",
+          shipX: 290,
           text: "Lihatlah, warga kini piawai membaca perubahan pasokan. Bahkan tanpa uang, barang yang tepat di waktu yang tepat membuka jalan bagi semua perajin."
         },
         {
           speaker: "Raka",
+          voiceProfile: "raka",
+          voiceKey: "epilog/03_raka_nusantara",
           scene: "harbor",
+          sceneLabel: "Dermaga Nusantara",
+          timeOfDay: "golden",
+          camera: { zoom: 1.16, panX: -16, panY: 2 },
+          rakaPose: "pointing",
+          kaaniPose: "beckoning",
+          shipX: 270,
           text: "Perjalanan dagang baru saja dimulai. Catatan barter ini akan kita bawa ke pelabuhan-pelabuhan berikutnya di Nusantara!"
         }
       ];
@@ -2493,6 +3085,7 @@
         var enabled = true;
         var musicEnabled = true;
         var ambienceEnabled = true;
+        var voiceBlipEnabled = true;
         var volume = 0.65;
         var currentScreen = "title";
         var currentWeather = "sunny";
@@ -2507,6 +3100,7 @@
         var chatterTimer = null;
         var musicTimer = null;
         var musicStep = 0;
+        var lastBlipMs = 0;
 
         // Gentle Nusantara pentatonic scales per region (16-bit flute/lute feel)
         var SCALES = {
@@ -2555,11 +3149,12 @@
             musicGain.gain.setTargetAtTime(mActive ? 0.25 : 0.0001, now, 0.2);
           }
           if (ambienceBus && waveGainNode && rainGainNode) {
-            var aActive = active && ambienceEnabled && currentScreen === "playing";
-            ambienceBus.gain.setTargetAtTime(aActive ? 0.9 : 0.0001, now, 0.15);
+            var aActive = active && ambienceEnabled && (currentScreen === "playing" || currentScreen === "story");
+            ambienceBus.gain.setTargetAtTime(aActive ? 0.95 : 0.0001, now, 0.15);
             var isSea = currentRegion !== "valley";
-            waveGainNode.gain.setTargetAtTime(isSea ? (currentWeather === "rainy" ? 0.042 : 0.032) : 0.012, now, 0.35);
-            rainGainNode.gain.setTargetAtTime(currentWeather === "rainy" ? 0.025 : 0.0001, now, 0.35);
+            var baseWave = currentScreen === "story" ? 0.045 : (currentWeather === "rainy" ? 0.042 : 0.032);
+            waveGainNode.gain.setTargetAtTime(isSea ? baseWave : 0.012, now, 0.35);
+            rainGainNode.gain.setTargetAtTime(currentWeather === "rainy" && currentScreen === "playing" ? 0.025 : 0.0001, now, 0.35);
           }
         }
 
@@ -2639,11 +3234,11 @@
         function scheduleChatter() {
           if (chatterTimer) window.clearTimeout(chatterTimer);
           chatterTimer = window.setTimeout(function () {
-            if (enabled && ambienceEnabled && currentScreen === "playing" && !document.hidden) {
+            if (enabled && ambienceEnabled && (currentScreen === "playing" || currentScreen === "story") && !document.hidden) {
               playChatterBurst();
             }
             scheduleChatter();
-          }, 900 + Math.floor(Math.random() * 1400));
+          }, 950 + Math.floor(Math.random() * 1450));
         }
 
         function scheduleMusicStep() {
@@ -2759,14 +3354,153 @@
           osc.stop(start + duration + 0.02);
         }
 
+        function playVoiceBlip(profile, ch) {
+          if (!enabled || !voiceBlipEnabled) return;
+          var ac = ensureCtx();
+          if (!ac) return;
+          var nowMs = Date.now();
+          if (nowMs - lastBlipMs < 46) return;
+          lastBlipMs = nowMs;
+
+          var code = ch ? ch.charCodeAt(0) : 65;
+          var isVowel = "aiueoAIUEO".indexOf(ch || "") !== -1;
+          var now = ac.currentTime;
+          var osc = ac.createOscillator();
+          var gain = ac.createGain();
+          var filter = typeof ac.createBiquadFilter === "function" ? ac.createBiquadFilter() : null;
+
+          var base = 225;
+          var pitchSpan = 55;
+          var waveType = "triangle";
+          var formant = 1050;
+          var dur = 0.048;
+          var vol = 0.055;
+
+          if (profile === "kaani") {
+            base = 345;
+            pitchSpan = 85;
+            waveType = "triangle";
+            formant = 1480;
+            dur = 0.045;
+            vol = 0.05;
+          } else if (profile === "narrator") {
+            base = 142;
+            pitchSpan = 28;
+            waveType = "sine";
+            formant = 760;
+            dur = 0.055;
+            vol = 0.055;
+          } else {
+            // Raka: warm, spirited 16-bit lead voice
+            base = 215;
+            pitchSpan = 65;
+            waveType = (code % 3 === 0) ? "square" : "triangle";
+            formant = 1080;
+            dur = 0.048;
+            vol = waveType === "square" ? 0.028 : 0.055;
+          }
+
+          var jitter = ((code * 17) % 100) / 100;
+          var freq = base + jitter * pitchSpan + (isVowel ? 18 : 0);
+          osc.type = waveType;
+          osc.frequency.setValueAtTime(freq, now);
+          osc.frequency.exponentialRampToValueAtTime(freq * (isVowel ? 1.07 : 0.96), now + dur);
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(vol, now + 0.008);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+          if (filter) {
+            filter.type = "bandpass";
+            filter.frequency.setValueAtTime(formant + (isVowel ? 140 : -80), now);
+            filter.Q.setValueAtTime(1.8, now);
+            osc.connect(filter);
+            filter.connect(gain);
+          } else {
+            osc.connect(gain);
+          }
+          gain.connect(masterGain || ac.destination);
+          osc.start(now);
+          osc.stop(now + dur + 0.015);
+        }
+
+        var dubbingFiles = {};
+        var activeDubAudio = null;
+
+        function stopDubbing() {
+          if (activeDubAudio) {
+            try {
+              activeDubAudio.pause();
+              activeDubAudio.currentTime = 0;
+            } catch (e) {}
+            activeDubAudio = null;
+          }
+        }
+
+        function loadDubbingRegistry() {
+          if (typeof window.fetch !== "function") return;
+          window.fetch("/assets/suara/dubbing/available.json")
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (data) {
+              if (data && data.files && typeof data.files === "object") {
+                dubbingFiles = data.files;
+              }
+            })
+            .catch(function () {});
+        }
+
+        function hasDubbing(key) {
+          return !!(key && dubbingFiles && dubbingFiles[key]);
+        }
+
+        function playDubbing(key, callbacks) {
+          stopDubbing();
+          if (!enabled || !key || !dubbingFiles[key]) return false;
+          try {
+            var audio = new window.Audio(dubbingFiles[key]);
+            audio.volume = Math.max(0, Math.min(1, volume));
+            activeDubAudio = audio;
+            var endedCalled = false;
+            function finish() {
+              if (endedCalled) return;
+              endedCalled = true;
+              if (activeDubAudio === audio) activeDubAudio = null;
+              if (callbacks && typeof callbacks.onEnd === "function") callbacks.onEnd();
+            }
+            audio.addEventListener("play", function () {
+              if (callbacks && typeof callbacks.onStart === "function") callbacks.onStart();
+            });
+            audio.addEventListener("ended", finish);
+            audio.addEventListener("error", finish);
+            var p = audio.play();
+            if (p && typeof p.catch === "function") {
+              p.catch(function () { finish(); });
+            }
+            return true;
+          } catch (e) {
+            return false;
+          }
+        }
+
         if (typeof document !== "undefined" && typeof document.addEventListener === "function") {
-          document.addEventListener("visibilitychange", syncLevels);
+          document.addEventListener("visibilitychange", function () {
+            syncLevels();
+            if (document.hidden) stopDubbing();
+          });
         }
 
         return {
+          loadDubbingRegistry: loadDubbingRegistry,
+          hasDubbing: hasDubbing,
+          isDubbingPlaying: function () {
+            return !!(activeDubAudio && !activeDubAudio.paused && !activeDubAudio.ended);
+          },
+          playDubbing: playDubbing,
+          stopDubbing: stopDubbing,
           setEnabled: function (val) {
             enabled = !!val;
-            if (enabled && currentScreen === "playing") startAmbienceAndMusic();
+            if (!enabled) stopDubbing();
+            if (enabled && (currentScreen === "playing" || currentScreen === "story")) startAmbienceAndMusic();
             syncLevels();
           },
           isEnabled: function () { return enabled; },
@@ -2778,16 +3512,22 @@
           isMusicEnabled: function () { return musicEnabled; },
           setAmbienceEnabled: function (val) {
             ambienceEnabled = !!val;
-            if (ambienceEnabled && enabled && currentScreen === "playing") startAmbienceAndMusic();
+            if (ambienceEnabled && enabled && (currentScreen === "playing" || currentScreen === "story")) startAmbienceAndMusic();
             syncLevels();
           },
           isAmbienceEnabled: function () { return ambienceEnabled; },
+          setVoiceBlipEnabled: function (val) {
+            voiceBlipEnabled = !!val;
+          },
+          isVoiceBlipEnabled: function () { return voiceBlipEnabled; },
           setVolume: function (pct) {
             volume = Math.max(0, Math.min(100, Number(pct) || 0)) / 100;
+            if (activeDubAudio) activeDubAudio.volume = volume;
             syncLevels();
           },
           getVolumePercent: function () { return Math.round(volume * 100); },
           updateContext: function (screen, weather, region, fromUserGesture) {
+            if (screen && screen !== currentScreen) stopDubbing();
             if (screen) currentScreen = screen;
             if (weather) currentWeather = weather;
             if (region) currentRegion = region;
@@ -2797,6 +3537,7 @@
               syncLevels();
             }
           },
+          playVoiceBlip: playVoiceBlip,
           playSelect: function () {
             tone(523.25, 0.065, "triangle", 0, 0.055);
           },
@@ -2853,6 +3594,8 @@
             soundEnabled: true,
             musicEnabled: true,
             ambienceEnabled: true,
+            voiceBlipEnabled: true,
+            graphicsQuality: "hd2d",
             volume: 65,
             reducedMotion: false,
             prologueSeen: false,
@@ -3878,6 +4621,24 @@
           "...KKK....KKK...",
           "................"
         ],
+        raka: [
+          ".....KKKKKK.....",
+          "....KDDDDDDK....",
+          "...KDDDDDDDDK...",
+          "...KRRRRRRRRK...",
+          "...KFFFFFFFFK...",
+          "...KFKFFFFKFK...",
+          "...KFFFFFFFFK...",
+          "....KTTTTTTK....",
+          "..KKBBBBBBBBKK..",
+          ".KBBWWWWWWWWBBK.",
+          ".KBBGGGGGGGGBBK.",
+          ".KFFBBBBBBBBFFK.",
+          "...KKUUUUUUKK...",
+          "...KUUK..KUUK...",
+          "...KKK....KKK...",
+          "................"
+        ],
         kaani: [
           ".....KKKKKK.....",
           "....KGGGGGGK....",
@@ -3992,6 +4753,7 @@
         if (!canvas) return;
         var matrix = SPRITES[spriteKey] || SPRITES.scroll;
         var ctx = canvas.getContext("2d");
+        if (!ctx) return;
         ctx.imageSmoothingEnabled = false;
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         var scale = customScale || Math.floor(Math.min(canvas.width, canvas.height) / 16);
@@ -4021,15 +4783,347 @@
       }
 
       /* =========================================================================
-         2. MarketSceneRenderer — Multi-Region 16-bit Pixel-Art Canvas
+         2. HD-2D WebGL2 Ray-Traced Lighting, Shadows & Planar Water Reflections
+         ========================================================================= */
+      var HD2D_VERT = [
+        "#version 300 es",
+        "in vec2 aPos;",
+        "out vec2 vUv;",
+        "void main() {",
+        "  vUv = vec2(aPos.x * 0.5 + 0.5, 0.5 - aPos.y * 0.5);",
+        "  gl_Position = vec4(aPos, 0.0, 1.0);",
+        "}"
+      ].join("\n");
+
+      var HD2D_FRAG = [
+        "#version 300 es",
+        "precision highp float;",
+        "in vec2 vUv;",
+        "out vec4 outColor;",
+        "uniform sampler2D uDiffuseTex;",
+        "uniform sampler2D uMaskTex;",
+        "uniform vec2 uTexSize;",
+        "uniform float uTime;",
+        "uniform float uQuality;",
+        "uniform float uIsRainy;",
+        "uniform float uIsValley;",
+        "uniform float uIsDawn;",
+        "uniform vec2 uSunPos;",
+        "uniform vec2 uWaterBounds;",
+        "uniform vec4 uPointLight0;",
+        "uniform vec4 uPointLight1;",
+        "uniform vec4 uPointLight2;",
+        "",
+        "float hash21(vec2 p) {",
+        "  p = fract(p * vec2(123.34, 456.21));",
+        "  p += dot(p, p + 45.32);",
+        "  return fract(p.x * p.y);",
+        "}",
+        "",
+        "vec3 evalPointLight(vec2 uv, vec4 light, vec3 lightCol) {",
+        "  if (light.z <= 0.001) return vec3(0.0);",
+        "  vec2 aspect = vec2(uTexSize.x / uTexSize.y, 1.0);",
+        "  vec2 diff = (light.xy - uv) * aspect;",
+        "  float dist = length(diff);",
+        "  if (dist > light.w) return vec3(0.0);",
+        "  float atten = pow(max(0.0, 1.0 - dist / light.w), 1.85);",
+        "  float vis = 1.0;",
+        "  vec2 stepDir = (light.xy - uv) / 8.0;",
+        "  for (int i = 1; i <= 7; i++) {",
+        "    vec2 sUv = uv + stepDir * float(i);",
+        "    float occ = texture(uMaskTex, clamp(sUv, 0.0, 1.0)).r;",
+        "    if (occ > 0.65) { vis -= 0.11; }",
+        "  }",
+        "  return lightCol * light.z * atten * clamp(vis, 0.25, 1.0);",
+        "}",
+        "",
+        "void main() {",
+        "  vec2 uv = vUv;",
+        "  vec4 base = texture(uDiffuseTex, uv);",
+        "  if (uQuality < 0.5) {",
+        "    outColor = base;",
+        "    return;",
+        "  }",
+        "",
+        "  vec4 mask = texture(uMaskTex, uv);",
+        "  float occ = mask.r;",
+        "  float surf = mask.g;",
+        "  float emissive = mask.b;",
+        "  vec3 col = base.rgb;",
+        "  vec2 px = 1.0 / uTexSize;",
+        "",
+        "  // 1. REALISTIC PLANAR WATER REFLECTION + FRESNEL + SUN SPECULAR",
+        "  if (uIsValley < 0.5 && surf > 0.78 && occ < 0.25) {",
+        "    float wTop = uWaterBounds.x;",
+        "    float wBot = max(uWaterBounds.y, wTop + 0.05);",
+        "    float depth = clamp((uv.y - wTop) / (wBot - wTop), 0.0, 1.0);",
+        "    float wave1 = sin(uv.x * 86.0 + uTime * 2.8 + uv.y * 42.0);",
+        "    float wave2 = cos(uv.x * 145.0 - uTime * 2.1 + uv.y * 78.0);",
+        "    float wave3 = sin(uv.x * 48.0 + uTime * 1.4);",
+        "    float ripX = (wave1 * 0.55 + wave2 * 0.3 + wave3 * 0.25) * (0.0022 + depth * 0.0035);",
+        "    float ripY = (wave2 * 0.6 + wave1 * 0.4) * (0.004 + depth * 0.005);",
+        "    float mirY = wTop - (uv.y - wTop) * 1.16;",
+        "    vec2 refUv = vec2(clamp(uv.x + ripX, 0.0, 1.0), clamp(mirY + ripY, 0.0, wTop));",
+        "    vec3 refCol = texture(uDiffuseTex, refUv).rgb;",
+        "    vec3 refBlur = texture(uDiffuseTex, clamp(refUv + vec2(px.x * 1.5, 0.0), 0.0, 1.0)).rgb;",
+        "    refCol = mix(refCol, refBlur, 0.35);",
+        "    float fresnel = mix(0.56, 0.24, depth);",
+        "    vec3 deepTint = mix(vec3(0.08, 0.30, 0.42), vec3(0.11, 0.22, 0.30), uIsRainy);",
+        "    col = mix(col, deepTint, 0.22 * depth);",
+        "    col = mix(col, refCol, fresnel);",
+        "",
+        "    // Sun specular glints across ripples",
+        "    float sunDistX = abs(uv.x - uSunPos.x);",
+        "    float sunCorridor = exp(-sunDistX * sunDistX * 42.0);",
+        "    float glint = pow(max(0.0, wave1 * 0.5 + wave2 * 0.5), 6.0);",
+        "    vec3 sunGlintCol = mix(vec3(1.0, 0.90, 0.58), vec3(1.0, 0.68, 0.40), uIsDawn);",
+        "    col += sunGlintCol * glint * sunCorridor * (1.0 - uIsRainy * 0.88) * 0.55;",
+        "    // Rain concentric ripple highlights",
+        "    if (uIsRainy > 0.5) {",
+        "      float rPulse = fract(uTime * 1.7 + hash21(floor(uv * vec2(32.0, 14.0))));",
+        "      float ring = smoothstep(0.15, 0.0, abs(rPulse - 0.5)) * 0.14;",
+        "      col += vec3(0.65, 0.85, 0.95) * ring;",
+        "    }",
+        "  } else if (surf > 0.46 && surf < 0.72 && occ < 0.25) {",
+        "    // Wet rain puddle reflection on plaza stones",
+        "    vec2 pRefUv = clamp(vec2(uv.x + sin(uv.y * 120.0 + uTime * 4.0) * 0.002, uv.y - 0.14), 0.0, 1.0);",
+        "    vec3 pRef = texture(uDiffuseTex, pRefUv).rgb;",
+        "    col = mix(col, pRef * 0.85, 0.42);",
+        "  }",
+        "",
+        "  // 2. 2D RAY-MARCHED DIRECTIONAL SUN SHADOWS ON GROUND & LOW PROPS",
+        "  if (surf > 0.20 && surf < 0.78 && occ < 0.55) {",
+        "    vec2 toSun = normalize(uSunPos - uv);",
+        "    float shadow = 0.0;",
+        "    float stepLen = 0.0065;",
+        "    for (int s = 1; s <= 18; s++) {",
+        "      vec2 sampleUv = uv + toSun * (float(s) * stepLen);",
+        "      if (sampleUv.x < 0.0 || sampleUv.x > 1.0 || sampleUv.y < 0.0 || sampleUv.y > 1.0) break;",
+        "      float h = texture(uMaskTex, sampleUv).r;",
+        "      if (h > 0.52) {",
+        "        float falloff = 1.0 - float(s) / 20.0;",
+        "        shadow += h * falloff * 0.26;",
+        "      }",
+        "    }",
+        "    shadow = clamp(shadow, 0.0, 0.54) * (1.0 - uIsRainy * 0.45);",
+        "    vec3 shadowTint = mix(vec3(0.46, 0.42, 0.56), vec3(0.32, 0.36, 0.52), uIsDawn);",
+        "    col = mix(col, col * shadowTint, shadow);",
+        "  }",
+        "",
+        "  // 3. DYNAMIC WARM POINT LIGHTS (Forge, Lanterns, Dulohupa Windows)",
+        "  vec3 pGlow = vec3(0.0);",
+        "  pGlow += evalPointLight(uv, uPointLight0, vec3(1.0, 0.52, 0.16));",
+        "  pGlow += evalPointLight(uv, uPointLight1, vec3(1.0, 0.78, 0.35));",
+        "  pGlow += evalPointLight(uv, uPointLight2, vec3(1.0, 0.76, 0.32));",
+        "  col += col * pGlow * 0.95 + pGlow * 0.08;",
+        "",
+        "  // 4. VOLUMETRIC CREPUSCULAR SUNBEAMS & EMISSIVE BLOOM",
+        "  if (uIsRainy < 0.5) {",
+        "    vec2 rayStep = (uSunPos - uv) / 12.0;",
+        "    float shaft = 0.0;",
+        "    for (int r = 1; r <= 10; r++) {",
+        "      vec2 rUv = uv + rayStep * float(r);",
+        "      float rOcc = texture(uMaskTex, clamp(rUv, 0.0, 1.0)).r;",
+        "      shaft += (1.0 - smoothstep(0.35, 0.85, rOcc)) * 0.1;",
+        "    }",
+        "    float sunNear = exp(-length((uv - uSunPos) * vec2(1.4, 1.0)) * 2.2);",
+        "    vec3 rayCol = mix(vec3(1.0, 0.88, 0.55), vec3(1.0, 0.62, 0.34), uIsDawn);",
+        "    col += rayCol * shaft * sunNear * (0.14 + uIsDawn * 0.10);",
+        "  }",
+        "",
+        "  // Multi-tap bloom around emissive pixels (sun, embers, windows, trade sparkles)",
+        "  vec3 bloom = vec3(0.0);",
+        "  for (int bx = -1; bx <= 1; bx++) {",
+        "    for (int by = -1; by <= 1; by++) {",
+        "      vec2 bUv = clamp(uv + vec2(float(bx), float(by)) * px * 2.5, 0.0, 1.0);",
+        "      float em = texture(uMaskTex, bUv).b;",
+        "      if (em > 0.35) {",
+        "        bloom += texture(uDiffuseTex, bUv).rgb * em;",
+        "      }",
+        "    }",
+        "  }",
+        "  col += (bloom / 9.0) * 0.45 + base.rgb * emissive * 0.18;",
+        "",
+        "  // Subtle atmospheric grade & vignette",
+        "  vec2 vig = uv - 0.5;",
+        "  float vigFactor = 1.0 - dot(vig, vig) * 0.24;",
+        "  col *= vigFactor;",
+        "  if (uIsDawn > 0.5) {",
+        "    col = mix(col, col * vec3(1.06, 0.96, 0.90), 0.35);",
+        "  }",
+        "  outColor = vec4(clamp(col, 0.0, 1.0), base.a);",
+        "}"
+      ].join("\n");
+
+      function createHD2DTarget(canvas) {
+        if (!canvas) return null;
+        var w = canvas.width;
+        var h = canvas.height;
+        var diffuse = document.createElement("canvas");
+        diffuse.width = w;
+        diffuse.height = h;
+        var mask = document.createElement("canvas");
+        mask.width = w;
+        mask.height = h;
+        var dCtx = diffuse.getContext("2d");
+        var mCtx = mask.getContext("2d");
+
+        var gl = null;
+        try {
+          gl = canvas.getContext("webgl2", { alpha: false, antialias: false, preserveDrawingBuffer: false });
+        } catch (e) {
+          gl = null;
+        }
+
+        if (!gl) {
+          var fallbackCtx = canvas.getContext("2d");
+          return {
+            canvas: canvas,
+            diffuse: diffuse,
+            mask: mask,
+            dCtx: dCtx,
+            mCtx: mCtx,
+            gl: null,
+            present: function () {
+              if (fallbackCtx) {
+                fallbackCtx.imageSmoothingEnabled = false;
+                fallbackCtx.drawImage(diffuse, 0, 0);
+              }
+            }
+          };
+        }
+
+        function compile(type, src) {
+          var sh = gl.createShader(type);
+          gl.shaderSource(sh, src);
+          gl.compileShader(sh);
+          if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+            return null;
+          }
+          return sh;
+        }
+
+        var vs = compile(gl.VERTEX_SHADER, HD2D_VERT);
+        var fs = compile(gl.FRAGMENT_SHADER, HD2D_FRAG);
+        var prog = null;
+        if (vs && fs) {
+          prog = gl.createProgram();
+          gl.attachShader(prog, vs);
+          gl.attachShader(prog, fs);
+          gl.linkProgram(prog);
+          if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) prog = null;
+        }
+
+        if (!prog) {
+          return {
+            canvas: canvas,
+            diffuse: diffuse,
+            mask: mask,
+            dCtx: dCtx,
+            mCtx: mCtx,
+            gl: null,
+            present: function () {}
+          };
+        }
+
+        var buf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+        var posLoc = gl.getAttribLocation(prog, "aPos");
+        gl.enableVertexAttribArray(posLoc);
+        gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+
+        function makeTex(unit) {
+          var tex = gl.createTexture();
+          gl.activeTexture(gl.TEXTURE0 + unit);
+          gl.bindTexture(gl.TEXTURE_2D, tex);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+          return tex;
+        }
+
+        var texDiff = makeTex(0);
+        var texMask = makeTex(1);
+
+        var locs = {
+          uDiffuseTex: gl.getUniformLocation(prog, "uDiffuseTex"),
+          uMaskTex: gl.getUniformLocation(prog, "uMaskTex"),
+          uTexSize: gl.getUniformLocation(prog, "uTexSize"),
+          uTime: gl.getUniformLocation(prog, "uTime"),
+          uQuality: gl.getUniformLocation(prog, "uQuality"),
+          uIsRainy: gl.getUniformLocation(prog, "uIsRainy"),
+          uIsValley: gl.getUniformLocation(prog, "uIsValley"),
+          uIsDawn: gl.getUniformLocation(prog, "uIsDawn"),
+          uSunPos: gl.getUniformLocation(prog, "uSunPos"),
+          uWaterBounds: gl.getUniformLocation(prog, "uWaterBounds"),
+          uPointLight0: gl.getUniformLocation(prog, "uPointLight0"),
+          uPointLight1: gl.getUniformLocation(prog, "uPointLight1"),
+          uPointLight2: gl.getUniformLocation(prog, "uPointLight2")
+        };
+
+        var contextLost = false;
+        canvas.addEventListener("webglcontextlost", function (ev) {
+          ev.preventDefault();
+          contextLost = true;
+        });
+        canvas.addEventListener("webglcontextrestored", function () {
+          contextLost = false;
+        });
+
+        return {
+          canvas: canvas,
+          diffuse: diffuse,
+          mask: mask,
+          dCtx: dCtx,
+          mCtx: mCtx,
+          gl: gl,
+          present: function (opts) {
+            if (contextLost) return;
+            gl.viewport(0, 0, w, h);
+            gl.useProgram(prog);
+            gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+
+            gl.activeTexture(gl.TEXTURE0);
+            gl.bindTexture(gl.TEXTURE_2D, texDiff);
+            gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, diffuse);
+            gl.uniform1i(locs.uDiffuseTex, 0);
+
+            gl.activeTexture(gl.TEXTURE1);
+            gl.bindTexture(gl.TEXTURE_2D, texMask);
+            gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, mask);
+            gl.uniform1i(locs.uMaskTex, 1);
+
+            gl.uniform2f(locs.uTexSize, w, h);
+            gl.uniform1f(locs.uTime, opts.time || 0);
+            gl.uniform1f(locs.uQuality, opts.hd2d ? 1.0 : 0.0);
+            gl.uniform1f(locs.uIsRainy, opts.isRainy ? 1.0 : 0.0);
+            gl.uniform1f(locs.uIsValley, opts.isValley ? 1.0 : 0.0);
+            gl.uniform1f(locs.uIsDawn, opts.isDawn ? 1.0 : 0.0);
+            gl.uniform2f(locs.uSunPos, opts.sunX !== undefined ? opts.sunX : 0.88, opts.sunY !== undefined ? opts.sunY : 0.1);
+            gl.uniform2f(locs.uWaterBounds, opts.waterTop !== undefined ? opts.waterTop : (64 / h), opts.waterBot !== undefined ? opts.waterBot : (92 / h));
+
+            var lights = opts.lights || [];
+            var l0 = lights[0] || [0, 0, 0, 0.1];
+            var l1 = lights[1] || [0, 0, 0, 0.1];
+            var l2 = lights[2] || [0, 0, 0, 0.1];
+            gl.uniform4f(locs.uPointLight0, l0[0], l0[1], l0[2], l0[3]);
+            gl.uniform4f(locs.uPointLight1, l1[0], l1[1], l1[2], l1[3]);
+            gl.uniform4f(locs.uPointLight2, l2[0], l2[1], l2[2], l2[3]);
+
+            gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+          }
+        };
+      }
+
+      /* =========================================================================
+         3. MarketSceneRenderer — Dual-Buffer HD-2D & Cinematic Cutscene Engine
          ========================================================================= */
       var MarketSceneRenderer = (function () {
-        var marketCanvas = null;
-        var titleCanvas = null;
-        var storyCanvas = null;
-        var mCtx = null;
-        var tCtx = null;
-        var sCtx = null;
+        var marketTarget = null;
+        var titleTarget = null;
+        var storyTarget = null;
         var animTime = 0;
         var lastTs = 0;
         var particles = [];
@@ -4037,11 +5131,22 @@
         var raindrops = [];
         var splashes = [];
         var seagulls = [];
+        var fireflies = [];
         var seagullSpawnTimer = 1.2;
         var stateProvider = null;
+        var storyInfoProvider = null;
+        var currentCam = { zoom: 1.0, panX: 0, panY: 0 };
 
         for (var e = 0; e < 14; e++) {
           embers.push({ speed: 8 + (e % 4) * 4, phase: e * 0.7 });
+        }
+        for (var f = 0; f < 18; f++) {
+          fireflies.push({
+            x: (f * 31) % 480,
+            y: 72 + ((f * 19) % 110),
+            phase: f * 0.85,
+            speed: 0.9 + (f % 3) * 0.4
+          });
         }
         for (var r = 0; r < 85; r++) {
           raindrops.push({
@@ -4068,7 +5173,7 @@
           }
         }
 
-        function drawPixelPalm(ctx, baseX, baseY, swayOffset, dry) {
+        function drawPixelPalm(ctx, mCtx, baseX, baseY, swayOffset, dry) {
           for (var seg = 0; seg < 10; seg++) {
             var tx = baseX + Math.floor(Math.sin(seg * 0.25) * 3 + (seg > 6 ? swayOffset * 0.4 : 0));
             var ty = baseY - seg * 5;
@@ -4077,6 +5182,10 @@
             ctx.fillStyle = "#231710";
             ctx.fillRect(tx - 1, ty, 1, 5);
             ctx.fillRect(tx + 5, ty, 1, 5);
+            if (mCtx) {
+              mCtx.fillStyle = "rgb(205, 0, 0)";
+              mCtx.fillRect(tx - 1, ty, 7, 5);
+            }
           }
           var topX = baseX + 2 + Math.floor(swayOffset * 0.6);
           var topY = baseY - 50;
@@ -4094,14 +5203,17 @@
                 ? (s % 2 === 0 ? "#7c6b32" : "#a88f46")
                 : (s % 2 === 0 ? "#478342" : "#6ca653");
               ctx.fillRect(px - 2, py - 1, 4, 3);
+              if (mCtx) {
+                mCtx.fillStyle = "rgb(190, 0, 0)";
+                mCtx.fillRect(px - 2, py - 1, 4, 3);
+              }
             }
           }
         }
 
-        function drawPerahuBoat(ctx, x, y, bob, bigShip) {
+        function drawPerahuBoat(ctx, mCtx, x, y, bob, bigShip) {
           var by = Math.floor(y + bob);
           if (bigShip) {
-            // Larger Nusantara trading ship (Kapal Seberang)
             ctx.fillStyle = "#231710";
             ctx.fillRect(x - 1, by + 2, 56, 12);
             ctx.fillStyle = "#6b4226";
@@ -4116,6 +5228,12 @@
             ctx.fillRect(x + 28, by - 14, 11, 12);
             ctx.fillStyle = "#b3382c";
             ctx.fillRect(x + 20, by - 25, 9, 3);
+            if (mCtx) {
+              mCtx.fillStyle = "rgb(190, 0, 0)";
+              mCtx.fillRect(x - 1, by + 2, 56, 12);
+              mCtx.fillRect(x + 8, by - 19, 14, 19);
+              mCtx.fillRect(x + 28, by - 14, 11, 14);
+            }
             return;
           }
           ctx.fillStyle = "#231710";
@@ -4132,9 +5250,14 @@
           }
           ctx.fillStyle = "#b3382c";
           ctx.fillRect(x + 17, by - 13, 12, 2);
+          if (mCtx) {
+            mCtx.fillStyle = "rgb(180, 0, 0)";
+            mCtx.fillRect(x - 1, by + 4, 34, 6);
+            mCtx.fillRect(x + 15, by - 14, 14, 18);
+          }
         }
 
-        function drawDulohupaHouse(ctx, x, y, w, h) {
+        function drawDulohupaHouse(ctx, mCtx, x, y, w, h) {
           ctx.fillStyle = "#4a2c18";
           ctx.fillRect(x + 4, y + h - 8, 4, 10);
           ctx.fillRect(x + w - 8, y + h - 8, 4, 10);
@@ -4154,30 +5277,46 @@
           }
           ctx.fillStyle = "#d39a2b";
           ctx.fillRect(x + Math.floor(w / 2) - 2, y - 16, 4, 3);
+
+          if (mCtx) {
+            mCtx.fillStyle = "rgb(215, 0, 0)";
+            mCtx.fillRect(x - 2, y - 12, w + 4, h + 10);
+            // Glowing window emissive
+            mCtx.fillStyle = "rgb(215, 0, 235)";
+            mCtx.fillRect(x + 9, y + 7, 6, 6);
+          }
         }
 
-        function drawOtanahaFort(ctx, x, y) {
-          // Three stone fortress towers of Otanaha on the ridge
+        function drawOtanahaFort(ctx, mCtx, x, y) {
           ctx.fillStyle = "#5d6a75";
           ctx.fillRect(x, y, 42, 22);
           ctx.fillStyle = "#7a8691";
           ctx.fillRect(x + 2, y + 2, 38, 18);
-          // Battlements
           for (var bx = 0; bx < 42; bx += 8) {
             ctx.fillStyle = "#3e4852";
             ctx.fillRect(x + bx, y - 4, 5, 4);
           }
-          // Arch gate
           ctx.fillStyle = "#231710";
           ctx.fillRect(x + 16, y + 10, 10, 12);
+          if (mCtx) {
+            mCtx.fillStyle = "rgb(190, 0, 0)";
+            mCtx.fillRect(x, y - 4, 42, 26);
+          }
         }
 
-        function drawBackdropScene(ctx, width, height, t, isRainy, region, shipDocked) {
+        function drawBackdropScene(ctx, mCtx, width, height, t, isRainy, region, shipDocked, timeOfDay) {
           var isValley = region === "valley";
           var isHot = region === "harbor_hot";
           var isOtanaha = region === "otanaha";
           var isFestival = region === "festival";
           var isHarbor = region === "harbor" || isHot;
+          var isDawn = timeOfDay === "dawn";
+          var isGolden = timeOfDay === "golden";
+
+          if (mCtx) {
+            mCtx.fillStyle = "rgb(0, 0, 0)";
+            mCtx.fillRect(0, 0, width, height);
+          }
 
           // 1. Sky
           if (isRainy) {
@@ -4185,7 +5324,14 @@
             ctx.fillRect(0, 0, width, 46);
             ctx.fillStyle = "#65889c";
             ctx.fillRect(0, 46, width, 24);
-          } else if (isValley || isHot) {
+          } else if (isDawn) {
+            ctx.fillStyle = "#3a4f7a";
+            ctx.fillRect(0, 0, width, 22);
+            ctx.fillStyle = "#9c5e6e";
+            ctx.fillRect(0, 22, width, 24);
+            ctx.fillStyle = "#eb9e64";
+            ctx.fillRect(0, 46, width, 24);
+          } else if (isValley || isHot || isGolden) {
             ctx.fillStyle = "#e89c4a";
             ctx.fillRect(0, 0, width, 46);
             ctx.fillStyle = "#f4cb77";
@@ -4197,33 +5343,39 @@
             ctx.fillRect(0, 46, width, 24);
           }
 
+          var sunX = isDawn ? 360 : 416;
+          var sunY = isDawn ? 34 : 10;
           if (!isRainy) {
-            ctx.fillStyle = isValley || isHot ? "#ffdf6b" : "#f4d263";
-            ctx.fillRect(416, 10, 20, 20);
+            ctx.fillStyle = isDawn ? "#ffb55a" : (isValley || isHot || isGolden ? "#ffdf6b" : "#f4d263");
+            ctx.fillRect(sunX, sunY, 20, 20);
             ctx.fillStyle = "#fff6dc";
-            ctx.fillRect(420, 14, 12, 12);
+            ctx.fillRect(sunX + 4, sunY + 4, 12, 12);
+            if (mCtx) {
+              mCtx.fillStyle = "rgb(0, 0, 255)";
+              mCtx.fillRect(sunX - 2, sunY - 2, 24, 24);
+            }
           }
 
           // Clouds
           var cloudSpeed = isRainy ? 10 : 5;
           var c1 = Math.floor((t * cloudSpeed) % (width + 60)) - 50;
           var c2 = Math.floor((t * (cloudSpeed * 0.7) + 220) % (width + 60)) - 50;
-          ctx.fillStyle = isRainy ? "#8fa2ad" : (isValley ? "#ffe8bf" : "#fff9eb");
+          ctx.fillStyle = isRainy ? "#8fa2ad" : (isDawn ? "#f7c2a3" : (isValley ? "#ffe8bf" : "#fff9eb"));
           ctx.fillRect(c1, 14, 38, 10);
           ctx.fillRect(c1 + 6, 10, 24, 6);
           ctx.fillRect(c2, 24, 32, 8);
           ctx.fillRect(c2 + 5, 20, 18, 5);
 
           // Hills
-          ctx.fillStyle = isValley ? "#8c6d3b" : (isRainy ? "#2f5b44" : "#3f7a52");
+          ctx.fillStyle = isValley ? "#8c6d3b" : (isDawn ? "#2d4c49" : (isRainy ? "#2f5b44" : "#3f7a52"));
           for (var hx = 0; hx < width; hx += 4) {
             var hh = (isOtanaha ? 20 : 14) + Math.floor(Math.sin(hx * 0.025) * 6 + Math.cos(hx * 0.05) * 4);
             ctx.fillRect(hx, 64 - hh, 4, hh);
           }
 
           if (isOtanaha) {
-            drawOtanahaFort(ctx, 195, 36);
-            drawOtanahaFort(ctx, 315, 42);
+            drawOtanahaFort(ctx, mCtx, 195, 36);
+            drawOtanahaFort(ctx, mCtx, 315, 42);
           }
 
           // 2. Water / Dry Riverbed
@@ -4232,19 +5384,27 @@
             ctx.fillRect(0, 64, width, 28);
             ctx.fillStyle = "#9c7c48";
             ctx.fillRect(0, 76, width, 16);
-            // Cracked riverbed stones
             for (var rx = 16; rx < width; rx += 32) {
               ctx.fillStyle = "#7a5e32";
               ctx.fillRect(rx, 80, 14, 4);
             }
+            if (mCtx) {
+              mCtx.fillStyle = "rgb(0, 76, 0)";
+              mCtx.fillRect(0, 64, width, 28);
+            }
           } else {
-            ctx.fillStyle = isRainy ? "#18465e" : (isOtanaha ? "#1d6b7a" : "#1d5e7d");
+            ctx.fillStyle = isRainy ? "#18465e" : (isDawn ? "#264e6e" : (isOtanaha ? "#1d6b7a" : "#1d5e7d"));
             ctx.fillRect(0, 64, width, 28);
-            ctx.fillStyle = isRainy ? "#245d78" : (isOtanaha ? "#2d8aa0" : "#2b7fa1");
+            ctx.fillStyle = isRainy ? "#245d78" : (isDawn ? "#3b6c88" : (isOtanaha ? "#2d8aa0" : "#2b7fa1"));
             ctx.fillRect(0, 74, width, 18);
 
+            if (mCtx) {
+              mCtx.fillStyle = "rgb(0, 255, 0)";
+              mCtx.fillRect(0, 64, width, 28);
+            }
+
             var waveShift = Math.floor(t * (isRainy ? 16 : 10));
-            ctx.fillStyle = isRainy ? "#6ca4b5" : "#8ad4df";
+            ctx.fillStyle = isRainy ? "#6ca4b5" : (isDawn ? "#f0ba8b" : "#8ad4df");
             for (var wx = 0; wx < width; wx += 24) {
               var px = (wx + waveShift) % width;
               ctx.fillRect(px, 68, 8, 2);
@@ -4252,14 +5412,13 @@
             }
 
             var boatAmp = isRainy ? 2.4 : 1.5;
-            drawPerahuBoat(ctx, 48, 62, Math.sin(t * 2.4) * boatAmp, false);
+            drawPerahuBoat(ctx, mCtx, 48, 62, Math.sin(t * 2.4) * boatAmp, false);
             if (shipDocked) {
-              drawPerahuBoat(ctx, 290, 56, Math.sin(t * 1.8) * 1.2, true);
+              drawPerahuBoat(ctx, mCtx, 290, 56, Math.sin(t * 1.8) * 1.2, true);
             } else if (!isHarbor) {
-              drawPerahuBoat(ctx, 312, 60, Math.cos(t * 2.1) * boatAmp, false);
+              drawPerahuBoat(ctx, mCtx, 312, 60, Math.cos(t * 2.1) * boatAmp, false);
             } else {
-              // Distant ship approaching on horizon
-              drawPerahuBoat(ctx, 390, 58, Math.cos(t * 1.8) * 1.0, false);
+              drawPerahuBoat(ctx, mCtx, 390, 58, Math.cos(t * 1.8) * 1.0, false);
             }
 
             // Harbor Pier
@@ -4268,9 +5427,17 @@
             ctx.fillRect(10, 82, pierW, 6);
             ctx.fillStyle = "#8c5a32";
             ctx.fillRect(12, 80, pierW - 4, 4);
+            if (mCtx) {
+              mCtx.fillStyle = "rgb(140, 76, 0)";
+              mCtx.fillRect(10, 80, pierW, 8);
+            }
             for (var p = 18; p <= pierW; p += 18) {
               ctx.fillStyle = "#3a2112";
               ctx.fillRect(p, 84, 4, 12);
+              if (mCtx) {
+                mCtx.fillStyle = "rgb(160, 0, 0)";
+                mCtx.fillRect(p, 84, 4, 12);
+              }
             }
           }
 
@@ -4279,6 +5446,11 @@
           ctx.fillRect(0, 92, width, 14);
           ctx.fillStyle = isValley ? "#e3c58e" : (isRainy ? "#cfb98e" : "#efe0b9");
           ctx.fillRect(0, 102, width, height - 102);
+
+          if (mCtx) {
+            mCtx.fillStyle = "rgb(0, 76, 0)";
+            mCtx.fillRect(0, 92, width, height - 92);
+          }
 
           // Path
           ctx.fillStyle = isValley ? "#b38c52" : (isRainy ? "#a38d62" : "#c9ae78");
@@ -4293,28 +5465,36 @@
             ctx.fillStyle = "#5c99ad";
             ctx.fillRect(142, 178, 16, 4);
             ctx.fillRect(298, 184, 18, 4);
+            if (mCtx) {
+              mCtx.fillStyle = "rgb(0, 153, 0)";
+              mCtx.fillRect(142, 178, 16, 4);
+              mCtx.fillRect(298, 184, 18, 4);
+            }
           }
 
-          drawDulohupaHouse(ctx, 134, 70, 44, 30);
-          drawDulohupaHouse(ctx, 278, 70, 46, 30);
+          drawDulohupaHouse(ctx, mCtx, 134, 70, 44, 30);
+          drawDulohupaHouse(ctx, mCtx, 278, 70, 46, 30);
 
           if (isFestival) {
-            // Festive pixel bunting flags across upper plaza
             var flagColors = ["#b3382c", "#f4d263", "#2a7b9b", "#478342", "#8b4b7a"];
             for (var fx = 40; fx < width - 40; fx += 14) {
               ctx.fillStyle = "#231710";
               ctx.fillRect(fx, 86, 14, 1);
               ctx.fillStyle = flagColors[(fx / 14) % flagColors.length];
               ctx.fillRect(fx + 2, 87, 8, 6);
+              if (mCtx) {
+                mCtx.fillStyle = "rgb(140, 0, 160)";
+                mCtx.fillRect(fx + 2, 87, 8, 6);
+              }
             }
           }
 
           var sway = Math.sin(t * (isRainy ? 3.2 : 1.6)) * (isRainy ? 3.5 : 2);
-          drawPixelPalm(ctx, 18, 104, sway, isValley);
-          drawPixelPalm(ctx, 456, 106, -sway, isValley);
+          drawPixelPalm(ctx, mCtx, 18, 104, sway, isValley);
+          drawPixelPalm(ctx, mCtx, 456, 106, -sway, isValley);
         }
 
-        function drawMerchantBooth(ctx, merchant, isSelected, t, isOpen) {
+        function drawMerchantBooth(ctx, mCtx, merchant, isSelected, t, isOpen) {
           var x = merchant.boothX;
           var y = merchant.boothY;
           var w = merchant.boothW;
@@ -4340,7 +5520,11 @@
             ctx.fillRect(x + 4 + i, y + 10, Math.min(8, w - 8 - i), 14);
           }
 
-          // Blacksmith furnace & animated embers
+          if (mCtx && isOpen) {
+            mCtx.fillStyle = "rgb(225, 0, 0)";
+            mCtx.fillRect(x + 4, y + 8, w - 8, h - 14);
+          }
+
           if (merchant.id === "blacksmith") {
             ctx.fillStyle = "#4d5259";
             ctx.fillRect(x + w - 38, y + 24, 26, 38);
@@ -4351,12 +5535,20 @@
             ctx.fillRect(x + w - 31, y + 44 - flicker, 12, 10 + flicker);
             ctx.fillStyle = "#f4d263";
             ctx.fillRect(x + w - 28, y + 47 - (flicker % 2), 6, 7);
+            if (mCtx && isOpen) {
+              mCtx.fillStyle = "rgb(200, 0, 255)";
+              mCtx.fillRect(x + w - 33, y + 40, 16, 14);
+            }
             for (var eb = 0; eb < embers.length; eb++) {
               var em = embers[eb];
               var ey = y + 36 - ((t * em.speed + eb * 5) % 24);
               var ex = x + w - 26 + Math.floor(Math.sin(t * 4 + em.phase) * 4);
               ctx.fillStyle = eb % 2 === 0 ? "#f4d263" : "#e07a2c";
               ctx.fillRect(ex, Math.floor(ey), 2, 2);
+              if (mCtx && isOpen) {
+                mCtx.fillStyle = "rgb(0, 0, 240)";
+                mCtx.fillRect(ex, Math.floor(ey), 2, 2);
+              }
             }
           }
 
@@ -4415,7 +5607,248 @@
             ctx.fillRect(ax - 4, arrowY - 4, 8, 3);
             ctx.fillRect(ax - 2, arrowY - 1, 4, 2);
             ctx.fillRect(ax - 1, arrowY + 1, 2, 1);
+            if (mCtx) {
+              mCtx.fillStyle = "rgb(0, 0, 210)";
+              mCtx.fillRect(ax - 4, arrowY - 4, 8, 6);
+            }
           }
+        }
+
+        function drawAnimatedCutsceneCharacter(ctx, mCtx, who, x, y, pose, t, talking, facingLeft) {
+          var isRaka = who === "raka";
+          var isWalking = pose === "walking";
+          var breath = Math.round(Math.sin(t * (isWalking ? 8 : 3) + (isRaka ? 0 : 1.5)) * 1);
+          var stride = isWalking ? Math.round(Math.sin(t * 9) * 3) : 0;
+          var blink = Math.sin(t * 1.3 + (isRaka ? 0.5 : 2.1)) > 0.96;
+          var mouthOpen = talking ? (Math.sin(t * 22) > -0.1) : false;
+
+          var s = 2;
+          var px = Math.floor(x);
+          var py = Math.floor(y + breath);
+
+          // Ground shadow occluder mask
+          if (mCtx) {
+            mCtx.fillStyle = "rgb(220, 0, 0)";
+            mCtx.fillRect(px - 10, py - 34, 22, 36);
+          }
+
+          // Legs
+          ctx.fillStyle = "#231710";
+          ctx.fillRect(px - 7 + stride, py - 8, 5, 9);
+          ctx.fillRect(px + 2 - stride, py - 8, 5, 9);
+          ctx.fillStyle = "#235c7a";
+          ctx.fillRect(px - 6 + stride, py - 8, 3, 7);
+          ctx.fillRect(px + 3 - stride, py - 8, 3, 7);
+
+          // Torso
+          ctx.fillStyle = "#231710";
+          ctx.fillRect(px - 9, py - 21, 18, 14);
+          if (isRaka) {
+            ctx.fillStyle = "#8c5a32";
+            ctx.fillRect(px - 8, py - 20, 16, 12);
+            ctx.fillStyle = "#fff9eb";
+            ctx.fillRect(px - 5, py - 20, 10, 10);
+            ctx.fillStyle = "#d39a2b";
+            ctx.fillRect(px - 8, py - 11, 16, 3);
+          } else {
+            ctx.fillStyle = "#f4d263";
+            ctx.fillRect(px - 8, py - 20, 16, 12);
+            ctx.fillStyle = "#4ea5bd";
+            ctx.fillRect(px - 5, py - 18, 10, 8);
+            ctx.fillStyle = "#b3382c";
+            ctx.fillRect(px - 8, py - 10, 16, 2);
+          }
+
+          // Head & Hair
+          var headTilt = talking ? Math.round(Math.sin(t * 7) * 1) : 0;
+          var hx = px + headTilt;
+          var hy = py - 35;
+          ctx.fillStyle = "#231710";
+          ctx.fillRect(hx - 9, hy - 2, 18, 16);
+          ctx.fillStyle = "#e8b48a";
+          ctx.fillRect(hx - 7, hy + 4, 14, 9);
+          if (isRaka) {
+            ctx.fillStyle = "#54321c";
+            ctx.fillRect(hx - 8, hy - 1, 16, 6);
+            ctx.fillStyle = "#b3382c";
+            ctx.fillRect(hx - 8, hy + 3, 16, 2);
+          } else {
+            ctx.fillStyle = "#b3382c";
+            ctx.fillRect(hx - 8, hy - 1, 16, 6);
+            ctx.fillStyle = "#d39a2b";
+            ctx.fillRect(hx - 6, hy - 2, 12, 3);
+          }
+
+          // Eyes
+          var eyeOffset = facingLeft ? -1 : 1;
+          ctx.fillStyle = "#231710";
+          if (blink) {
+            ctx.fillRect(hx - 4 + eyeOffset, hy + 7, 3, 1);
+            ctx.fillRect(hx + 2 + eyeOffset, hy + 7, 3, 1);
+          } else {
+            ctx.fillRect(hx - 4 + eyeOffset, hy + 6, 2, 3);
+            ctx.fillRect(hx + 2 + eyeOffset, hy + 6, 2, 3);
+          }
+
+          // Lip-sync mouth
+          if (mouthOpen) {
+            ctx.fillStyle = "#8a291f";
+            ctx.fillRect(hx - 2 + eyeOffset, hy + 10, 4, 2);
+          } else {
+            ctx.fillStyle = "#a36143";
+            ctx.fillRect(hx - 1 + eyeOffset, hy + 10, 3, 1);
+          }
+
+          // Animated Arms & Props
+          var armLift = 0;
+          if (pose === "pointing" || pose === "explaining" || pose === "celebrate") {
+            armLift = -8 + Math.round(Math.sin(t * 6) * 2);
+          } else if (pose === "beckoning") {
+            armLift = -5 + Math.round(Math.sin(t * 7) * 3);
+          } else if (pose === "waking") {
+            armLift = -4;
+          }
+
+          // Back/front arms
+          ctx.fillStyle = "#e8b48a";
+          if (facingLeft) {
+            ctx.fillRect(px - 12, py - 18 + armLift, 4, 7);
+            ctx.fillRect(px + 8, py - 17, 4, 7);
+          } else {
+            ctx.fillRect(px - 12, py - 17, 4, 7);
+            ctx.fillRect(px + 8, py - 18 + armLift, 4, 7);
+          }
+
+          // Raka holding salt sacks prop
+          if (isRaka && (pose === "holding_salt" || pose === "walking")) {
+            var saltX = px + (facingLeft ? -16 : 9);
+            var saltY = py - 16;
+            ctx.fillStyle = "#231710";
+            ctx.fillRect(saltX, saltY, 8, 9);
+            ctx.fillStyle = "#fff9eb";
+            ctx.fillRect(saltX + 1, saltY + 1, 6, 7);
+            ctx.fillStyle = "#d39a2b";
+            ctx.fillRect(saltX + 2, saltY + 1, 4, 2);
+          }
+
+          // Speaking indicator halo dot above speaker
+          if (talking) {
+            var bobDot = Math.round(Math.sin(t * 8) * 2);
+            ctx.fillStyle = "#231710";
+            ctx.fillRect(hx - 4, hy - 11 + bobDot, 8, 6);
+            ctx.fillStyle = "#f4d263";
+            ctx.fillRect(hx - 3, hy - 10 + bobDot, 6, 4);
+            if (mCtx) {
+              mCtx.fillStyle = "rgb(0, 0, 220)";
+              mCtx.fillRect(hx - 3, hy - 10 + bobDot, 6, 4);
+            }
+          }
+        }
+
+        function drawCutsceneScene(target, t, info, reduced) {
+          var ctx = target.dCtx;
+          var mCtx = target.mCtx;
+          var w = target.diffuse.width;
+          var h = target.diffuse.height;
+          var targetCam = (info && info.camera) || { zoom: 1.08, panX: 0, panY: 0 };
+          var lerp = reduced ? 1.0 : 0.06;
+          currentCam.zoom += (targetCam.zoom - currentCam.zoom) * lerp;
+          currentCam.panX += (targetCam.panX - currentCam.panX) * lerp;
+          currentCam.panY += (targetCam.panY - currentCam.panY) * lerp;
+
+          var z = currentCam.zoom;
+          var px = currentCam.panX;
+          var py = currentCam.panY;
+          var region = (info && info.scene) || "coastal";
+          var timeOfDay = (info && info.timeOfDay) || "dawn";
+          var shipX = (info && info.shipX) || 320;
+          var shipBob = Math.sin(t * 1.7) * 1.5;
+
+          ctx.save();
+          mCtx.save();
+          ctx.translate(w / 2 + px, h / 2 + py);
+          ctx.scale(z, z);
+          ctx.translate(-w / 2, -h / 2);
+          mCtx.translate(w / 2 + px, h / 2 + py);
+          mCtx.scale(z, z);
+          mCtx.translate(-w / 2, -h / 2);
+
+          drawBackdropScene(ctx, mCtx, w, h, t, false, region, false, timeOfDay);
+          if (region !== "valley") drawSeagulls(ctx, false);
+
+          // Animated incoming trading vessel
+          drawPerahuBoat(ctx, mCtx, shipX - Math.sin(t * 0.25) * 8, 57, shipBob, true);
+
+          // Foreground Wooden Pier Stage for Raka & Ka'ani
+          ctx.fillStyle = "#3a2112";
+          ctx.fillRect(80, 146, 320, 14);
+          ctx.fillStyle = "#8c5a32";
+          ctx.fillRect(84, 142, 312, 8);
+          ctx.fillStyle = "#b9824f";
+          ctx.fillRect(84, 142, 312, 3);
+          mCtx.fillStyle = "rgb(0, 76, 0)";
+          mCtx.fillRect(80, 142, 320, 18);
+
+          // Pier lantern post casting warm light
+          ctx.fillStyle = "#3a2112";
+          ctx.fillRect(104, 108, 4, 36);
+          ctx.fillStyle = "#f4d263";
+          ctx.fillRect(102, 104, 8, 6);
+          mCtx.fillStyle = "rgb(200, 0, 255)";
+          mCtx.fillRect(101, 103, 10, 8);
+
+          // Animated Raka & Ka'ani
+          var walkOffset = (info && info.rakaPose === "walking") ? Math.sin(t * 0.8) * 14 : 0;
+          var isRakaTalking = !!(info && info.talking && info.speaker === "Raka");
+          var isKaaniTalking = !!(info && info.talking && info.speaker === "Ka'ani");
+          drawAnimatedCutsceneCharacter(
+            ctx, mCtx, "raka", 186 + walkOffset, 144,
+            (info && info.rakaPose) || "holding_salt", t, isRakaTalking, false
+          );
+          drawAnimatedCutsceneCharacter(
+            ctx, mCtx, "kaani", 288 + walkOffset * 0.6, 144,
+            (info && info.kaaniPose) || "smiling", t, isKaaniTalking, true
+          );
+
+          // Dawn fireflies / golden dust motes
+          if (!reduced) {
+            for (var i = 0; i < fireflies.length; i++) {
+              var ff = fireflies[i];
+              var fx = (ff.x + Math.sin(t * ff.speed + ff.phase) * 14) % w;
+              var fy = ff.y + Math.cos(t * 1.1 + ff.phase) * 6;
+              ctx.fillStyle = timeOfDay === "dawn" ? "#ffdf6b" : "#fff9eb";
+              ctx.fillRect(Math.floor(fx), Math.floor(fy), 2, 2);
+              mCtx.fillStyle = "rgb(0, 0, 220)";
+              mCtx.fillRect(Math.floor(fx), Math.floor(fy), 2, 2);
+            }
+          }
+
+          ctx.restore();
+          mCtx.restore();
+
+          // Compute camera-transformed sun & waterline UVs so shader shadows/reflections lock to camera
+          var sunWorldX = timeOfDay === "dawn" ? 370 : 426;
+          var sunWorldY = timeOfDay === "dawn" ? 44 : 20;
+          var sunU = ((sunWorldX - w / 2) * z + w / 2 + px) / w;
+          var sunV = ((sunWorldY - h / 2) * z + h / 2 + py) / h;
+          var waterTop = ((64 - h / 2) * z + h / 2 + py) / h;
+          var waterBot = ((92 - h / 2) * z + h / 2 + py) / h;
+          var lampU = ((106 - w / 2) * z + w / 2 + px) / w;
+          var lampV = ((107 - h / 2) * z + h / 2 + py) / h;
+
+          return {
+            sunX: sunU,
+            sunY: sunV,
+            waterTop: waterTop,
+            waterBot: waterBot,
+            isDawn: timeOfDay === "dawn" || timeOfDay === "golden",
+            isValley: region === "valley",
+            lights: [
+              [lampU, lampV, 0.72 + Math.sin(t * 6.5) * 0.08, 0.28],
+              [0, 0, 0, 0.1],
+              [0, 0, 0, 0.1]
+            ]
+          };
         }
 
         function drawRainWeather(ctx, width, height, dt) {
@@ -4498,7 +5931,7 @@
           }
         }
 
-        function drawParticles(ctx, dt) {
+        function drawParticles(ctx, mCtx, dt) {
           for (var i = particles.length - 1; i >= 0; i--) {
             var p = particles[i];
             p.life -= dt;
@@ -4508,6 +5941,10 @@
             p.vy += 45 * dt;
             ctx.fillStyle = p.color;
             ctx.fillRect(Math.floor(p.x), Math.floor(p.y), 3, 3);
+            if (mCtx) {
+              mCtx.fillStyle = "rgb(0, 0, 255)";
+              mCtx.fillRect(Math.floor(p.x), Math.floor(p.y), 3, 3);
+            }
           }
         }
 
@@ -4518,6 +5955,7 @@
 
           var state = stateProvider ? stateProvider() : null;
           var reduced = state && state.reducedMotion;
+          var hd2d = !(state && state.graphicsQuality === "classic") && !reduced;
           var dt = reduced ? 0 : rawDt;
           animTime += dt;
 
@@ -4527,33 +5965,90 @@
           if (!reduced) updateSeagulls(dt, 480, isRainy);
 
           var titleScreen = document.getElementById("title-screen");
-          if (titleCanvas && titleScreen && titleScreen.style.display !== "none") {
-            tCtx.imageSmoothingEnabled = false;
-            drawBackdropScene(tCtx, titleCanvas.width, titleCanvas.height, animTime, false, "coastal", true);
-            if (region !== "valley") drawSeagulls(tCtx, false);
+          if (titleTarget && titleScreen && titleScreen.style.display !== "none") {
+            titleTarget.dCtx.imageSmoothingEnabled = false;
+            drawBackdropScene(titleTarget.dCtx, titleTarget.mCtx, titleTarget.diffuse.width, titleTarget.diffuse.height, animTime, false, "coastal", true, "golden");
+            drawSeagulls(titleTarget.dCtx, false);
+            titleTarget.present({
+              time: animTime,
+              hd2d: hd2d,
+              isRainy: false,
+              isValley: false,
+              isDawn: true,
+              sunX: 426 / titleTarget.diffuse.width,
+              sunY: 20 / titleTarget.diffuse.height,
+              waterTop: 64 / titleTarget.diffuse.height,
+              waterBot: 92 / titleTarget.diffuse.height,
+              lights: [
+                [144 / 480, 79 / 270, 0.55, 0.22],
+                [288 / 480, 79 / 270, 0.55, 0.22],
+                [0, 0, 0, 0.1]
+              ]
+            });
           }
 
           var storyScreen = document.getElementById("story-screen");
-          if (storyCanvas && storyScreen && storyScreen.style.display !== "none") {
-            sCtx.imageSmoothingEnabled = false;
-            var sRegion = storyCanvas.dataset.region || "coastal";
-            drawBackdropScene(sCtx, storyCanvas.width, storyCanvas.height, animTime, false, sRegion, true);
-            if (sRegion !== "valley") drawSeagulls(sCtx, false);
+          if (storyTarget && storyScreen && storyScreen.style.display !== "none") {
+            storyTarget.dCtx.imageSmoothingEnabled = false;
+            var sInfo = storyInfoProvider ? storyInfoProvider() : { scene: storyTarget.canvas.dataset.region || "coastal" };
+            var camOpts = drawCutsceneScene(storyTarget, animTime, sInfo, reduced);
+            storyTarget.present({
+              time: animTime,
+              hd2d: hd2d,
+              isRainy: false,
+              isValley: camOpts.isValley,
+              isDawn: camOpts.isDawn,
+              sunX: camOpts.sunX,
+              sunY: camOpts.sunY,
+              waterTop: camOpts.waterTop,
+              waterBot: camOpts.waterBot,
+              lights: camOpts.lights
+            });
           }
 
-          if (marketCanvas && mCtx && state && state.merchants && state.merchants.length) {
-            mCtx.imageSmoothingEnabled = false;
-            drawBackdropScene(mCtx, marketCanvas.width, marketCanvas.height, animTime, isRainy, region, shipDocked);
-            if (region !== "valley") drawSeagulls(mCtx, isRainy);
+          if (marketTarget && state && state.merchants && state.merchants.length) {
+            var mw = marketTarget.diffuse.width;
+            var mh = marketTarget.diffuse.height;
+            marketTarget.dCtx.imageSmoothingEnabled = false;
+            drawBackdropScene(marketTarget.dCtx, marketTarget.mCtx, mw, mh, animTime, isRainy, region, shipDocked, region === "harbor_hot" || region === "valley" ? "golden" : "day");
+            if (region !== "valley") drawSeagulls(marketTarget.dCtx, isRainy);
+
+            var forgeLight = [0, 0, 0, 0.1];
             for (var i = 0; i < state.merchants.length; i++) {
               var m = state.merchants[i];
               var isOpen = state.turnsUsed >= (m.opensAtTurn || 0);
-              drawMerchantBooth(mCtx, m, m.id === state.selectedMerchantId, animTime, isOpen);
+              drawMerchantBooth(marketTarget.dCtx, marketTarget.mCtx, m, m.id === state.selectedMerchantId, animTime, isOpen);
+              if (m.id === "blacksmith" && isOpen) {
+                forgeLight = [
+                  (m.boothX + m.boothW - 25) / mw,
+                  (m.boothY + 46) / mh,
+                  0.85 + Math.sin(animTime * 11) * 0.15,
+                  0.32
+                ];
+              }
             }
-            drawParticles(mCtx, dt);
+            drawParticles(marketTarget.dCtx, marketTarget.mCtx, dt);
             if (isRainy && !reduced) {
-              drawRainWeather(mCtx, marketCanvas.width, marketCanvas.height, dt);
+              drawRainWeather(marketTarget.dCtx, mw, mh, dt);
             }
+
+            var houseGlow = isRainy ? 0.65 : 0.35;
+            marketTarget.present({
+              time: animTime,
+              hd2d: hd2d,
+              isRainy: isRainy,
+              isValley: region === "valley",
+              isDawn: region === "harbor_hot" || region === "valley",
+              sunX: 426 / mw,
+              sunY: 20 / mh,
+              waterTop: 64 / mh,
+              waterBot: 92 / mh,
+              lights: [
+                forgeLight,
+                [144 / mw, 79 / mh, houseGlow, 0.24],
+                [288 / mw, 79 / mh, houseGlow, 0.24]
+              ]
+            });
           }
 
           window.requestAnimationFrame(tick);
@@ -4562,34 +6057,35 @@
         function renderRegionThumbnail(canvas, region, shipDocked) {
           if (!canvas) return;
           var ctx = canvas.getContext("2d");
+          if (!ctx) return;
           ctx.imageSmoothingEnabled = false;
-          drawBackdropScene(ctx, canvas.width, canvas.height, 1.2, region === "coastal_windy", region, !!shipDocked);
+          drawBackdropScene(ctx, null, canvas.width, canvas.height, 1.2, region === "coastal_windy", region, !!shipDocked, region === "otanaha" ? "golden" : "day");
         }
 
         return {
-          init: function (getStateFn, onBoothClick) {
+          init: function (getStateFn, onBoothClick, getStoryInfoFn) {
             stateProvider = getStateFn;
-            marketCanvas = document.getElementById("market-canvas");
-            titleCanvas = document.getElementById("title-bg-canvas");
-            storyCanvas = document.getElementById("story-scene-canvas");
-            mCtx = marketCanvas.getContext("2d");
-            tCtx = titleCanvas.getContext("2d");
-            sCtx = storyCanvas ? storyCanvas.getContext("2d") : null;
+            storyInfoProvider = getStoryInfoFn || null;
+            marketTarget = createHD2DTarget(document.getElementById("market-canvas"));
+            titleTarget = createHD2DTarget(document.getElementById("title-bg-canvas"));
+            storyTarget = createHD2DTarget(document.getElementById("story-scene-canvas"));
 
-            marketCanvas.addEventListener("click", function (ev) {
-              var state = stateProvider ? stateProvider() : null;
-              if (!state || !state.merchants) return;
-              var rect = marketCanvas.getBoundingClientRect();
-              var cx = (ev.clientX - rect.left) * (marketCanvas.width / rect.width);
-              var cy = (ev.clientY - rect.top) * (marketCanvas.height / rect.height);
-              for (var i = 0; i < state.merchants.length; i++) {
-                var m = state.merchants[i];
-                if (cx >= m.boothX && cx <= m.boothX + m.boothW && cy >= m.boothY - 10 && cy <= m.boothY + m.boothH) {
-                  if (typeof onBoothClick === "function") onBoothClick(m.id);
-                  return;
+            if (marketTarget && marketTarget.canvas) {
+              marketTarget.canvas.addEventListener("click", function (ev) {
+                var state = stateProvider ? stateProvider() : null;
+                if (!state || !state.merchants) return;
+                var rect = marketTarget.canvas.getBoundingClientRect();
+                var cx = (ev.clientX - rect.left) * (marketTarget.canvas.width / rect.width);
+                var cy = (ev.clientY - rect.top) * (marketTarget.canvas.height / rect.height);
+                for (var i = 0; i < state.merchants.length; i++) {
+                  var m = state.merchants[i];
+                  if (cx >= m.boothX && cx <= m.boothX + m.boothW && cy >= m.boothY - 10 && cy <= m.boothY + m.boothH) {
+                    if (typeof onBoothClick === "function") onBoothClick(m.id);
+                    return;
+                  }
                 }
-              }
-            });
+              });
+            }
 
             window.requestAnimationFrame(tick);
           },
@@ -4636,6 +6132,84 @@
       var UIManager = (function () {
         var lastInventorySnapshot = {};
         var journalFilter = "all";
+        var storyTypeTimer = null;
+        var storyFullText = "";
+        var storyCharIdx = 0;
+        var storyIsTyping = false;
+        var storyOnTalking = null;
+        var storySpeakerName = "Narator";
+        var kaaniPhraseTimer = null;
+
+        function stopStoryTypewriter() {
+          if (storyTypeTimer) {
+            window.clearTimeout(storyTypeTimer);
+            storyTypeTimer = null;
+          }
+          AudioFX.stopDubbing();
+          storyIsTyping = false;
+          var avatarBox = document.getElementById("story-avatar");
+          if (avatarBox) avatarBox.classList.remove("speaking");
+          if (typeof storyOnTalking === "function") {
+            storyOnTalking(false, storySpeakerName);
+          }
+        }
+
+        function finishStoryTypewriter() {
+          if (!storyIsTyping) return;
+          if (storyTypeTimer) {
+            window.clearTimeout(storyTypeTimer);
+            storyTypeTimer = null;
+          }
+          storyIsTyping = false;
+          var lineEl = document.getElementById("story-line");
+          if (lineEl) lineEl.textContent = storyFullText;
+          if (!AudioFX.isDubbingPlaying()) {
+            var avatarBox = document.getElementById("story-avatar");
+            if (avatarBox) avatarBox.classList.remove("speaking");
+            if (typeof storyOnTalking === "function") {
+              storyOnTalking(false, storySpeakerName);
+            }
+          }
+        }
+
+        function speakKaaniPhrase(text, voiceKey) {
+          if (kaaniPhraseTimer) {
+            window.clearInterval(kaaniPhraseTimer);
+            kaaniPhraseTimer = null;
+          }
+          if (voiceKey && AudioFX.isEnabled() && AudioFX.hasDubbing(voiceKey)) {
+            AudioFX.playDubbing(voiceKey);
+            return;
+          }
+          var clean = (text || "Mari susun bartermu dengan cermat!").replace(/[^a-zA-Z0-9]/g, "");
+          if (!clean) clean = "Kaani";
+          var count = Math.min(8, Math.max(4, Math.ceil(clean.length / 8)));
+          var step = 0;
+          AudioFX.playVoiceBlip("kaani", clean.charAt(0));
+          step += 1;
+          kaaniPhraseTimer = window.setInterval(function () {
+            if (step >= count) {
+              window.clearInterval(kaaniPhraseTimer);
+              kaaniPhraseTimer = null;
+              return;
+            }
+            var ch = clean.charAt((step * 3) % clean.length);
+            AudioFX.playVoiceBlip("kaani", ch);
+            step += 1;
+          }, 75);
+        }
+
+        function setMobileTab(tab) {
+          var valid = (tab === "bag" || tab === "mission") ? tab : "market";
+          var shell = document.getElementById("game-shell");
+          if (shell) shell.setAttribute("data-mobile-tab", valid);
+          var btns = document.querySelectorAll(".mobile-tab-btn");
+          for (var i = 0; i < btns.length; i++) {
+            var isMatch = btns[i].getAttribute("data-mobile-tab") === valid;
+            btns[i].classList.toggle("active", isMatch);
+            btns[i].setAttribute("aria-selected", isMatch ? "true" : "false");
+          }
+        }
 
         function openModal(id) {
           var el = document.getElementById(id);
@@ -4655,6 +6229,9 @@
         }
 
         function showScreen(screenName) {
+          if (screenName !== "story-screen") {
+            stopStoryTypewriter();
+          }
           var screens = ["title-screen", "story-screen", "map-screen", "game-shell"];
           for (var i = 0; i < screens.length; i++) {
             var el = document.getElementById(screens[i]);
@@ -4677,24 +6254,91 @@
           }
         }
 
-        function renderStoryScreen(kind, stepIndex) {
+        function renderStoryScreen(kind, stepIndex, onTalkingChange, reducedMotion) {
+          stopStoryTypewriter();
+
           var lines = kind === "prologue" ? Data.PROLOGUE_LINES : Data.EPILOGUE_LINES;
           var item = lines[stepIndex] || lines[0];
+          storySpeakerName = item.speaker || "Narator";
+          storyOnTalking = typeof onTalkingChange === "function" ? onTalkingChange : null;
+
           document.getElementById("story-kicker").textContent = kind === "prologue" ? "Prolog Perjalanan" : "Epilog Saudagar";
           document.getElementById("story-title").textContent = kind === "prologue" ? "Mimpi Dua Takar Garam" : "Catatan Pertama Nusantara";
-          document.getElementById("story-speaker").textContent = item.speaker + " · " + (stepIndex + 1) + " / " + lines.length;
-          document.getElementById("story-line").textContent = item.text;
+          var badgeEl = document.getElementById("story-scene-badge");
+          if (badgeEl) badgeEl.textContent = item.sceneLabel || "Teluk Tomini · Fajar";
+          document.getElementById("story-speaker").textContent = storySpeakerName + " · " + (stepIndex + 1) + " / " + lines.length;
+
           var sceneCanvas = document.getElementById("story-scene-canvas");
           if (sceneCanvas) sceneCanvas.dataset.region = item.scene || "coastal";
 
           var speakerAvatar = document.getElementById("story-avatar");
           speakerAvatar.innerHTML = "";
-          speakerAvatar.appendChild(createMiniSprite(item.speaker === "Ka'ani" ? "kaani" : "bela", 2.5, 40));
+          var avatarKey = storySpeakerName === "Ka'ani" ? "kaani" : (storySpeakerName === "Raka" ? "raka" : "scroll");
+          speakerAvatar.appendChild(createMiniSprite(avatarKey, 2.5, 40));
 
           var nextBtn = document.getElementById("btn-story-next");
           var isLast = stepIndex >= lines.length - 1;
           nextBtn.textContent = isLast ? (kind === "prologue" ? "Masuk Peta Perjalanan" : "Kembali ke Peta") : "Lanjut";
           document.getElementById("btn-story-skip").style.display = kind === "prologue" ? "inline-flex" : "none";
+
+          var lineEl = document.getElementById("story-line");
+          storyFullText = item.text || "";
+          storyCharIdx = 0;
+
+          var hasDub = AudioFX.isEnabled() && item.voiceKey && AudioFX.hasDubbing(item.voiceKey);
+          if (hasDub) {
+            AudioFX.playDubbing(item.voiceKey, {
+              onStart: function () {
+                speakerAvatar.classList.add("speaking");
+                if (storyOnTalking) storyOnTalking(true, storySpeakerName);
+              },
+              onEnd: function () {
+                if (!storyIsTyping) {
+                  speakerAvatar.classList.remove("speaking");
+                  if (storyOnTalking) storyOnTalking(false, storySpeakerName);
+                }
+              }
+            });
+          }
+
+          if (reducedMotion || !storyFullText) {
+            lineEl.textContent = storyFullText;
+            if (!hasDub) {
+              speakerAvatar.classList.remove("speaking");
+              if (storyOnTalking) storyOnTalking(false, storySpeakerName);
+            }
+            return;
+          }
+
+          lineEl.innerHTML = "";
+          var textNode = document.createTextNode("");
+          var cursorEl = document.createElement("span");
+          cursorEl.className = "story-cursor";
+          cursorEl.setAttribute("aria-hidden", "true");
+          lineEl.appendChild(textNode);
+          lineEl.appendChild(cursorEl);
+
+          storyIsTyping = true;
+          speakerAvatar.classList.add("speaking");
+          if (storyOnTalking) storyOnTalking(true, storySpeakerName);
+
+          var voiceProfile = item.voiceProfile || "narrator";
+          function stepType() {
+            if (!storyIsTyping) return;
+            storyCharIdx += 1;
+            textNode.nodeValue = storyFullText.slice(0, storyCharIdx);
+            var ch = storyFullText.charAt(storyCharIdx - 1);
+            if (!hasDub && ch && /[a-zA-Z0-9]/.test(ch)) {
+              AudioFX.playVoiceBlip(voiceProfile, ch);
+            }
+            if (storyCharIdx >= storyFullText.length) {
+              finishStoryTypewriter();
+              return;
+            }
+            var delay = (ch === "." || ch === "!" || ch === "?" || ch === "—") ? 95 : (ch === "," ? 55 : 24);
+            storyTypeTimer = window.setTimeout(stepType, delay);
+          }
+          storyTypeTimer = window.setTimeout(stepType, 40);
         }
 
         function renderMapScreen(saveData) {
@@ -5448,6 +7092,63 @@
           }
         }
 
+        function renderMobileControls(state) {
+          var bagLbl = document.getElementById("mobile-tab-bag-label");
+          if (bagLbl) bagLbl.textContent = "Tas (" + InventoryManager.totalCount() + ")";
+
+          var mTitle = document.getElementById("mobile-sticky-merchant");
+          var mOffer = document.getElementById("mobile-sticky-offer");
+          var mBtn = document.getElementById("mobile-btn-trade");
+          if (!mTitle || !mOffer || !mBtn) return;
+
+          var merchant = null;
+          for (var i = 0; i < state.merchants.length; i++) {
+            if (state.merchants[i].id === state.selectedMerchantId) {
+              merchant = state.merchants[i];
+              break;
+            }
+          }
+
+          if (!merchant) {
+            mTitle.textContent = "Pilih Pedagang";
+            mOffer.textContent = "Ketuk kios di pasar untuk menukar barang";
+            mBtn.disabled = true;
+            mBtn.textContent = "Pilih Kios";
+            return;
+          }
+
+          var isOpen = TradeManager.isMerchantOpen(merchant, state.turnsUsed);
+          var check = TradeManager.canTrade(merchant, state.turnsRemaining, state.turnsUsed);
+          var reqStr = merchant.requires.map(function (r) {
+            return r.qty + " " + Data.ITEMS[r.item].name;
+          }).join(" + ");
+          var giveStr = merchant.gives.map(function (g) {
+            return g.qty + " " + Data.ITEMS[g.item].name;
+          }).join(" + ");
+
+          if (!isOpen) {
+            mTitle.textContent = merchant.name + " · Tiba Giliran " + ((merchant.opensAtTurn || 1) + 1);
+          } else if (merchant.stock <= 0) {
+            mTitle.textContent = merchant.name + " · Stok Habis";
+          } else {
+            mTitle.textContent = merchant.name + " · Stok " + merchant.stock;
+          }
+
+          mOffer.textContent = reqStr + " -> " + giveStr;
+          mBtn.disabled = !check.valid || state.outcome !== "playing";
+          if (state.outcome !== "playing") {
+            mBtn.textContent = "Bab Selesai";
+          } else if (check.valid) {
+            mBtn.textContent = "Periksa Barter";
+          } else if (!isOpen) {
+            mBtn.textContent = "Belum Buka";
+          } else if (merchant.stock <= 0) {
+            mBtn.textContent = "Habis";
+          } else {
+            mBtn.textContent = "Kurang Barang";
+          }
+        }
+
         function renderSettingsControls(saveData, activeWeather, allowWeatherToggle, inGame) {
           var soundBtn = document.getElementById("btn-toggle-sound");
           soundBtn.textContent = AudioFX.isEnabled() ? "Aktif" : "Mati";
@@ -5460,6 +7161,20 @@
           var ambBtn = document.getElementById("btn-toggle-ambience");
           ambBtn.textContent = AudioFX.isAmbienceEnabled() ? "Aktif" : "Mati";
           ambBtn.className = "pixel-btn " + (AudioFX.isAmbienceEnabled() ? "pixel-btn-green" : "");
+
+          var voiceBtn = document.getElementById("btn-toggle-voice-blip");
+          if (voiceBtn) {
+            var vOn = AudioFX.isVoiceBlipEnabled();
+            voiceBtn.textContent = vOn ? "Aktif" : "Mati";
+            voiceBtn.className = "pixel-btn " + (vOn ? "pixel-btn-green" : "");
+          }
+
+          var gfxBtn = document.getElementById("btn-toggle-graphics");
+          if (gfxBtn) {
+            var isClassic = saveData.graphicsQuality === "classic";
+            gfxBtn.textContent = isClassic ? "Klasik" : "HD-2D";
+            gfxBtn.className = "pixel-btn " + (isClassic ? "pixel-btn-wood" : "pixel-btn-green");
+          }
 
           var volRange = document.getElementById("settings-volume");
           volRange.value = String(saveData.volume);
@@ -5526,6 +7241,11 @@
           closeModal: closeModal,
           closeAllModals: closeAllModals,
           showScreen: showScreen,
+          setMobileTab: setMobileTab,
+          stopStoryTypewriter: stopStoryTypewriter,
+          finishStoryTypewriter: finishStoryTypewriter,
+          isStoryTyping: function () { return storyIsTyping; },
+          speakKaaniPhrase: speakKaaniPhrase,
           renderTitleScreen: renderTitleScreen,
           renderStoryScreen: renderStoryScreen,
           renderMapScreen: renderMapScreen,
@@ -5535,6 +7255,7 @@
           renderInventory: renderInventory,
           renderTradePanel: renderTradePanel,
           renderCompanionDialogue: renderCompanionDialogue,
+          renderMobileControls: renderMobileControls,
           renderTradePreviewModal: renderTradePreviewModal,
           renderHistoryModal: renderHistoryModal,
           renderHintsModal: renderHintsModal,
@@ -5554,6 +7275,7 @@
         var saveData = SaveManager.load();
         var activeLevel = LevelManager.getLevelConfig(1);
         var storyState = { kind: "prologue", step: 0 };
+        var storyTalking = { speaker: "Narator", talking: false };
         var clearSaveArmed = false;
 
         var state = {
@@ -5575,8 +7297,29 @@
           feedbackMessage: "",
           feedbackType: "",
           reducedMotion: !!saveData.reducedMotion,
+          graphicsQuality: saveData.graphicsQuality || "hd2d",
           outcome: "playing"
         };
+
+        function getStorySceneInfo() {
+          var lines = storyState.kind === "prologue" ? Data.PROLOGUE_LINES : Data.EPILOGUE_LINES;
+          var item = lines[storyState.step] || lines[0];
+          return {
+            speaker: item.speaker,
+            talking: storyTalking.talking,
+            scene: item.scene || "coastal",
+            timeOfDay: item.timeOfDay || "dawn",
+            camera: item.camera || null,
+            rakaPose: item.rakaPose || "holding_salt",
+            kaaniPose: item.kaaniPose || "smiling",
+            shipX: item.shipX || 310
+          };
+        }
+
+        function onStoryTalkingChange(isTalking, speaker) {
+          storyTalking.talking = !!isTalking;
+          storyTalking.speaker = speaker || "Narator";
+        }
 
         function persistActiveRun() {
           if (state.outcome === "playing") {
@@ -5614,6 +7357,7 @@
           UIManager.renderInventory(activeLevel);
           UIManager.renderTradePanel(state, activeLevel);
           UIManager.renderCompanionDialogue(state, activeLevel);
+          UIManager.renderMobileControls(state);
           UIManager.renderSettingsControls(saveData, state.weather, activeLevel.allowWeatherToggle, isInGameScreen());
         }
 
@@ -5680,6 +7424,7 @@
           state.outcome = "playing";
 
           UIManager.closeAllModals();
+          UIManager.setMobileTab("market");
           UIManager.showScreen("game-shell");
           var rumorEl = document.getElementById("rumor-text");
           if (rumorEl && lvl.rumors && lvl.rumors.length) {
@@ -5792,10 +7537,11 @@
         function openStory(kind) {
           storyState.kind = kind;
           storyState.step = 0;
+          storyTalking = { speaker: "Narator", talking: false };
           UIManager.closeAllModals();
           UIManager.showScreen("story-screen");
-          UIManager.renderStoryScreen(storyState.kind, storyState.step);
           AudioFX.updateContext("story", "sunny", "coastal", true);
+          UIManager.renderStoryScreen(storyState.kind, storyState.step, onStoryTalkingChange, state.reducedMotion);
         }
 
         function openJourneyMap() {
@@ -5862,20 +7608,40 @@
             UIManager.openModal("modal-settings");
           });
 
+          document.getElementById("btn-title-share").addEventListener("click", function () {
+            AudioFX.playSelect();
+            shareGame(
+              "Jelajahi 7 babak teka-teki barter Nusantara di Ancient Merchant!",
+              "title-share-feedback"
+            );
+          });
+
           // Story controls
           document.getElementById("btn-story-skip").addEventListener("click", function () {
+            UIManager.stopStoryTypewriter();
             AudioFX.playSelect();
             saveData.prologueSeen = true;
             SaveManager.save(saveData);
             startLevel(1, true);
           });
 
+          document.getElementById("btn-story-replay").addEventListener("click", function () {
+            AudioFX.playSelect();
+            AudioFX.updateContext("story", "sunny", "coastal", true);
+            UIManager.renderStoryScreen(storyState.kind, storyState.step, onStoryTalkingChange, state.reducedMotion);
+          });
+
           document.getElementById("btn-story-next").addEventListener("click", function () {
             AudioFX.playSelect();
+            AudioFX.updateContext("story", "sunny", "coastal", true);
+            if (UIManager.isStoryTyping()) {
+              UIManager.finishStoryTypewriter();
+              return;
+            }
             var lines = storyState.kind === "prologue" ? Data.PROLOGUE_LINES : Data.EPILOGUE_LINES;
             if (storyState.step + 1 < lines.length) {
               storyState.step += 1;
-              UIManager.renderStoryScreen(storyState.kind, storyState.step);
+              UIManager.renderStoryScreen(storyState.kind, storyState.step, onStoryTalkingChange, state.reducedMotion);
             } else if (storyState.kind === "prologue") {
               saveData.prologueSeen = true;
               SaveManager.save(saveData);
@@ -5955,6 +7721,18 @@
             UIManager.renderHistoryModal(state);
           });
 
+          document.getElementById("btn-kaani-speak").addEventListener("click", function () {
+            AudioFX.updateContext("playing", state.weather, state.region, true);
+            var dlg = document.getElementById("companion-dialogue");
+            var kaaniKey = "kaani/bab_" + state.levelId + "_intro";
+            if (InventoryManager.getCount(activeLevel.targetItem) >= (activeLevel.targetQty || 1)) {
+              kaaniKey = "kaani/bab_" + state.levelId + "_menang";
+            } else if (state.turnsRemaining <= 0) {
+              kaaniKey = "kaani/giliran_habis";
+            }
+            UIManager.speakKaaniPhrase(dlg ? dlg.textContent : "", kaaniKey);
+          });
+
           document.getElementById("btn-side-quest").addEventListener("click", function () {
             AudioFX.playSelect();
             UIManager.renderQuestModal(activeLevel, saveData, "", null);
@@ -5964,6 +7742,20 @@
             AudioFX.playSelect();
             startLevel(activeLevel.id, true);
           });
+
+          // Android bottom tabs & sticky barter action
+          document.getElementById("mobile-btn-trade").addEventListener("click", function () {
+            GameManager.openTradePreview();
+          });
+
+          var mobileTabs = document.querySelectorAll(".mobile-tab-btn");
+          for (var mt = 0; mt < mobileTabs.length; mt++) {
+            mobileTabs[mt].addEventListener("click", function () {
+              var tab = this.getAttribute("data-mobile-tab") || "market";
+              UIManager.setMobileTab(tab);
+              AudioFX.playSelect();
+            });
+          }
 
           // Trade preview confirmation
           document.getElementById("btn-confirm-trade-modal").addEventListener("click", function () {
@@ -6016,6 +7808,23 @@
             renderActiveScreen();
           });
 
+          document.getElementById("btn-toggle-voice-blip").addEventListener("click", function () {
+            var next = !AudioFX.isVoiceBlipEnabled();
+            AudioFX.setVoiceBlipEnabled(next);
+            saveData.voiceBlipEnabled = next;
+            SaveManager.save(saveData);
+            if (next) AudioFX.playVoiceBlip("kaani", "a");
+            renderActiveScreen();
+          });
+
+          document.getElementById("btn-toggle-graphics").addEventListener("click", function () {
+            saveData.graphicsQuality = saveData.graphicsQuality === "classic" ? "hd2d" : "classic";
+            state.graphicsQuality = saveData.graphicsQuality;
+            SaveManager.save(saveData);
+            AudioFX.playSelect();
+            renderActiveScreen();
+          });
+
           document.getElementById("settings-volume").addEventListener("input", function () {
             var val = Number(this.value);
             saveData.volume = val;
@@ -6053,9 +7862,11 @@
             SaveManager.clear();
             saveData = SaveManager.load();
             state.reducedMotion = !!saveData.reducedMotion;
+            state.graphicsQuality = saveData.graphicsQuality || "hd2d";
             AudioFX.setEnabled(saveData.soundEnabled);
             AudioFX.setMusicEnabled(saveData.musicEnabled);
             AudioFX.setAmbienceEnabled(saveData.ambienceEnabled);
+            AudioFX.setVoiceBlipEnabled(saveData.voiceBlipEnabled !== false);
             AudioFX.setVolume(saveData.volume);
             UIManager.closeModal("modal-settings");
             UIManager.renderTitleScreen(saveData);
@@ -6070,6 +7881,14 @@
           });
 
           // Victory & Failure controls
+          document.getElementById("btn-victory-share").addEventListener("click", function () {
+            AudioFX.playSelect();
+            shareGame(
+              "Aku baru menuntaskan " + activeLevel.chapter + " (" + activeLevel.title + ") di Ancient Merchant: Jejak Barter Nusantara!",
+              "victory-share-feedback"
+            );
+          });
+
           document.getElementById("btn-victory-quest").addEventListener("click", function () {
             AudioFX.playSelect();
             UIManager.renderQuestModal(activeLevel, saveData, "", null);
@@ -6151,16 +7970,51 @@
           });
         }
 
+        function shareGame(customText, feedbackId) {
+          var shareUrl = window.location.origin + window.location.pathname;
+          var payload = {
+            title: "Ancient Merchant: Jejak Barter Nusantara",
+            text: customText || "Mainkan gim strategi teka-teki barter HD-2D 16-bit bernuansa Nusantara!",
+            url: shareUrl
+          };
+          var fbEl = document.getElementById(feedbackId);
+          function showFb(msg) {
+            if (!fbEl) return;
+            fbEl.textContent = msg;
+            window.setTimeout(function () {
+              if (fbEl.textContent === msg) fbEl.textContent = "";
+            }, 3500);
+          }
+          if (navigator.share) {
+            navigator.share(payload).then(function () {
+              showFb("Terima kasih telah membagikan gim ini!");
+            }).catch(function () {});
+            return;
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(shareUrl).then(function () {
+              showFb("Tautan gim disalin ke papan klip!");
+            }).catch(function () {
+              showFb("Salin tautan dari bilah alamat peramban.");
+            });
+          } else {
+            showFb("Salin tautan dari bilah alamat peramban.");
+          }
+        }
+
         return {
           init: function () {
             if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
               saveData.reducedMotion = true;
               state.reducedMotion = true;
             }
+            AudioFX.loadDubbingRegistry();
             AudioFX.setEnabled(saveData.soundEnabled);
             AudioFX.setMusicEnabled(saveData.musicEnabled !== false);
             AudioFX.setAmbienceEnabled(saveData.ambienceEnabled !== false);
+            AudioFX.setVoiceBlipEnabled(saveData.voiceBlipEnabled !== false);
             AudioFX.setVolume(saveData.volume !== undefined ? saveData.volume : 65);
+            state.graphicsQuality = saveData.graphicsQuality || "hd2d";
 
             Renderer.renderAllStaticSprites();
             UIManager.renderTitleScreen(saveData);
@@ -6172,7 +8026,8 @@
 
             Renderer.MarketSceneRenderer.init(
               function () { return state; },
-              function (merchantId) { GameManager.selectMerchant(merchantId); }
+              function (merchantId) { GameManager.selectMerchant(merchantId); },
+              getStorySceneInfo
             );
             bindEvents();
             UIManager.showScreen("title-screen");
@@ -6187,6 +8042,15 @@
             state.feedbackMessage = m ? (isOpen ? m.greeting : (m.lockedGreeting || m.greeting)) : "";
             state.feedbackType = "";
             AudioFX.playSelect();
+            if (m && AudioFX.isEnabled()) {
+              var baseKey = "pedagang/bab_" + state.levelId + "/" + m.id;
+              var dubKey = isOpen
+                ? (state.shipDocked && AudioFX.hasDubbing(baseKey + "_event") ? baseKey + "_event" : baseKey + "_sapaan")
+                : baseKey + "_terkunci";
+              if (AudioFX.hasDubbing(dubKey)) {
+                AudioFX.playDubbing(dubKey);
+              }
+            }
             renderActiveScreen();
           },
           openTradePreview: function () {

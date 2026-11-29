@@ -1,0 +1,37 @@
+{
+  "name": "Ancient Merchant: Jejak Barter Nusantara",
+  "short_name": "Ancient Merchant",
+  "description": "Gim strategi teka-teki perdagangan dan barter HD-2D 16-bit bernuansa pesisir Gorontalo dan Nusantara.",
+  "lang": "id-ID",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#4a2c18",
+  "background_color": "#1a120c",
+  "categories": ["games", "education", "puzzle", "strategy"],
+  "icons": [
+    {
+      "src": "/assets/ikon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/ikon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/assets/preview.jpg",
+      "sizes": "1200x675",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "Cuplikan layar HD-2D Ancient Merchant: Jejak Barter Nusantara"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+# Daftar Berkas Dubbing - pedagang/bab_4
+# Simpan berkas audio (.mp3 / .wav / .ogg / .m4a) sesuai nama file di bawah:
+
+yusuf_sapaan.mp3 | [Yusuf · Nelayan] Kapal garam belum tiba! Biasanya 1 Ikan, tapi hari ini kuberi 2 Ikan Segar untuk 1 takar Garam.
+lela_sapaan.mp3 | [Lela · Kain] Punya 2 Ikan Segar? Bawa kemari! Aku tukar langsung dengan 1 gulung Kain Polos.
+rahim_sapaan.mp3 | [Rahim · Kayu] Kalau perlu Kayu Bakar, aku bisa tukar dengan 1 Garam. Tapi apakah misimu butuh kayu?

@@ -1,0 +1,18 @@
+# Daftar Berkas Dubbing - kaani
+# Simpan berkas audio (.mp3 / .wav / .ogg / .m4a) sesuai nama file di bawah:
+
+bab_1_intro.mp3 | [Ka'ani] Pagi di tepian Teluk Tomini! Kepala desa membutuhkan 1 Pedang Besi untuk pengawalan kapal dagang. Kamu hanya membawa 2 Garam laut dan memiliki 3 giliran.
+bab_1_menang.mp3 | [Ka'ani] Pedang Besi berkilau gagah! Kamu telah membuktikan bahwa dua komoditas dasar dapat dirangkai menjadi barang bernilai tinggi.
+bab_2_intro.mp3 | [Ka'ani] Perjalanan berlanjut ke Lembah Pertanian yang dilanda kemarau panjang. Persediaan air bersih menipis! Bantu warga memperoleh air dan bawakan Kain Karawo untuk gelar karya.
+bab_2_menang.mp3 | [Ka'ani] Kain Karawo indah berhasil diperoleh! Sebelum berpisah, Ina menyarankanmu menuju dermaga untuk mencari Upiya Karanji.
+bab_3_intro.mp3 | [Ka'ani] Di Dermaga Pelabuhan, Ari meminta 2 gulung Kain Polos untuk sebuah Upiya Karanji. Setelah transaksi pertamamu, sebuah kapal seberang akan berlabuh membawa Guci Keramik yang menggoda!
+bab_3_menang.mp3 | [Ka'ani] Upiya Karanji aman di tangan! Kamu berhasil menahan godaan guci demi mencapai tujuan utama dalam 3 giliran.
+bab_4_intro.mp3 | [Ka'ani] Angin kencang menunda kapal pengangkut garam! Nelayan Yusuf sangat membutuhkan garam untuk mengolah tangkapannya, sedangkan warga butuh 1 Kain Polos dalam 2 giliran saja.
+bab_4_menang.mp3 | [Ka'ani] 1 Kain Polos berhasil dibawa ke balai desa—bahkan kamu masih menyisakan 1 Garam untuk perjalanan berikutnya!
+bab_5_intro.mp3 | [Ka'ani] Hari Gelar Karya tiba! Warga butuh 2 gulung Kain Polos dalam 3 giliran. Kapal pembawa garam akan berlabuh tepat SETELAH transaksi pertamamu, mengubah harga tukar pasar!
+bab_5_menang.mp3 | [Ka'ani] Dua gulung Kain Polos tiba tepat waktu di Balai Desa! Kamu mengerti kapan harus bertindak sebelum pasar berubah dan kapan harus menyimpan modal.
+bab_6_intro.mp3 | [Ka'ani] Matahari terik menyengat dermaga! Kamu perlu 1 Bubuk Cengkih dalam 3 giliran. Awas: Ikan Segar kini MUDAH RUSAK dan hanya bertahan untuk 1 giliran berikutnya setelah diperoleh!
+bab_6_menang.mp3 | [Ka'ani] Bubuk Cengkih beraroma tajam berhasil diraih sebelum ikan sempat membusuk! Pengaturan urutan waktu membuat barang mudah rusak tetap bernilai.
+bab_7_intro.mp3 | [Ka'ani] Ujian terakhir di kawasan perbukitan Benteng Otanaha! Gabungkan seluruh keahlianmu: kelangkaan, kedatangan kapal dagang setelah giliran ke-2, dan menghindari tawaran yang memboroskan modal.
+bab_7_menang.mp3 | [Ka'ani] Luar biasa! Kain Karawo pusaka dari Bandar Otanaha kini lengkap. Kamu telah menuntaskan seluruh Jejak Barter Nusantara!
+giliran_habis.mp3 | [Ka'ani] Giliran habis sebelum target tercapai. Jangan menyerah—klik Ulangi dan susun urutan transaksi baru!

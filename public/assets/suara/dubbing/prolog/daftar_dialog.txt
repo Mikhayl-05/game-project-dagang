@@ -1,0 +1,8 @@
+# Daftar Berkas Dubbing - prolog
+# Simpan berkas audio (.mp3 / .wav / .ogg / .m4a) sesuai nama file di bawah:
+
+01_narator_fajar.mp3 | [Narator] Fajar menyingsing di pesisir Teluk Tomini. Di dermaga rumah panggung, Raka terbangun setelah bermimpi tentang kapal niaga yang penuh kain sulam dan rempah Nusantara.
+02_raka_garam.mp3 | [Raka] Ka'ani, warga desa ingin menyiapkan barang untuk pasar dan gelar karya. Aku hanya membawa dua takar garam laut untuk memulai.
+03_kaani_nilai.mp3 | [Ka'ani] Jangan khawatir, Raka! Di pasar barter, nilai lahir dari kebutuhan. Dengarkan kabar pasar, periksa stok pedagang, dan susun urutan tukarmu dengan cermat.
+04_raka_kapal.mp3 | [Raka] Lihat di kejauhan—perahu-perahu sudah mulai merapat! Mari kita telusuri pasar dan wujudkan impian saudagar kita.
+05_narator_langkah.mp3 | [Narator] Dengan dua takar garam di tas, Raka dan Ka'ani melangkah ke Pasar Desa Pesisir. Petualangan Jejak Barter Nusantara dimulai!

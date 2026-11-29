@@ -1,0 +1,6 @@
+# Daftar Berkas Dubbing - pedagang/bab_1
+# Simpan berkas audio (.mp3 / .wav / .ogg / .m4a) sesuai nama file di bawah:
+
+fisherman_sapaan.mp3 | [Nelayan] Pasang pagi membawa ikan perak! Tukar 1 Garam laut dengan 1 Ikan Segar tangkapan subuh ini.
+woodcutter_sapaan.mp3 | [Penebang Kayu] Aku membelah kayu keras kering saat matahari terbit. Beri 1 Garam dan bawa pulang 1 Kayu Bakar!
+blacksmith_sapaan.mp3 | [Pandai Besi] Paronku sudah siap! Bawakan 1 Ikan Segar dan 1 Kayu Bakar untuk tungku—lalu akan kutempa Pedang Besi.

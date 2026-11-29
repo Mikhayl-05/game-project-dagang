@@ -1,0 +1,9 @@
+# Daftar Berkas Dubbing - pedagang/bab_7
+# Simpan berkas audio (.mp3 / .wav / .ogg / .m4a) sesuai nama file di bawah:
+
+bela_otanaha_sapaan.mp3 | [Bela · Kain] Lada selalu berharga di bandar ini. Aku punya 2 gulung Kain Polos—masing-masing untuk 1 Lada.
+yusuf_otanaha_sapaan.mp3 | [Yusuf · Danau] Garam sulit sampai ke perbukitan! Untuk 1 Garam, kuberi 2 Ikan Segar sekaligus.
+sani_otanaha_terkunci.mp3 | [Sani · Kapal] Kapalku baru akan tiba setelah transaksi ke-2. Siapkan 1 Kain Polos dan 2 Ikan Segar!
+sani_otanaha_sapaan.mp3 | [Sani · Kapal] Tepat waktu! Tukar 1 Kain Polos dan 2 Ikan Segar ini dengan 1 Guci Keramik pilihan.
+ina_otanaha_sapaan.mp3 | [Ina · Otanaha] Aku butuh 1 Kain Polos untuk disulam dan 1 Guci Keramik untuk menyimpan pewarna alami. Imbalannya 1 Kain Karawo!
+rahim_otanaha_sapaan.mp3 | [Rahim · Kayu] Kayu Bakar berkualitas tinggi, 2 ikat untuk 1 Lada! Tapi cek dulu apakah misimu membutuhkan kayu.
