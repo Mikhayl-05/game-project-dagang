@@ -8,8 +8,9 @@ const __dirname = path.dirname(__filename);
 
 const app = express();
 const PORT = 3000;
-const DUBBING_DIR = path.join(__dirname, 'public/assets/suara/dubbing');
-const MUSIC_BG_DIR = path.join(__dirname, 'public/assets/suara/music-bg');
+const SUARA_DIR = path.join(__dirname, 'public/assets/suara');
+const DUBBING_DIR = path.join(SUARA_DIR, 'dubbing');
+const MUSIC_BG_DIR = path.join(SUARA_DIR, 'music-bg');
 const INDEX_PATH = path.join(__dirname, 'index.html');
 const SW_PATH = path.join(__dirname, 'public/sw.js');
 const AUDIO_EXTS = new Set(['.mp3', '.wav', '.ogg', '.m4a']);
@@ -50,6 +51,12 @@ app.get('/assets/suara/dubbing/available.json', (_req, res) => {
 app.get('/assets/suara/music-bg/available.json', (_req, res) => {
   res.setHeader('Cache-Control', 'no-cache');
   const files = scanAudioFiles(MUSIC_BG_DIR, '/assets/suara/music-bg');
+  for (const ext of ['.mp3', '.ogg', '.wav', '.m4a']) {
+    const directFile = path.join(SUARA_DIR, `music-bg${ext}`);
+    if (fs.existsSync(directFile) && !files['music-bg']) {
+      files['music-bg'] = `/assets/suara/music-bg${ext}`;
+    }
+  }
   res.json({ files, list: Object.values(files) });
 });
 

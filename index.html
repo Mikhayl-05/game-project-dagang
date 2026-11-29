@@ -3336,7 +3336,7 @@
         }
 
         function isMusicScreenActive() {
-          return currentScreen === "playing" || currentScreen === "story" || currentScreen === "map" || (currentScreen === "title" && audioUnlocked);
+          return currentScreen === "playing" || currentScreen === "story" || currentScreen === "map" || currentScreen === "title";
         }
 
         function syncMusicBgState() {
@@ -3511,8 +3511,7 @@
           }
         }
 
-        function ensureMusicBgPlaying() {
-          if (!enabled || !musicEnabled || !audioUnlocked || document.hidden || !isMusicScreenActive()) return;
+        function probeAndPlayMusicBg(forceAutoAttempt) {
           var knownUrl = getDesiredMusicUrl();
           if (knownUrl) {
             startAudioBgElement(knownUrl);
@@ -3525,6 +3524,13 @@
           var baseNames = ["music-bg", "tema_utama", "bgm", "nusantara", "latar", "prolog", "coastal"];
           var exts = [".mp3", ".ogg", ".wav", ".m4a"];
           var candidates = [];
+          // 1. Direct file inside assets/suara/music-bg.* (e.g. assets/suara/music-bg.mp3)
+          for (var b0 = 0; b0 < ASSET_BASES.length; b0++) {
+            for (var e0 = 0; e0 < exts.length; e0++) {
+              candidates.push(ASSET_BASES[b0] + "/suara/music-bg" + exts[e0]);
+            }
+          }
+          // 2. Files inside assets/suara/music-bg/* subfolder
           for (var b = 0; b < ASSET_BASES.length; b++) {
             for (var n = 0; n < baseNames.length; n++) {
               for (var e = 0; e < exts.length; e++) {
@@ -3539,7 +3545,9 @@
               musicBgProbing = false;
               localMusicProbeDone = true;
               resolvedLocalMusicUrl = foundUrl;
-              startAudioBgElement(foundUrl);
+              if (audioUnlocked || forceAutoAttempt) {
+                startAudioBgElement(foundUrl);
+              }
             },
             function () {
               musicBgProbing = false;
@@ -3550,8 +3558,16 @@
           );
         }
 
+        function ensureMusicBgPlaying() {
+          if (!enabled || !musicEnabled || !audioUnlocked || document.hidden || !isMusicScreenActive()) return;
+          probeAndPlayMusicBg(false);
+        }
+
         function loadMusicRegistry() {
-          if (isLocalFile || typeof window.fetch !== "function") return;
+          if (isLocalFile || typeof window.fetch !== "function") {
+            if (enabled && musicEnabled) probeAndPlayMusicBg(true);
+            return;
+          }
           window.fetch("/assets/suara/music-bg/available.json")
             .then(function (r) { return r.ok ? r.json() : null; })
             .then(function (data) {
@@ -3559,12 +3575,19 @@
                 musicBgFiles = data.files;
                 musicBgList = Array.isArray(data.list) ? data.list : Object.keys(data.files).map(function (k) { return data.files[k]; });
                 musicBgLoadedRemote = musicBgList.length > 0;
-                if (audioUnlocked && musicEnabled && enabled) {
-                  ensureMusicBgPlaying();
+              }
+              if (enabled && musicEnabled) {
+                if (musicBgLoadedRemote) {
+                  var url = getDesiredMusicUrl();
+                  if (url) startAudioBgElement(url);
+                } else {
+                  probeAndPlayMusicBg(true);
                 }
               }
             })
-            .catch(function () {});
+            .catch(function () {
+              if (enabled && musicEnabled) probeAndPlayMusicBg(true);
+            });
         }
 
         function createLoopNoiseBuffer(ac, seconds, smoothFactor) {
@@ -3946,22 +3969,25 @@
             if (!enabled) return;
             startAmbienceAndMusic();
           },
+          isMusicAudioPlaying: function () {
+            return !!(activeMusicBgAudio && !activeMusicBgAudio.paused);
+          },
           setEnabled: function (val) {
             enabled = !!val;
             if (!enabled) stopDubbing();
-            if (enabled) startAmbienceAndMusic();
+            if (enabled && audioUnlocked) startAmbienceAndMusic();
             syncLevels();
           },
           isEnabled: function () { return enabled; },
           setMusicEnabled: function (val) {
             musicEnabled = !!val;
-            if (musicEnabled && enabled) startAmbienceAndMusic();
+            if (musicEnabled && enabled && audioUnlocked) startAmbienceAndMusic();
             syncLevels();
           },
           isMusicEnabled: function () { return musicEnabled; },
           setAmbienceEnabled: function (val) {
             ambienceEnabled = !!val;
-            if (ambienceEnabled && enabled && (currentScreen === "playing" || currentScreen === "story")) startAmbienceAndMusic();
+            if (ambienceEnabled && enabled && audioUnlocked && (currentScreen === "playing" || currentScreen === "story")) startAmbienceAndMusic();
             syncLevels();
           },
           isAmbienceEnabled: function () { return ambienceEnabled; },
@@ -8669,12 +8695,12 @@
               saveData.reducedMotion = true;
               state.reducedMotion = true;
             }
-            AudioFX.loadDubbingRegistry();
             AudioFX.setEnabled(saveData.soundEnabled);
             AudioFX.setMusicEnabled(saveData.musicEnabled !== false);
             AudioFX.setAmbienceEnabled(saveData.ambienceEnabled !== false);
             AudioFX.setVoiceBlipEnabled(saveData.voiceBlipEnabled !== false);
             AudioFX.setVolume(saveData.volume !== undefined ? saveData.volume : 65);
+            AudioFX.loadDubbingRegistry();
             state.graphicsQuality = saveData.graphicsQuality || "hd2d";
 
             Renderer.renderAllStaticSprites();
@@ -8694,13 +8720,19 @@
             bindShareInstallModalEvents();
             PWAManager.init();
 
-            // Unlock music-bg / 16-bit BGM cleanly on player's very first interaction anywhere
+            // Unlock music-bg / 16-bit BGM cleanly on player's first interaction (and keep retrying if browser blocked pointerdown)
             function onFirstGesture() {
               AudioFX.unlockFromGesture();
-              document.removeEventListener("pointerdown", onFirstGesture);
-              document.removeEventListener("keydown", onFirstGesture);
+              if (AudioFX.isMusicAudioPlaying() || !AudioFX.isEnabled() || !AudioFX.isMusicEnabled()) {
+                document.removeEventListener("pointerdown", onFirstGesture);
+                document.removeEventListener("click", onFirstGesture);
+                document.removeEventListener("touchend", onFirstGesture);
+                document.removeEventListener("keydown", onFirstGesture);
+              }
             }
             document.addEventListener("pointerdown", onFirstGesture, { passive: true });
+            document.addEventListener("click", onFirstGesture, { passive: true });
+            document.addEventListener("touchend", onFirstGesture, { passive: true });
             document.addEventListener("keydown", onFirstGesture, { passive: true });
 
             var actionParam = "";
