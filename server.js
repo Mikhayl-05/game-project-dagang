@@ -40,43 +40,13 @@ app.get('/assets/suara/dubbing/available.json', (_req, res) => {
 
 app.use('/assets', express.static(path.join(__dirname, 'public/assets'), { maxAge: '1d', etag: true }));
 
-function resolveOrigin(req) {
-  if (process.env.APP_URL) {
-    return process.env.APP_URL.replace(/\/+$/, '');
-  }
-  const host = req.get('x-forwarded-host') || req.get('host');
-  if (!host) return '';
-  const proto = (req.get('x-forwarded-proto') || req.protocol || 'https').split(',')[0].trim();
-  return `${proto}://${host}`;
+function sendIndex(_req, res) {
+  res.sendFile(INDEX_PATH);
 }
 
-function sendIndexWithOg(req, res) {
-  const origin = resolveOrigin(req);
-  if (!origin) {
-    res.sendFile(INDEX_PATH);
-    return;
-  }
-  fs.readFile(INDEX_PATH, 'utf8', (err, html) => {
-    if (err) {
-      res.sendFile(INDEX_PATH);
-      return;
-    }
-    const pageUrl = `${origin}/`;
-    const rendered = html
-      .replace('<link rel="canonical" href="/" />', `<link rel="canonical" href="${pageUrl}" />`)
-      .replace('<meta property="og:url" content="/" />', `<meta property="og:url" content="${pageUrl}" />`)
-      .replace(/content="\/assets\/preview\.jpg"/g, `content="${origin}/assets/preview.jpg"`)
-      .replace(/content="\/assets\/ikon\.png"/g, `content="${origin}/assets/ikon.png"`)
-      .replace(/"url": "\/"/, `"url": "${pageUrl}"`)
-      .replace(/"image": "\/assets\/preview\.jpg"/, `"image": "${origin}/assets/preview.jpg"`)
-      .replace(/"thumbnailUrl": "\/assets\/ikon\.png"/, `"thumbnailUrl": "${origin}/assets/ikon.png"`);
-    res.type('html').send(rendered);
-  });
-}
+app.get('/', sendIndex);
 
-app.get('/', sendIndexWithOg);
-
-app.use(sendIndexWithOg);
+app.use(sendIndex);
 
 app.listen(PORT, '0.0.0.0', () => {
   console.log(`Server running on http://0.0.0.0:${PORT}`);
