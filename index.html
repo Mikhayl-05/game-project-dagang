@@ -14,25 +14,20 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Ancient Merchant" />
   <meta name="msapplication-TileColor" content="#4a2c18" />
-  <meta name="msapplication-TileImage" content="https://barter.mikhayl.my.id/assets/ikon.png" />
+  <meta name="msapplication-TileImage" content="assets/ikon.png" />
 
-  <link rel="canonical" href="https://barter.mikhayl.my.id/" />
-  <link rel="icon" type="image/png" sizes="512x512" href="/assets/ikon.png" />
-  <link rel="shortcut icon" type="image/png" href="/assets/ikon.png" />
-  <link rel="apple-touch-icon" href="/assets/ikon.png" />
-  <link rel="manifest" href="/assets/site.webmanifest" />
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/ikon.png" />
+  <link rel="shortcut icon" type="image/png" href="assets/ikon.png" />
+  <link rel="apple-touch-icon" href="assets/ikon.png" />
 
   <!-- OpenGraph Social Share Metadata -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Ancient Merchant: Jejak Barter Nusantara" />
   <meta property="og:locale" content="id_ID" />
   <meta property="og:locale:alternate" content="en_US" />
-  <meta property="og:url" content="https://barter.mikhayl.my.id/" />
   <meta property="og:title" content="Ancient Merchant: Jejak Barter Nusantara" />
   <meta property="og:description" content="Jelajahi 7 babak pasar tradisional dari Teluk Tomini hingga Benteng Otanaha dalam gim strategi teka-teki barter HD-2D 16-bit tanpa uang!" />
-  <meta property="og:image" content="https://barter.mikhayl.my.id/assets/preview.jpg" />
-  <meta property="og:image:url" content="https://barter.mikhayl.my.id/assets/preview.jpg" />
-  <meta property="og:image:secure_url" content="https://barter.mikhayl.my.id/assets/preview.jpg" />
+  <meta property="og:image" content="assets/preview.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="675" />
@@ -40,40 +35,10 @@
 
   <!-- Twitter / X Social Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:domain" content="barter.mikhayl.my.id" />
-  <meta name="twitter:url" content="https://barter.mikhayl.my.id/" />
   <meta name="twitter:title" content="Ancient Merchant: Jejak Barter Nusantara" />
   <meta name="twitter:description" content="Gim strategi teka-teki barter HD-2D 16-bit bernuansa pesisir Gorontalo dan Nusantara. Kelola kelangkaan, biaya peluang, dan event kapal niaga!" />
-  <meta name="twitter:image" content="https://barter.mikhayl.my.id/assets/preview.jpg" />
+  <meta name="twitter:image" content="assets/preview.jpg" />
   <meta name="twitter:image:alt" content="Cuplikan layar HD-2D Ancient Merchant: Jejak Barter Nusantara" />
-
-  <!-- Schema.org VideoGame Structured Data -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "VideoGame",
-    "name": "Ancient Merchant: Jejak Barter Nusantara",
-    "alternateName": "Jejak Barter Nusantara",
-    "url": "https://barter.mikhayl.my.id/",
-    "image": "https://barter.mikhayl.my.id/assets/preview.jpg",
-    "thumbnailUrl": "https://barter.mikhayl.my.id/assets/ikon.png",
-    "description": "Gim strategi teka-teki perdagangan dan barter piksel HD-2D 16-bit bernuansa pesisir Gorontalo dan Nusantara dengan 7 bab perjalanan, event kapal dagang, barang mudah rusak, serta ensiklopedia budaya.",
-    "applicationCategory": "GameApplication",
-    "gamePlatform": ["Web Browser", "Android Web", "Mobile Web"],
-    "genre": ["Strategy", "Puzzle", "Educational"],
-    "inLanguage": "id-ID",
-    "operatingSystem": "All",
-    "numberOfPlayers": {
-      "@type": "QuantitativeValue",
-      "value": 1
-    },
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "IDR"
-    }
-  }
-  </script>
   <style>
     :root {
       --ink: #231710;
@@ -2140,8 +2105,8 @@
           </button>
 
           <button id="btn-share-copy-link" class="pixel-btn pixel-btn-green share-compact-btn" type="button">
-            <span class="share-compact-title">Salin Link Gim</span>
-            <span class="share-compact-sub">barter.mikhayl.my.id</span>
+            <span class="share-compact-title">Salin Info Gim</span>
+            <span class="share-compact-sub">Ancient Merchant: Jejak Barter Nusantara</span>
           </button>
         </div>
 
@@ -3268,8 +3233,22 @@
         var currentRegion = "coastal";
         var audioUnlocked = false;
 
-        var isLocalFile = typeof window !== "undefined" && window.location && window.location.protocol === "file:";
-        var ASSET_BASES = isLocalFile ? ["assets", "public/assets"] : ["/assets", "assets"];
+        var ASSET_BASE = "assets";
+        // Hybrid audio manifest: isi `sfx` (mis. { click_wood: "assets/suara/sfx/click_wood.mp3" })
+        // untuk menimpa synth 16-bit bawaan secara lokal tanpa network request.
+        var STATIC_AUDIO_MANIFEST = {
+          music: {
+            files: {
+              "music-bg": ASSET_BASE + "/suara/music-bg.mp3"
+            },
+            list: [ASSET_BASE + "/suara/music-bg.mp3"]
+          },
+          dubbing: {
+            files: {}
+          },
+          sfx: {}
+        };
+        var sfxNoiseBuffer = null;
 
         var masterGain = null;
         var musicGain = null;
@@ -3282,17 +3261,14 @@
         var musicStep = 0;
         var lastBlipMs = 0;
 
-        // Background music file registry & HTML5 Audio player (music-bg)
-        var musicBgFiles = {};
-        var musicBgList = [];
-        var musicBgLoadedRemote = false;
+        // Background music static local registry & HTML5 Audio player (music-bg)
+        var musicBgFiles = STATIC_AUDIO_MANIFEST.music.files;
+        var musicBgList = STATIC_AUDIO_MANIFEST.music.list;
+        var musicBgLoadedRemote = musicBgList.length > 0;
         var activeMusicBgAudio = null;
         var activeMusicBgUrl = "";
         var usingMusicBgFile = false;
-        var musicBgProbing = false;
-        var localMusicProbeDone = false;
-        var resolvedLocalMusicUrl = null;
-        var localDubCache = {};
+        var resolvedLocalMusicUrl = ASSET_BASE + "/suara/music-bg.mp3";
 
         // Gentle Nusantara pentatonic scales per region (16-bit flute/lute feel)
         var SCALES = {
@@ -3470,88 +3446,11 @@
           }
         }
 
-        function probeCandidateAudioUrls(candidates, idx, onFound, onNone) {
-          if (idx >= candidates.length) {
-            if (onNone) onNone();
-            return;
-          }
-          var testUrl = candidates[idx];
-          try {
-            var probe = new window.Audio();
-            var settled = false;
-            function cleanup() {
-              probe.removeEventListener("canplay", handleOk);
-              probe.removeEventListener("loadeddata", handleOk);
-              probe.removeEventListener("error", handleErr);
-            }
-            function handleOk() {
-              if (settled) return;
-              settled = true;
-              cleanup();
-              onFound(testUrl);
-            }
-            function handleErr() {
-              if (settled) return;
-              settled = true;
-              cleanup();
-              probeCandidateAudioUrls(candidates, idx + 1, onFound, onNone);
-            }
-            probe.preload = "metadata";
-            probe.addEventListener("canplay", handleOk);
-            probe.addEventListener("loadeddata", handleOk);
-            probe.addEventListener("error", handleErr);
-            probe.src = testUrl;
-            probe.load();
-          } catch (e) {
-            probeCandidateAudioUrls(candidates, idx + 1, onFound, onNone);
-          }
-        }
-
         function probeAndPlayMusicBg(forceAutoAttempt) {
           var knownUrl = getDesiredMusicUrl();
-          if (knownUrl) {
+          if (knownUrl && (audioUnlocked || forceAutoAttempt)) {
             startAudioBgElement(knownUrl);
-            return;
           }
-          if (musicBgProbing || localMusicProbeDone || (!isLocalFile && musicBgLoadedRemote && musicBgList.length > 0)) {
-            return;
-          }
-          musicBgProbing = true;
-          var baseNames = ["music-bg", "tema_utama", "bgm", "nusantara", "latar", "prolog", "coastal"];
-          var exts = [".mp3", ".ogg", ".wav", ".m4a"];
-          var candidates = [];
-          // 1. Direct file inside assets/suara/music-bg.* (e.g. assets/suara/music-bg.mp3)
-          for (var b0 = 0; b0 < ASSET_BASES.length; b0++) {
-            for (var e0 = 0; e0 < exts.length; e0++) {
-              candidates.push(ASSET_BASES[b0] + "/suara/music-bg" + exts[e0]);
-            }
-          }
-          // 2. Files inside assets/suara/music-bg/* subfolder
-          for (var b = 0; b < ASSET_BASES.length; b++) {
-            for (var n = 0; n < baseNames.length; n++) {
-              for (var e = 0; e < exts.length; e++) {
-                candidates.push(ASSET_BASES[b] + "/suara/music-bg/" + baseNames[n] + exts[e]);
-              }
-            }
-          }
-          probeCandidateAudioUrls(
-            candidates,
-            0,
-            function (foundUrl) {
-              musicBgProbing = false;
-              localMusicProbeDone = true;
-              resolvedLocalMusicUrl = foundUrl;
-              if (audioUnlocked || forceAutoAttempt) {
-                startAudioBgElement(foundUrl);
-              }
-            },
-            function () {
-              musicBgProbing = false;
-              localMusicProbeDone = true;
-              usingMusicBgFile = false;
-              syncLevels();
-            }
-          );
         }
 
         function ensureMusicBgPlaying() {
@@ -3560,30 +3459,16 @@
         }
 
         function loadMusicRegistry() {
-          if (isLocalFile || typeof window.fetch !== "function") {
-            if (enabled && musicEnabled) probeAndPlayMusicBg(true);
-            return;
+          musicBgFiles = STATIC_AUDIO_MANIFEST.music.files || {};
+          musicBgList = Array.isArray(STATIC_AUDIO_MANIFEST.music.list) ? STATIC_AUDIO_MANIFEST.music.list : [];
+          musicBgLoadedRemote = musicBgList.length > 0;
+          if (musicBgList.length > 0) {
+            resolvedLocalMusicUrl = musicBgList[0];
           }
-          window.fetch("/assets/suara/music-bg/available.json")
-            .then(function (r) { return r.ok ? r.json() : null; })
-            .then(function (data) {
-              if (data && data.files && typeof data.files === "object") {
-                musicBgFiles = data.files;
-                musicBgList = Array.isArray(data.list) ? data.list : Object.keys(data.files).map(function (k) { return data.files[k]; });
-                musicBgLoadedRemote = musicBgList.length > 0;
-              }
-              if (enabled && musicEnabled) {
-                if (musicBgLoadedRemote) {
-                  var url = getDesiredMusicUrl();
-                  if (url) startAudioBgElement(url);
-                } else {
-                  probeAndPlayMusicBg(true);
-                }
-              }
-            })
-            .catch(function () {
-              if (enabled && musicEnabled) probeAndPlayMusicBg(true);
-            });
+          if (enabled && musicEnabled && audioUnlocked) {
+            var url = getDesiredMusicUrl();
+            if (url) startAudioBgElement(url);
+          }
         }
 
         function createLoopNoiseBuffer(ac, seconds, smoothFactor) {
@@ -3857,7 +3742,7 @@
           osc.stop(now + dur + 0.015);
         }
 
-        var dubbingFiles = {};
+        var dubbingFiles = STATIC_AUDIO_MANIFEST.dubbing.files || {};
         var activeDubAudio = null;
 
         function stopDubbing() {
@@ -3873,15 +3758,7 @@
 
         function loadDubbingRegistry() {
           loadMusicRegistry();
-          if (isLocalFile || typeof window.fetch !== "function") return;
-          window.fetch("/assets/suara/dubbing/available.json")
-            .then(function (r) { return r.ok ? r.json() : null; })
-            .then(function (data) {
-              if (data && data.files && typeof data.files === "object") {
-                dubbingFiles = data.files;
-              }
-            })
-            .catch(function () {});
+          dubbingFiles = STATIC_AUDIO_MANIFEST.dubbing.files || {};
         }
 
         function hasDubbing(key) {
@@ -3892,30 +3769,7 @@
           stopDubbing();
           if (!enabled || !key) return false;
           var srcUrl = dubbingFiles[key];
-          if (!srcUrl && isLocalFile && localDubCache[key]) {
-            srcUrl = localDubCache[key];
-          }
           if (!srcUrl) {
-            if (isLocalFile && localDubCache[key] !== false) {
-              var dubCands = [];
-              var dubExts = [".mp3", ".ogg", ".wav", ".m4a"];
-              for (var b = 0; b < ASSET_BASES.length; b++) {
-                for (var e = 0; e < dubExts.length; e++) {
-                  dubCands.push(ASSET_BASES[b] + "/suara/dubbing/" + key + dubExts[e]);
-                }
-              }
-              probeCandidateAudioUrls(
-                dubCands,
-                0,
-                function (found) {
-                  localDubCache[key] = found;
-                  playDubbing(key, callbacks);
-                },
-                function () {
-                  localDubCache[key] = false;
-                }
-              );
-            }
             return false;
           }
           try {
@@ -3952,6 +3806,213 @@
             if (document.hidden) stopDubbing();
           });
         }
+
+        function getSfxNoiseBuffer(ac) {
+            if (sfxNoiseBuffer && sfxNoiseBuffer.sampleRate === (ac.sampleRate || 44100)) {
+              return sfxNoiseBuffer;
+            }
+            if (typeof ac.createBuffer !== "function") return null;
+            var sr = ac.sampleRate || 44100;
+            var len = Math.floor(sr * 0.35);
+            var buf = ac.createBuffer(1, len, sr);
+            var data = buf.getChannelData(0);
+            for (var i = 0; i < len; i++) {
+              data[i] = Math.random() * 2 - 1;
+            }
+            sfxNoiseBuffer = buf;
+            return buf;
+          }
+
+          function noiseBurst(duration, filterType, startFreq, endFreq, delay, vol, qVal) {
+            var ac = ensureCtx();
+            if (!ac) return;
+            var buf = getSfxNoiseBuffer(ac);
+            if (!buf) return;
+            var start = ac.currentTime + (delay || 0);
+            var src = ac.createBufferSource();
+            src.buffer = buf;
+            var gain = ac.createGain();
+            gain.gain.setValueAtTime(0.0001, start);
+            gain.gain.linearRampToValueAtTime(vol || 0.045, start + Math.min(0.015, duration * 0.25));
+            gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+            if (typeof ac.createBiquadFilter === "function") {
+              var filter = ac.createBiquadFilter();
+              filter.type = filterType || "bandpass";
+              filter.frequency.setValueAtTime(startFreq || 1200, start);
+              if (endFreq && endFreq !== startFreq) {
+                filter.frequency.exponentialRampToValueAtTime(Math.max(80, endFreq), start + duration);
+              }
+              filter.Q.setValueAtTime(qVal || 1.6, start);
+              src.connect(filter);
+              filter.connect(gain);
+            } else {
+              src.connect(gain);
+            }
+            gain.connect(masterGain || ac.destination);
+            src.start(start);
+            src.stop(start + duration + 0.02);
+          }
+
+          function pitchSweep(startFreq, endFreq, duration, type, delay, vol) {
+            var ac = ensureCtx();
+            if (!ac) return;
+            var start = ac.currentTime + (delay || 0);
+            var osc = ac.createOscillator();
+            var gain = ac.createGain();
+            osc.type = type || "triangle";
+            osc.frequency.setValueAtTime(Math.max(40, startFreq), start);
+            osc.frequency.exponentialRampToValueAtTime(Math.max(40, endFreq), start + duration);
+            gain.gain.setValueAtTime(0.0001, start);
+            gain.gain.linearRampToValueAtTime(vol || 0.055, start + 0.008);
+            gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+            osc.connect(gain);
+            gain.connect(masterGain || ac.destination);
+            osc.start(start);
+            osc.stop(start + duration + 0.02);
+          }
+
+          function playSfx(key, synthFn) {
+            if (!enabled) return;
+            var customUrl = key && STATIC_AUDIO_MANIFEST.sfx && STATIC_AUDIO_MANIFEST.sfx[key];
+            if (customUrl) {
+              try {
+                var sfxAudio = new window.Audio(customUrl);
+                sfxAudio.volume = Math.max(0, Math.min(1, volume));
+                var p = sfxAudio.play();
+                if (p && typeof p.catch === "function") {
+                  p.catch(function () {
+                    if (typeof synthFn === "function") synthFn();
+                  });
+                }
+                return;
+              } catch (e) {}
+            }
+            if (typeof synthFn === "function") synthFn();
+          }
+
+          function playClickWood() {
+            playSfx("click_wood", function () {
+              pitchSweep(410, 215, 0.048, "triangle", 0, 0.065);
+              tone(820, 0.025, "sine", 0, 0.025);
+            });
+          }
+
+          function playPaperOpen() {
+            playSfx("paper_open", function () {
+              noiseBurst(0.095, "bandpass", 850, 2400, 0, 0.048, 1.4);
+              tone(620, 0.035, "triangle", 0.02, 0.028);
+            });
+          }
+
+          function playPaperClose() {
+            playSfx("paper_close", function () {
+              noiseBurst(0.085, "bandpass", 2100, 720, 0, 0.042, 1.5);
+              tone(310, 0.04, "triangle", 0.02, 0.025);
+            });
+          }
+
+          function playPageFlip() {
+            playSfx("page_flip", function () {
+              noiseBurst(0.06, "bandpass", 2500, 1450, 0, 0.045, 1.9);
+              pitchSweep(560, 420, 0.032, "triangle", 0.015, 0.032);
+            });
+          }
+
+          function playLockedTap() {
+            playSfx("locked_tap", function () {
+              pitchSweep(155, 92, 0.07, "triangle", 0, 0.06);
+              tone(110, 0.055, "sine", 0.045, 0.04);
+            });
+          }
+
+          function playItemPlace() {
+            playSfx("item_place", function () {
+              pitchSweep(220, 128, 0.06, "triangle", 0, 0.065);
+              tone(659.25, 0.055, "sine", 0.03, 0.038);
+            });
+          }
+
+          function playSoldOut() {
+            playSfx("sold_out", function () {
+              tone(440, 0.09, "triangle", 0, 0.048);
+              tone(329.63, 0.14, "triangle", 0.085, 0.045);
+            });
+          }
+
+          function playSpoilWarn() {
+            playSfx("spoil_warn", function () {
+              tone(880, 0.06, "sine", 0, 0.045);
+              tone(783.99, 0.09, "sine", 0.085, 0.042);
+            });
+          }
+
+          function playSpoilRot() {
+            playSfx("spoil_rot", function () {
+              pitchSweep(290, 118, 0.22, "sawtooth", 0, 0.042);
+              pitchSweep(210, 88, 0.24, "triangle", 0.05, 0.05);
+            });
+          }
+
+          function playShipHorn() {
+            playSfx("ship_horn", function () {
+              noiseBurst(0.18, "bandpass", 520, 1150, 0, 0.035, 1.2);
+              tone(196.0, 0.32, "triangle", 0.04, 0.065);
+              tone(293.66, 0.34, "sine", 0.06, 0.048);
+              tone(392.0, 0.26, "triangle", 0.12, 0.032);
+            });
+          }
+
+          function playHintUnlock() {
+            playSfx("hint_unlock", function () {
+              tone(523.25, 0.07, "triangle", 0, 0.05);
+              tone(659.25, 0.07, "triangle", 0.065, 0.05);
+              tone(783.99, 0.14, "sine", 0.13, 0.055);
+            });
+          }
+
+          function playQuestCorrect() {
+            playSfx("quest_correct", function () {
+              tone(587.33, 0.075, "triangle", 0, 0.052);
+              tone(739.99, 0.075, "triangle", 0.07, 0.052);
+              tone(880.0, 0.075, "triangle", 0.14, 0.055);
+              tone(1174.66, 0.22, "sine", 0.21, 0.06);
+            });
+          }
+
+          function playVillageBuild() {
+            playSfx("village_build", function () {
+              pitchSweep(190, 105, 0.075, "triangle", 0, 0.07);
+              pitchSweep(195, 108, 0.075, "triangle", 0.11, 0.07);
+              tone(987.77, 0.09, "sine", 0.22, 0.052);
+              tone(1318.51, 0.22, "sine", 0.30, 0.058);
+            });
+          }
+
+          function playWeatherRain() {
+            playSfx("weather_rain", function () {
+              noiseBurst(0.22, "bandpass", 1900, 1150, 0, 0.045, 1.3);
+              tone(1046.5, 0.05, "sine", 0.02, 0.03);
+              tone(783.99, 0.06, "sine", 0.08, 0.03);
+              tone(1174.66, 0.07, "sine", 0.14, 0.032);
+            });
+          }
+
+          function playWeatherClear() {
+            playSfx("weather_clear", function () {
+              noiseBurst(0.18, "bandpass", 650, 1650, 0, 0.035, 1.2);
+              tone(523.25, 0.1, "triangle", 0.03, 0.045);
+              tone(659.25, 0.14, "sine", 0.08, 0.045);
+            });
+          }
+
+          function playStarPop(starIdx) {
+            playSfx("star_pop", function () {
+              var notes = [783.99, 987.77, 1174.66];
+              var f = notes[Math.max(0, Math.min(2, (Number(starIdx) || 1) - 1))];
+              tone(f, 0.13, "triangle", 0, 0.058);
+              tone(f * 1.5, 0.11, "sine", 0.035, 0.035);
+            });
+          }
 
         return {
           loadDubbingRegistry: loadDubbingRegistry,
@@ -4013,33 +4074,57 @@
             }
           },
           playVoiceBlip: playVoiceBlip,
-          playSelect: function () {
-            tone(523.25, 0.065, "triangle", 0, 0.055);
-          },
+          playSelect: playClickWood,
+          playClickWood: playClickWood,
+          playPaperOpen: playPaperOpen,
+          playPaperClose: playPaperClose,
+          playPageFlip: playPageFlip,
+          playLockedTap: playLockedTap,
+          playItemPlace: playItemPlace,
+          playSoldOut: playSoldOut,
+          playSpoilWarn: playSpoilWarn,
+          playSpoilRot: playSpoilRot,
+          playShipHorn: playShipHorn,
+          playHintUnlock: playHintUnlock,
+          playQuestCorrect: playQuestCorrect,
+          playVillageBuild: playVillageBuild,
+          playWeatherRain: playWeatherRain,
+          playWeatherClear: playWeatherClear,
+          playStarPop: playStarPop,
           playTrade: function () {
-            tone(523.25, 0.075, "square", 0, 0.05);
-            tone(659.25, 0.075, "square", 0.065, 0.05);
-            tone(783.99, 0.13, "square", 0.13, 0.06);
+            playSfx("trade", function () {
+              tone(523.25, 0.075, "square", 0, 0.05);
+              tone(659.25, 0.075, "square", 0.065, 0.05);
+              tone(783.99, 0.13, "square", 0.13, 0.06);
+            });
           },
           playEvent: function () {
-            tone(392.0, 0.1, "triangle", 0, 0.06);
-            tone(523.25, 0.12, "triangle", 0.09, 0.06);
-            tone(659.25, 0.18, "triangle", 0.18, 0.07);
+            playSfx("event", function () {
+              tone(392.0, 0.1, "triangle", 0, 0.06);
+              tone(523.25, 0.12, "triangle", 0.09, 0.06);
+              tone(659.25, 0.18, "triangle", 0.18, 0.07);
+            });
           },
           playError: function () {
-            tone(196, 0.11, "sawtooth", 0, 0.05);
-            tone(164.8, 0.14, "sawtooth", 0.09, 0.05);
+            playSfx("error", function () {
+              tone(196, 0.11, "sawtooth", 0, 0.05);
+              tone(164.8, 0.14, "sawtooth", 0.09, 0.05);
+            });
           },
           playVictory: function () {
-            tone(523.25, 0.1, "square", 0, 0.06);
-            tone(659.25, 0.1, "square", 0.1, 0.06);
-            tone(783.99, 0.1, "square", 0.2, 0.06);
-            tone(1046.5, 0.3, "square", 0.3, 0.07);
+            playSfx("victory", function () {
+              tone(523.25, 0.1, "square", 0, 0.06);
+              tone(659.25, 0.1, "square", 0.1, 0.06);
+              tone(783.99, 0.1, "square", 0.2, 0.06);
+              tone(1046.5, 0.3, "square", 0.3, 0.07);
+            });
           },
           playDefeat: function () {
-            tone(392, 0.15, "triangle", 0, 0.06);
-            tone(349.2, 0.15, "triangle", 0.15, 0.06);
-            tone(293.7, 0.28, "triangle", 0.3, 0.06);
+            playSfx("defeat", function () {
+              tone(392, 0.15, "triangle", 0, 0.06);
+              tone(349.2, 0.15, "triangle", 0.15, 0.06);
+              tone(293.7, 0.28, "triangle", 0.3, 0.06);
+            });
           }
         };
       })();
@@ -6739,21 +6824,50 @@
           }
         }
 
+        var modalZCounter = 50;
+        var PAPER_MODAL_IDS = {
+          "modal-encyclopedia": true,
+          "modal-hints": true,
+          "modal-history": true,
+          "modal-settings": true,
+          "modal-share-install": true,
+          "modal-tutorial": true,
+          "modal-quest": true,
+          "modal-village": true
+        };
+
         function openModal(id) {
           var el = document.getElementById(id);
-          if (el) el.classList.add("open");
+          if (el) {
+            var wasOpen = el.classList.contains("open");
+            modalZCounter += 1;
+            el.style.zIndex = String(modalZCounter);
+            el.classList.add("open");
+            if (!wasOpen && PAPER_MODAL_IDS[id] && global.AMAudio && typeof global.AMAudio.playPaperOpen === "function") {
+              global.AMAudio.playPaperOpen();
+            }
+          }
         }
 
         function closeModal(id) {
           var el = document.getElementById(id);
-          if (el) el.classList.remove("open");
+          if (el) {
+            var wasOpen = el.classList.contains("open");
+            el.classList.remove("open");
+            el.style.zIndex = "";
+            if (wasOpen && PAPER_MODAL_IDS[id] && global.AMAudio && typeof global.AMAudio.playPaperClose === "function") {
+              global.AMAudio.playPaperClose();
+            }
+          }
         }
 
         function closeAllModals() {
           var modals = document.querySelectorAll(".modal-backdrop.open");
           for (var i = 0; i < modals.length; i++) {
             modals[i].classList.remove("open");
+            modals[i].style.zIndex = "";
           }
+          modalZCounter = 50;
         }
 
         function showScreen(screenName) {
@@ -6940,8 +7054,21 @@
               btn.disabled = !unlocked;
               btn.textContent = !unlocked ? "Terkunci" : hasSavedRun ? "Lanjutkan" : completed ? "Main Lagi" : "Mulai Bab";
               btn.addEventListener("click", function () {
+                if (!unlocked) {
+                  if (global.AMAudio && typeof global.AMAudio.playLockedTap === "function") {
+                    global.AMAudio.playLockedTap();
+                  }
+                  return;
+                }
                 GameManager.startLevel(lvl.id, !hasSavedRun);
               });
+              if (!unlocked) {
+                card.addEventListener("click", function () {
+                  if (global.AMAudio && typeof global.AMAudio.playLockedTap === "function") {
+                    global.AMAudio.playLockedTap();
+                  }
+                });
+              }
 
               var footer = document.createElement("div");
               footer.className = "map-card-footer";
@@ -7743,6 +7870,15 @@
           starsWrap.setAttribute("aria-label", payload.stars + " dari 3 Bintang Diraih");
           for (var s = 1; s <= 3; s++) {
             starsWrap.appendChild(createMiniSprite(s <= payload.stars ? "star" : "starEmpty", 2.25, 36));
+            if (s <= payload.stars) {
+              (function (starIndex) {
+                window.setTimeout(function () {
+                  if (global.AMAudio && typeof global.AMAudio.playStarPop === "function") {
+                    global.AMAudio.playStarPop(starIndex);
+                  }
+                }, starIndex * 170);
+              })(s);
+            }
           }
 
           var histWrap = document.getElementById("victory-history");
@@ -8033,7 +8169,8 @@
             state.outcome = "failure";
             delete saveData.activeRuns[activeLevel.id];
             SaveManager.save(saveData);
-            AudioFX.playDefeat();
+            AudioFX.playSpoilRot();
+            window.setTimeout(function () { AudioFX.playDefeat(); }, 180);
             renderActiveScreen();
             var spoiledNames = spoiledItems.map(function (s) { return Data.ITEMS[s.item].name; }).join(", ");
             window.setTimeout(function () {
@@ -8097,7 +8234,11 @@
             ? "Cuaca berubah menjadi Hujan! Efisiensi skor barter menjadi 75%."
             : "Cuaca kembali Cerah! Efisiensi barter kembali optimal (100%).";
           state.feedbackType = "";
-          AudioFX.playSelect();
+          if (state.weather === "rainy") {
+            AudioFX.playWeatherRain();
+          } else {
+            AudioFX.playWeatherClear();
+          }
           AudioFX.updateContext("playing", state.weather, state.region, true);
           persistActiveRun();
           renderActiveScreen();
@@ -8162,13 +8303,13 @@
           });
 
           document.getElementById("btn-story-replay").addEventListener("click", function () {
-            AudioFX.playSelect();
+            AudioFX.playPageFlip();
             AudioFX.updateContext("story", "sunny", "coastal", true);
             UIManager.renderStoryScreen(storyState.kind, storyState.step, onStoryTalkingChange, state.reducedMotion);
           });
 
           document.getElementById("btn-story-next").addEventListener("click", function () {
-            AudioFX.playSelect();
+            AudioFX.playPageFlip();
             AudioFX.updateContext("story", "sunny", "coastal", true);
             if (UIManager.isStoryTyping()) {
               UIManager.finishStoryTypewriter();
@@ -8189,27 +8330,27 @@
 
           // Map screen controls
           document.getElementById("btn-map-back-title").addEventListener("click", function () {
-            AudioFX.playSelect();
+            AudioFX.playClickWood();
             UIManager.renderTitleScreen(saveData);
             UIManager.showScreen("title-screen");
             AudioFX.updateContext("title", "sunny", "coastal", false);
           });
 
           document.getElementById("btn-map-village").addEventListener("click", function () {
-            AudioFX.playSelect();
+            AudioFX.playClickWood();
             UIManager.renderVillageModal(saveData);
             UIManager.openModal("modal-village");
           });
 
           document.getElementById("btn-map-ency").addEventListener("click", function () {
-            AudioFX.playSelect();
+            AudioFX.playClickWood();
             UIManager.renderEncyclopedia(saveData, "all");
             UIManager.openModal("modal-encyclopedia");
           });
 
           // HUD & Market controls
           document.getElementById("btn-hud-map").addEventListener("click", function () {
-            AudioFX.playSelect();
+            AudioFX.playClickWood();
             openJourneyMap();
           });
 
@@ -8217,7 +8358,7 @@
           document.getElementById("btn-toggle-weather-settings").addEventListener("click", toggleWeather);
 
           document.getElementById("btn-next-rumor").addEventListener("click", function () {
-            AudioFX.playSelect();
+            AudioFX.playPageFlip();
             var list = activeLevel.rumors || [];
             if (list.length === 0) return;
             state.rumorIndex = (state.rumorIndex + 1) % list.length;
@@ -8229,18 +8370,18 @@
             AudioFX.setEnabled(next);
             saveData.soundEnabled = next;
             SaveManager.save(saveData);
-            if (next) AudioFX.playSelect();
+            if (next) AudioFX.playClickWood();
             renderActiveScreen();
           });
 
           document.getElementById("btn-encyclopedia").addEventListener("click", function () {
-            AudioFX.playSelect();
+            AudioFX.playClickWood();
             UIManager.renderEncyclopedia(saveData, "all");
             UIManager.openModal("modal-encyclopedia");
           });
 
           document.getElementById("btn-settings").addEventListener("click", function () {
-            AudioFX.playSelect();
+            AudioFX.playClickWood();
             clearSaveArmed = false;
             document.getElementById("btn-clear-save").textContent = "Hapus Data";
             UIManager.renderSettingsControls(saveData, state.weather, activeLevel.allowWeatherToggle, true);
@@ -8248,12 +8389,12 @@
           });
 
           document.getElementById("btn-hints").addEventListener("click", function () {
-            AudioFX.playSelect();
+            AudioFX.playClickWood();
             UIManager.renderHintsModal(activeLevel, state.hintsUnlocked);
           });
 
           document.getElementById("btn-history").addEventListener("click", function () {
-            AudioFX.playSelect();
+            AudioFX.playClickWood();
             UIManager.renderHistoryModal(state);
           });
 
@@ -8270,12 +8411,12 @@
           });
 
           document.getElementById("btn-side-quest").addEventListener("click", function () {
-            AudioFX.playSelect();
+            AudioFX.playClickWood();
             UIManager.renderQuestModal(activeLevel, saveData, "", null);
           });
 
           document.getElementById("btn-restart-side").addEventListener("click", function () {
-            AudioFX.playSelect();
+            AudioFX.playClickWood();
             startLevel(activeLevel.id, true);
           });
 
@@ -8289,7 +8430,7 @@
             mobileTabs[mt].addEventListener("click", function () {
               var tab = this.getAttribute("data-mobile-tab") || "market";
               UIManager.setMobileTab(tab);
-              AudioFX.playSelect();
+              AudioFX.playClickWood();
             });
           }
 
@@ -8301,7 +8442,7 @@
 
           // Quest modal journal shortcut
           document.getElementById("btn-quest-open-journal").addEventListener("click", function () {
-            AudioFX.playSelect();
+            AudioFX.playPageFlip();
             UIManager.closeModal("modal-quest");
             UIManager.renderEncyclopedia(saveData, "all");
             UIManager.openModal("modal-encyclopedia");
@@ -8311,7 +8452,7 @@
           var jTabs = document.querySelectorAll("[data-journal-filter]");
           for (var jt = 0; jt < jTabs.length; jt++) {
             jTabs[jt].addEventListener("click", function () {
-              AudioFX.playSelect();
+              AudioFX.playPageFlip();
               UIManager.renderEncyclopedia(saveData, this.getAttribute("data-journal-filter"));
             });
           }
@@ -8474,7 +8615,7 @@
             backdrops[j].addEventListener("click", function (ev) {
               if (ev.target === this && this.id !== "modal-victory" && this.id !== "modal-failure") {
                 var closedId = this.id;
-                this.classList.remove("open");
+                UIManager.closeModal(closedId);
                 if (closedId === "modal-hints" && state.outcome === "failure" && isInGameScreen()) {
                   UIManager.openModal("modal-failure");
                 }
@@ -8535,8 +8676,8 @@
               installSub.textContent = "Aplikasi offline aktif di perangkat ini";
               installBtn.disabled = true;
             } else if (isLocalFile) {
-              installLabel.textContent = "Instal Aplikasi (PWA)";
-              installSub.textContent = "Buka barter.mikhayl.my.id di browser untuk instal";
+              installLabel.textContent = "Mode Standalone Offline";
+              installSub.textContent = "Gim berjalan langsung dari berkas lokal (tanpa server)";
               installBtn.disabled = false;
             } else if (deferredPrompt) {
               installLabel.textContent = "Instal Aplikasi (PWA)";
@@ -8547,8 +8688,8 @@
               installSub.textContent = "Ketuk Bagikan -> Tambah ke Layar Utama";
               installBtn.disabled = false;
             } else {
-              installLabel.textContent = "Instal Aplikasi (PWA)";
-              installSub.textContent = "Layar penuh & dapat dimainkan offline";
+              installLabel.textContent = "Simpan / Mainkan Offline";
+              installSub.textContent = "Layar penuh & seluruh aset tersedia offline";
               installBtn.disabled = false;
             }
           }
@@ -8564,10 +8705,6 @@
             detectInstalled();
             var ua = (window.navigator && window.navigator.userAgent || "").toLowerCase();
             isIOS = /iphone|ipad|ipod/.test(ua) && !window.MSStream;
-
-            if (!isLocalFile && "serviceWorker" in navigator) {
-              navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(function () {});
-            }
 
             window.addEventListener("beforeinstallprompt", function (e) {
               e.preventDefault();
@@ -8591,7 +8728,7 @@
           function triggerInstall() {
             if (isInstalled) return;
             if (isLocalFile) {
-              setModalShareFeedback("Buka https://barter.mikhayl.my.id/ di browser untuk instal.");
+              setModalShareFeedback("Mode standalone HTML5 aktif! Bookmark halaman ini untuk akses cepat offline.");
               return;
             }
             if (deferredPrompt) {
@@ -8613,7 +8750,7 @@
               if (iosGuide) iosGuide.style.display = "block";
               return;
             }
-            setModalShareFeedback("Pilih menu browser (⋮) lalu Tambah ke Layar utama / Instal.");
+            setModalShareFeedback("Gim sudah siap dimainkan langsung secara offline di browser.");
           }
 
           return {
@@ -8675,11 +8812,14 @@
           if (btnCopy) {
             btnCopy.addEventListener("click", function () {
               AudioFX.playSelect();
-              var shareUrl = "https://barter.mikhayl.my.id/";
-              copyTextSafe(shareUrl).then(function () {
-                setModalShareFeedback("Link disalin: https://barter.mikhayl.my.id/");
+              var isHttp = window.location && (window.location.protocol === "http:" || window.location.protocol === "https:");
+              var shareText = isHttp
+                ? window.location.href
+                : "Ancient Merchant: Jejak Barter Nusantara - Gim Strategi Teka-Teki Barter HD-2D 16-bit";
+              copyTextSafe(shareText).then(function () {
+                setModalShareFeedback(isHttp ? "Link disalin ke papan klip!" : "Info gim disalin ke papan klip!");
               }).catch(function () {
-                setModalShareFeedback("Salin link: https://barter.mikhayl.my.id/");
+                setModalShareFeedback(shareText);
               });
             });
           }
@@ -8767,7 +8907,11 @@
             var isOpen = m && TradeManager.isMerchantOpen(m, state.turnsUsed);
             state.feedbackMessage = m ? (isOpen ? m.greeting : (m.lockedGreeting || m.greeting)) : "";
             state.feedbackType = "";
-            AudioFX.playSelect();
+            if (isOpen) {
+              AudioFX.playClickWood();
+            } else {
+              AudioFX.playLockedTap();
+            }
             if (m && AudioFX.isEnabled()) {
               var baseKey = "pedagang/bab_" + state.levelId + "/" + m.id;
               var dubKey = isOpen
@@ -8786,13 +8930,13 @@
             if (!check.valid) {
               state.feedbackMessage = check.reason;
               state.feedbackType = "error";
-              AudioFX.playError();
+              AudioFX.playLockedTap();
               renderActiveScreen();
               return;
             }
             var preview = TradeManager.buildPreview(merchant);
             if (!preview) return;
-            AudioFX.playSelect();
+            AudioFX.playItemPlace();
             UIManager.renderTradePreviewModal(preview);
           },
           confirmTrade: function () {
@@ -8824,13 +8968,53 @@
                 // End-of-turn sequence: (1) Perishable decay, (2) Scheduled events
                 spoiled = InventoryManager.tickPerishables();
                 var triggeredEvents = LevelManager.applyScheduledEvents(activeLevel, state);
+                var shipArrived = false;
+                for (var te = 0; te < triggeredEvents.length; te++) {
+                  if (triggeredEvents[te].shipDocked) {
+                    shipArrived = true;
+                    break;
+                  }
+                }
+                if (!shipArrived) {
+                  for (var sm = 0; sm < state.merchants.length; sm++) {
+                    if (state.merchants[sm].opensAtTurn && state.merchants[sm].opensAtTurn === state.turnsUsed) {
+                      shipArrived = true;
+                      break;
+                    }
+                  }
+                }
 
-                if (triggeredEvents.length > 0) {
+                if (shipArrived) {
+                  state.lastEventNotice = triggeredEvents.length > 0
+                    ? triggeredEvents[0].title + " — " + triggeredEvents[0].message
+                    : "";
+                  AudioFX.playTrade();
+                  window.setTimeout(function () { AudioFX.playShipHorn(); }, 160);
+                } else if (triggeredEvents.length > 0) {
                   state.lastEventNotice = triggeredEvents[0].title + " — " + triggeredEvents[0].message;
                   AudioFX.playEvent();
                 } else {
                   state.lastEventNotice = "";
                   AudioFX.playTrade();
+                }
+
+                if (tradedMerchant.stock <= 0) {
+                  window.setTimeout(function () { AudioFX.playSoldOut(); }, 220);
+                }
+
+                var hasWonNow = InventoryManager.getCount(activeLevel.targetItem) >= (activeLevel.targetQty || 1);
+                if (!hasWonNow && (!spoiled || spoiled.length === 0)) {
+                  var hasExpiring = false;
+                  var itemIds = Object.keys(Data.ITEMS);
+                  for (var pi = 0; pi < itemIds.length; pi++) {
+                    if (InventoryManager.getMinFreshness(itemIds[pi]) === 1) {
+                      hasExpiring = true;
+                      break;
+                    }
+                  }
+                  if (hasExpiring) {
+                    window.setTimeout(function () { AudioFX.playSpoilWarn(); }, 280);
+                  }
                 }
 
                 state.feedbackMessage = "Berhasil menukar " + reqText + " -> " + giveText + "!";
@@ -8848,7 +9032,7 @@
             if (!result.ok) {
               state.feedbackMessage = result.message;
               state.feedbackType = "error";
-              AudioFX.playError();
+              AudioFX.playLockedTap();
               renderActiveScreen();
             }
           },
@@ -8858,7 +9042,7 @@
               if (state.hintsUnlocked >= 3) {
                 state.usedSolutionHint = true;
               }
-              AudioFX.playSelect();
+              AudioFX.playHintUnlock();
               persistActiveRun();
               UIManager.renderHintsModal(activeLevel, state.hintsUnlocked);
             }
@@ -8880,7 +9064,7 @@
               SaveManager.save(saveData);
               var questBtn = document.getElementById("btn-victory-quest");
               if (questBtn) questBtn.textContent = "Lihat Misi Sampingan";
-              AudioFX.playVictory();
+              AudioFX.playQuestCorrect();
               fbHtml = "<strong>Tepat!</strong> " + q.why + (firstQuest ? " (+1 PKD & Lencana Penjelajah)" : "");
             } else {
               AudioFX.playError();
@@ -8895,12 +9079,15 @@
             }
             if (!b) return;
             if (saveData.builtBuildings.indexOf(b.id) !== -1) return;
-            if ((saveData.pkdPoints || 0) < b.cost) return;
+            if ((saveData.pkdPoints || 0) < b.cost) {
+              AudioFX.playLockedTap();
+              return;
+            }
             saveData.pkdPoints -= b.cost;
             saveData.builtBuildings.push(b.id);
             ProgressManager.evaluateAchievements(saveData);
             SaveManager.save(saveData);
-            AudioFX.playVictory();
+            AudioFX.playVillageBuild();
             UIManager.renderVillageModal(saveData);
             UIManager.renderMapScreen(saveData);
           }

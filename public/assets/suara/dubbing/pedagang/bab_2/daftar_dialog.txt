@@ -1,6 +1,0 @@
-# Daftar Berkas Dubbing - pedagang/bab_2
-# Simpan berkas audio (.mp3 / .wav / .ogg / .m4a) sesuai nama file di bawah:
-
-tia_sapaan.mp3 | [Tia · Warga] Sudah berminggu-minggu hujan tak turun. Jika kamu bawa 1 Kendi Air, aku tukar dengan 2 takar Beras!
-jali_sapaan.mp3 | [Jali · Bekal] Aku butuh Kain Polos untuk membungkus bekal perjalanan. Ayo tukar 1 Kain Polos dengan 1 Kayu Bakar.
-ina_sapaan.mp3 | [Ina · Karawo] Aku sedang menyiapkan sulaman untuk gelar karya. Bawakan 2 Beras dan 1 Kayu Bakar untuk 1 Kain Karawo!

@@ -1,6 +1,0 @@
-# Daftar Berkas Dubbing - pedagang/bab_6
-# Simpan berkas audio (.mp3 / .wav / .ogg / .m4a) sesuai nama file di bawah:
-
-fisherman_hot_sapaan.mp3 | [Nelayan Pesisir] Cuaca panas sekali! Jika ambil 1 Ikan Segar dariku, pastikan langsung ditukar pada giliran berikutnya ya.
-wood_hot_sapaan.mp3 | [Penjual Kayu] Kayu Bakar tidak akan membusuk terkena panas! Tukar 1 Kain Polosmu dengan 1 Kayu Bakar.
-spice_maker_sapaan.mp3 | [Peramu Rempah] Aku butuh 1 Ikan Segar yang belum rusak dan 1 Kayu Bakar untuk asap pengeringan—kuberi 1 Bubuk Cengkih.

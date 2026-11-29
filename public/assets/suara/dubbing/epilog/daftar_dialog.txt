@@ -1,6 +1,0 @@
-# Daftar Berkas Dubbing - epilog
-# Simpan berkas audio (.mp3 / .wav / .ogg / .m4a) sesuai nama file di bawah:
-
-01_narator_otanaha.mp3 | [Narator] Dari dermaga Teluk Tomini hingga perbukitan Benteng Otanaha, setiap pertukaran telah mengajarkan arti kelangkaan, waktu, dan pilihan strategis.
-02_kaani_gelar_karya.mp3 | [Ka'ani] Lihatlah, warga kini piawai membaca perubahan pasokan. Bahkan tanpa uang, barang yang tepat di waktu yang tepat membuka jalan bagi semua perajin.
-03_raka_nusantara.mp3 | [Raka] Perjalanan dagang baru saja dimulai. Catatan barter ini akan kita bawa ke pelabuhan-pelabuhan berikutnya di Nusantara!

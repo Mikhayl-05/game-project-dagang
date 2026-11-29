@@ -1,7 +1,0 @@
-# Daftar Berkas Dubbing - pedagang/bab_3
-# Simpan berkas audio (.mp3 / .wav / .ogg / .m4a) sesuai nama file di bawah:
-
-bela_sapaan.mp3 | [Bela · Penenun] Lada Nusantara selalu dicari! Aku punya 2 gulung Kain Polos, masing-masing seharga 1 Lada.
-sani_terkunci.mp3 | [Sani · Kapal] Kapalku sedang merapat ke dermaga dan akan buka setelah transaksi pertamamu.
-sani_sapaan.mp3 | [Sani · Kapal] Baru mendarat dari pelayaran! Mau tukar 1 Kain Polos dengan 1 Guci Keramik halus ini?
-ari_sapaan.mp3 | [Ari · Penganyam] Untuk menganyam dan melapisi Upiya Karanji ini aku butuh 2 gulung Kain Polos.
