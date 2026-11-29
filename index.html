@@ -3273,7 +3273,7 @@
         var audioUnlocked = false;
 
         var isLocalFile = typeof window !== "undefined" && window.location && window.location.protocol === "file:";
-        var ASSET_BASES = isLocalFile ? ["assets", "public/assets"] : ["/assets"];
+        var ASSET_BASES = isLocalFile ? ["assets", "public/assets"] : ["/assets", "assets"];
 
         var masterGain = null;
         var musicGain = null;
@@ -3350,10 +3350,15 @@
           var dubActive = !!(activeDubAudio && !activeDubAudio.paused && !activeDubAudio.ended);
           var bgVol = Math.max(0, Math.min(1, volume * 0.55 * (dubActive ? 0.28 : 1)));
           if (activeMusicBgAudio) {
+            activeMusicBgAudio.loop = true;
             activeMusicBgAudio.volume = bgVol;
             if (activeMusicBgAudio.paused && audioUnlocked) {
               var p = activeMusicBgAudio.play();
-              if (p && typeof p.catch === "function") p.catch(function () {});
+              if (p && typeof p.catch === "function") {
+                p.catch(function () {
+                  usingMusicBgFile = false;
+                });
+              }
             }
             return;
           }
@@ -3405,7 +3410,8 @@
         function startAudioBgElement(url) {
           if (!url) return;
           if (activeMusicBgAudio && activeMusicBgUrl === url) {
-            usingMusicBgFile = true;
+            activeMusicBgAudio.loop = true;
+            usingMusicBgFile = !activeMusicBgAudio.paused;
             syncLevels();
             return;
           }
@@ -3416,10 +3422,32 @@
           try {
             var audio = new window.Audio(url);
             audio.loop = true;
+            audio.setAttribute("loop", "");
             audio.preload = "auto";
             audio.volume = Math.max(0, Math.min(1, volume * 0.55));
             activeMusicBgAudio = audio;
             activeMusicBgUrl = url;
+
+            audio.addEventListener("playing", function () {
+              if (activeMusicBgAudio === audio) {
+                usingMusicBgFile = true;
+                syncLevels();
+              }
+            });
+
+            // Explicit loop fallback in case a browser or offline cache fails native loop seek
+            audio.addEventListener("ended", function () {
+              if (activeMusicBgAudio !== audio) return;
+              if (!enabled || !musicEnabled || document.hidden || !isMusicScreenActive()) return;
+              try {
+                audio.currentTime = 0;
+                var replayPromise = audio.play();
+                if (replayPromise && typeof replayPromise.catch === "function") {
+                  replayPromise.catch(function () {});
+                }
+              } catch (e) {}
+            });
+
             audio.addEventListener("error", function () {
               if (activeMusicBgAudio === audio) {
                 activeMusicBgAudio = null;
@@ -3428,14 +3456,14 @@
                 syncLevels();
               }
             });
+
             var playPromise = audio.play();
             usingMusicBgFile = true;
             syncLevels();
             if (playPromise && typeof playPromise.catch === "function") {
               playPromise.catch(function () {
                 if (activeMusicBgAudio === audio) {
-                  activeMusicBgAudio = null;
-                  activeMusicBgUrl = "";
+                  // Keep audio element ready for next gesture instead of discarding it
                   usingMusicBgFile = false;
                   syncLevels();
                 }
@@ -3490,7 +3518,7 @@
             startAudioBgElement(knownUrl);
             return;
           }
-          if (musicBgProbing || localMusicProbeDone || (!isLocalFile && musicBgLoadedRemote)) {
+          if (musicBgProbing || localMusicProbeDone || (!isLocalFile && musicBgLoadedRemote && musicBgList.length > 0)) {
             return;
           }
           musicBgProbing = true;
@@ -3527,10 +3555,10 @@
           window.fetch("/assets/suara/music-bg/available.json")
             .then(function (r) { return r.ok ? r.json() : null; })
             .then(function (data) {
-              musicBgLoadedRemote = true;
               if (data && data.files && typeof data.files === "object") {
                 musicBgFiles = data.files;
                 musicBgList = Array.isArray(data.list) ? data.list : Object.keys(data.files).map(function (k) { return data.files[k]; });
+                musicBgLoadedRemote = musicBgList.length > 0;
                 if (audioUnlocked && musicEnabled && enabled) {
                   ensureMusicBgPlaying();
                 }
