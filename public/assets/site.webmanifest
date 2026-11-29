@@ -13,12 +13,6 @@
   "categories": ["games", "education", "puzzle", "strategy"],
   "icons": [
     {
-      "src": "/assets/ikon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
       "src": "/assets/ikon.png",
       "sizes": "512x512",
       "type": "image/png",
