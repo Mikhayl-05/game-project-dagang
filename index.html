@@ -455,6 +455,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       gap: 14px;
       background: radial-gradient(circle at 50% 25%, #3a2315 0%, #1a100a 100%);
       flex: 1;
@@ -471,6 +472,21 @@
       color: var(--parchment);
       border: 3px solid var(--ink);
       box-shadow: inset 0 0 0 2px var(--gold-dark), 0 12px 32px rgba(0, 0, 0, 0.7);
+    }
+
+    .story-progress-track {
+      width: 100%;
+      height: 6px;
+      background-color: rgba(12, 8, 5, 0.75);
+      border: 1px solid var(--gold-dark);
+      overflow: hidden;
+    }
+
+    .story-progress-fill {
+      height: 100%;
+      width: 20%;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold-bright));
+      transition: width 280ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .story-cinema-header {
@@ -1122,6 +1138,83 @@
 
     .modal-footer-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; padding-top: 4px; }
 
+    /* Share & PWA Install 2-Option Modal */
+    .share-options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .share-option-card {
+      padding: 14px;
+      background-color: var(--sand-bg);
+      border: 3px solid var(--ink);
+      box-shadow: inset 0 0 0 2px var(--wood-trim);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .share-option-kicker {
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--wood-mid);
+      text-transform: uppercase;
+    }
+    .share-option-title {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+    .share-option-desc {
+      font-size: 12.5px;
+      line-height: 1.48;
+      color: var(--ink-soft);
+      margin-top: 4px;
+    }
+    .share-url-preview {
+      padding: 7px 10px;
+      background-color: #fff9ea;
+      border: 2px solid var(--wood-dark);
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ocean-deep);
+      word-break: break-all;
+    }
+    .share-ios-guide {
+      padding: 10px 12px;
+      background-color: #fff9ea;
+      border: 2px solid var(--wood-dark);
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    /* Non-intrusive PWA Offline Toast */
+    .offline-toast {
+      position: fixed;
+      left: 12px;
+      bottom: calc(12px + env(safe-area-inset-bottom));
+      z-index: 60;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      background-color: #231710;
+      color: var(--gold-bright);
+      border: 2px solid var(--gold-mid);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+      font-size: 12px;
+      font-weight: 700;
+      max-width: calc(100vw - 24px);
+    }
+    .offline-toast.visible {
+      display: inline-flex;
+    }
+
     .tutorial-steps { display: flex; flex-direction: column; gap: 10px; }
     .tutorial-step { display: flex; gap: 10px; padding: 10px 12px; background-color: var(--sand-bg); border: 2px solid var(--wood-dark); align-items: flex-start; }
     .tutorial-num { width: 26px; height: 26px; flex-shrink: 0; background-color: var(--wood-dark); color: var(--gold-bright); font-family: var(--font-display); font-weight: 900; display: flex; align-items: center; justify-content: center; border: 2px solid var(--ink); }
@@ -1184,14 +1277,61 @@
       .hud-stat canvas { display: none; }
       .hud-stat-label { display: none; }
 
-      /* Story screen mobile optimizations */
-      .story-wrap { padding: 10px; justify-content: center; }
-      .story-card { padding: 10px; gap: 10px; }
-      .story-canvas-frame { aspect-ratio: 16 / 9; }
-      .story-dialog-row { padding: 10px; gap: 10px; }
-      .story-line-text { font-size: 14px; min-height: 58px; }
-      .story-card .modal-footer-actions { justify-content: stretch; }
-      .story-card .modal-footer-actions .pixel-btn { flex: 1; min-height: 46px; }
+      /* Story screen mobile optimizations (#story-screen > div fills viewport cleanly) */
+      .story-screen {
+        min-height: 100vh;
+        min-height: 100dvh;
+        background-color: #1a100a;
+      }
+      .story-screen > div {
+        flex: 1;
+        padding: 10px 10px calc(12px + env(safe-area-inset-bottom));
+        justify-content: center;
+        align-items: stretch;
+        gap: 10px;
+      }
+      .story-card {
+        flex: 1;
+        justify-content: space-between;
+        padding: 12px;
+        gap: 10px;
+      }
+      .story-cinema-header {
+        padding-bottom: 6px;
+        border-bottom: 2px solid rgba(211, 154, 43, 0.28);
+      }
+      .story-canvas-frame {
+        flex: 1 1 0;
+        min-height: 195px;
+        max-height: 44dvh;
+        aspect-ratio: auto;
+      }
+      #story-scene-canvas {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 52%;
+      }
+      .story-dialog-row {
+        flex: 1 0 auto;
+        align-items: center;
+        padding: 12px;
+        gap: 11px;
+        min-height: 126px;
+      }
+      .story-line-text {
+        font-size: 14.5px;
+        line-height: 1.56;
+        min-height: 66px;
+      }
+      .story-card .modal-footer-actions {
+        justify-content: stretch;
+        padding-top: 2px;
+      }
+      .story-card .modal-footer-actions .pixel-btn {
+        flex: 1;
+        min-height: 46px;
+      }
 
       /* Title & Map mobile optimizations */
       .title-screen { min-height: 100dvh; }
@@ -1347,6 +1487,7 @@
       .modal-body {
         padding-bottom: calc(16px + env(safe-area-inset-bottom));
       }
+      .share-options-grid { grid-template-columns: 1fr; }
       .encyclopedia-grid { grid-template-columns: 1fr; }
       .outcome-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .settings-row { flex-direction: column; align-items: stretch; }
@@ -1410,6 +1551,9 @@
             <div class="story-cinema-header">
               <h2 id="story-title" class="story-cinema-title">Mimpi Dua Takar Garam</h2>
               <span id="story-scene-badge" class="story-cinema-meta">Teluk Tomini · Fajar</span>
+            </div>
+            <div class="story-progress-track" aria-hidden="true">
+              <div id="story-progress-fill" class="story-progress-fill"></div>
             </div>
             <div class="story-canvas-frame">
               <div class="story-letterbox-top" aria-hidden="true"></div>
@@ -2002,6 +2146,72 @@
     </div>
   </div>
 
+  <!-- MODAL 2 OPSI: INSTAL APLIKASI (PWA) & BAGIKAN / SALIN TAUTAN -->
+  <div id="modal-share-install" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="share-install-title">
+    <div class="modal-box" style="max-width: 580px;">
+      <div class="modal-head">
+        <h2 id="share-install-title" class="modal-title">Instal &amp; Bagikan Gim</h2>
+        <button class="modal-close" type="button" data-close-modal="modal-share-install" aria-label="Tutup">X</button>
+      </div>
+      <div class="modal-body">
+        <p id="share-install-subtitle" style="font-size: 13px; color: var(--ink-soft); line-height: 1.45;">
+          Pilih untuk memasang gim langsung di layar utama perangkatmu agar bisa dimainkan offline, atau salin tautan untuk mengajak teman bermain.
+        </p>
+
+        <div class="share-options-grid">
+          <div class="share-option-card">
+            <div>
+              <div class="share-option-kicker">Opsi 1 · Aplikasi Offline</div>
+              <h3 class="share-option-title">Instal Aplikasi (PWA)</h3>
+              <p id="pwa-install-desc" class="share-option-desc">
+                Pasang ikon Ancient Merchant ke layar utama HP atau desktop agar terbuka layar penuh tanpa bilah peramban dan tetap dapat dimainkan saat offline.
+              </p>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+              <div id="pwa-ios-guide" class="share-ios-guide" style="display: none;">
+                <strong>Cara pasang di iPhone / iPad (Safari):</strong><br />
+                1. Ketuk tombol <strong>Bagikan (Share)</strong> pada bilah Safari.<br />
+                2. Gulir ke bawah lalu pilih <strong>Tambah ke Layar Utama</strong>.
+              </div>
+              <button id="btn-pwa-install-action" class="pixel-btn pixel-btn-gold" type="button" style="width: 100%; min-height: 44px;">
+                Instal Aplikasi
+              </button>
+            </div>
+          </div>
+
+          <div class="share-option-card">
+            <div>
+              <div class="share-option-kicker">Opsi 2 · Ajak Teman</div>
+              <h3 class="share-option-title">Bagikan / Salin Tautan</h3>
+              <p class="share-option-desc">
+                Salin tautan resmi gim ke papan klip atau bagikan langsung lewat aplikasi pesan pilihanmu.
+              </p>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+              <div class="share-url-preview">https://barter.mikhayl.my.id/</div>
+              <button id="btn-share-copy-link" class="pixel-btn pixel-btn-green" type="button" style="width: 100%; min-height: 44px;">
+                Salin Tautan
+              </button>
+              <button id="btn-share-native" class="pixel-btn" type="button" style="width: 100%; min-height: 42px; display: none;">
+                Bagikan lewat Perangkat
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="modal-share-feedback" class="share-feedback" style="text-align: center; margin-top: 2px;" aria-live="polite"></div>
+
+        <div class="modal-footer-actions">
+          <button class="pixel-btn pixel-btn-wood" type="button" data-close-modal="modal-share-install">Tutup</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="offline-indicator" class="offline-toast" role="status" aria-live="polite">
+    <span>Mode Offline · Gim &amp; progres tetap dapat dimainkan</span>
+  </div>
+
   <script>
     /* =======================================================================
        BAGIAN 1: DATA DUNIA, ITEM, JURNAL & 7 BAB PERJALANAN (AMData)
@@ -2169,6 +2379,8 @@
           scene: "coastal",
           sceneLabel: "Teluk Tomini · Fajar Pesisir",
           timeOfDay: "dawn",
+          dawnLevel: 0.96,
+          sunProgress: 0.04,
           camera: { zoom: 1.08, panX: -14, panY: -2 },
           rakaPose: "waking",
           kaaniPose: "watching",
@@ -2180,8 +2392,10 @@
           voiceProfile: "raka",
           voiceKey: "prolog/02_raka_garam",
           scene: "coastal",
-          sceneLabel: "Dermaga Rumah Panggung",
+          sceneLabel: "Dermaga Rumah Panggung · Fajar Menyingsing",
           timeOfDay: "dawn",
+          dawnLevel: 0.56,
+          sunProgress: 0.36,
           camera: { zoom: 1.22, panX: -28, panY: 4 },
           rakaPose: "holding_salt",
           kaaniPose: "smiling",
@@ -2193,8 +2407,10 @@
           voiceProfile: "kaani",
           voiceKey: "prolog/03_kaani_nilai",
           scene: "coastal",
-          sceneLabel: "Tepian Pasar Pesisir",
+          sceneLabel: "Tepian Pasar Pesisir · Mentari Terbit",
           timeOfDay: "morning",
+          dawnLevel: 0.16,
+          sunProgress: 0.72,
           camera: { zoom: 1.24, panX: 26, panY: 4 },
           rakaPose: "holding_salt",
           kaaniPose: "explaining",
@@ -2206,8 +2422,10 @@
           voiceProfile: "raka",
           voiceKey: "prolog/04_raka_kapal",
           scene: "harbor",
-          sceneLabel: "Cakrawala Kapal Niaga",
+          sceneLabel: "Cakrawala Kapal Niaga · Pagi Cerah",
           timeOfDay: "morning",
+          dawnLevel: 0.0,
+          sunProgress: 0.92,
           camera: { zoom: 1.15, panX: 10, panY: -4 },
           rakaPose: "pointing",
           kaaniPose: "beckoning",
@@ -2219,8 +2437,10 @@
           voiceProfile: "narrator",
           voiceKey: "prolog/05_narator_langkah",
           scene: "coastal",
-          sceneLabel: "Gerbang Pasar Desa Pesisir",
+          sceneLabel: "Gerbang Pasar Desa Pesisir · Pagi",
           timeOfDay: "morning",
+          dawnLevel: 0.0,
+          sunProgress: 1.0,
           camera: { zoom: 1.02, panX: 0, panY: 0 },
           rakaPose: "walking",
           kaaniPose: "walking",
@@ -2237,6 +2457,9 @@
           scene: "otanaha",
           sceneLabel: "Bukit Benteng Otanaha",
           timeOfDay: "golden",
+          dawnLevel: 0.0,
+          goldenLevel: 1.0,
+          sunProgress: 0.35,
           camera: { zoom: 1.12, panX: -12, panY: -2 },
           rakaPose: "holding_salt",
           kaaniPose: "smiling",
@@ -2250,6 +2473,9 @@
           scene: "festival",
           sceneLabel: "Gelar Karya Desa Nusantara",
           timeOfDay: "golden",
+          dawnLevel: 0.0,
+          goldenLevel: 1.0,
+          sunProgress: 0.25,
           camera: { zoom: 1.22, panX: 20, panY: 4 },
           rakaPose: "celebrate",
           kaaniPose: "explaining",
@@ -2263,6 +2489,9 @@
           scene: "harbor",
           sceneLabel: "Dermaga Nusantara",
           timeOfDay: "golden",
+          dawnLevel: 0.0,
+          goldenLevel: 1.0,
+          sunProgress: 0.20,
           camera: { zoom: 1.16, panX: -16, panY: 2 },
           rakaPose: "pointing",
           kaaniPose: "beckoning",
@@ -3091,6 +3320,10 @@
         var currentScreen = "title";
         var currentWeather = "sunny";
         var currentRegion = "coastal";
+        var audioUnlocked = false;
+
+        var isLocalFile = typeof window !== "undefined" && window.location && window.location.protocol === "file:";
+        var ASSET_BASES = isLocalFile ? ["assets", "public/assets"] : ["/assets"];
 
         var masterGain = null;
         var musicGain = null;
@@ -3102,6 +3335,18 @@
         var musicTimer = null;
         var musicStep = 0;
         var lastBlipMs = 0;
+
+        // Background music file registry & HTML5 Audio player (music-bg)
+        var musicBgFiles = {};
+        var musicBgList = [];
+        var musicBgLoadedRemote = false;
+        var activeMusicBgAudio = null;
+        var activeMusicBgUrl = "";
+        var usingMusicBgFile = false;
+        var musicBgProbing = false;
+        var localMusicProbeDone = false;
+        var resolvedLocalMusicUrl = null;
+        var localDubCache = {};
 
         // Gentle Nusantara pentatonic scales per region (16-bit flute/lute feel)
         var SCALES = {
@@ -3140,14 +3385,44 @@
           return ctx;
         }
 
+        function isMusicScreenActive() {
+          return currentScreen === "playing" || currentScreen === "story" || currentScreen === "map" || (currentScreen === "title" && audioUnlocked);
+        }
+
+        function syncMusicBgState() {
+          var shouldPlay = enabled && musicEnabled && !document.hidden && isMusicScreenActive();
+          if (!shouldPlay) {
+            if (activeMusicBgAudio && !activeMusicBgAudio.paused) {
+              try { activeMusicBgAudio.pause(); } catch (e) {}
+            }
+            return;
+          }
+          var dubActive = !!(activeDubAudio && !activeDubAudio.paused && !activeDubAudio.ended);
+          var bgVol = Math.max(0, Math.min(1, volume * 0.55 * (dubActive ? 0.28 : 1)));
+          if (activeMusicBgAudio) {
+            activeMusicBgAudio.volume = bgVol;
+            if (activeMusicBgAudio.paused && audioUnlocked) {
+              var p = activeMusicBgAudio.play();
+              if (p && typeof p.catch === "function") p.catch(function () {});
+            }
+            return;
+          }
+          if (audioUnlocked) {
+            ensureMusicBgPlaying();
+          }
+        }
+
         function syncLevels() {
+          syncMusicBgState();
           if (!ctx || !masterGain) return;
           var now = ctx.currentTime;
           var active = enabled && !document.hidden;
           masterGain.gain.setTargetAtTime(active ? Math.max(0.0001, volume) : 0.0001, now, 0.08);
           if (musicGain) {
-            var mActive = active && musicEnabled && currentScreen === "playing";
-            musicGain.gain.setTargetAtTime(mActive ? 0.25 : 0.0001, now, 0.2);
+            var mActive = active && musicEnabled && !usingMusicBgFile && isMusicScreenActive();
+            var dubActive = !!(activeDubAudio && !activeDubAudio.paused && !activeDubAudio.ended);
+            var targetGain = mActive ? (currentScreen === "playing" ? 0.25 : 0.19) * (dubActive ? 0.35 : 1) : 0.0001;
+            musicGain.gain.setTargetAtTime(targetGain, now, 0.2);
           }
           if (ambienceBus && waveGainNode && rainGainNode) {
             var aActive = active && ambienceEnabled && (currentScreen === "playing" || currentScreen === "story");
@@ -3157,6 +3432,161 @@
             waveGainNode.gain.setTargetAtTime(isSea ? baseWave : 0.012, now, 0.35);
             rainGainNode.gain.setTargetAtTime(currentWeather === "rainy" && currentScreen === "playing" ? 0.025 : 0.0001, now, 0.35);
           }
+        }
+
+        function getDesiredMusicUrl() {
+          if (musicBgLoadedRemote && musicBgList.length > 0) {
+            var priorityKeys = [];
+            if (currentScreen === "story") priorityKeys.push("prolog", "epilog");
+            if (currentScreen === "title") priorityKeys.push("title", "judul");
+            if (currentScreen === "map") priorityKeys.push("map", "peta");
+            if (currentRegion) priorityKeys.push(currentRegion);
+            priorityKeys.push("music-bg", "tema_utama", "bgm", "nusantara", "latar", "main");
+            for (var i = 0; i < priorityKeys.length; i++) {
+              var k = priorityKeys[i];
+              if (k && musicBgFiles[k]) return musicBgFiles[k];
+            }
+            return musicBgList[0];
+          }
+          if (resolvedLocalMusicUrl) return resolvedLocalMusicUrl;
+          return null;
+        }
+
+        function startAudioBgElement(url) {
+          if (!url) return;
+          if (activeMusicBgAudio && activeMusicBgUrl === url) {
+            usingMusicBgFile = true;
+            syncLevels();
+            return;
+          }
+          if (activeMusicBgAudio) {
+            try { activeMusicBgAudio.pause(); } catch (e) {}
+            activeMusicBgAudio = null;
+          }
+          try {
+            var audio = new window.Audio(url);
+            audio.loop = true;
+            audio.preload = "auto";
+            audio.volume = Math.max(0, Math.min(1, volume * 0.55));
+            activeMusicBgAudio = audio;
+            activeMusicBgUrl = url;
+            audio.addEventListener("error", function () {
+              if (activeMusicBgAudio === audio) {
+                activeMusicBgAudio = null;
+                activeMusicBgUrl = "";
+                usingMusicBgFile = false;
+                syncLevels();
+              }
+            });
+            var playPromise = audio.play();
+            usingMusicBgFile = true;
+            syncLevels();
+            if (playPromise && typeof playPromise.catch === "function") {
+              playPromise.catch(function () {
+                if (activeMusicBgAudio === audio) {
+                  activeMusicBgAudio = null;
+                  activeMusicBgUrl = "";
+                  usingMusicBgFile = false;
+                  syncLevels();
+                }
+              });
+            }
+          } catch (e) {
+            usingMusicBgFile = false;
+          }
+        }
+
+        function probeCandidateAudioUrls(candidates, idx, onFound, onNone) {
+          if (idx >= candidates.length) {
+            if (onNone) onNone();
+            return;
+          }
+          var testUrl = candidates[idx];
+          try {
+            var probe = new window.Audio();
+            var settled = false;
+            function cleanup() {
+              probe.removeEventListener("canplay", handleOk);
+              probe.removeEventListener("loadeddata", handleOk);
+              probe.removeEventListener("error", handleErr);
+            }
+            function handleOk() {
+              if (settled) return;
+              settled = true;
+              cleanup();
+              onFound(testUrl);
+            }
+            function handleErr() {
+              if (settled) return;
+              settled = true;
+              cleanup();
+              probeCandidateAudioUrls(candidates, idx + 1, onFound, onNone);
+            }
+            probe.preload = "metadata";
+            probe.addEventListener("canplay", handleOk);
+            probe.addEventListener("loadeddata", handleOk);
+            probe.addEventListener("error", handleErr);
+            probe.src = testUrl;
+            probe.load();
+          } catch (e) {
+            probeCandidateAudioUrls(candidates, idx + 1, onFound, onNone);
+          }
+        }
+
+        function ensureMusicBgPlaying() {
+          if (!enabled || !musicEnabled || !audioUnlocked || document.hidden || !isMusicScreenActive()) return;
+          var knownUrl = getDesiredMusicUrl();
+          if (knownUrl) {
+            startAudioBgElement(knownUrl);
+            return;
+          }
+          if (musicBgProbing || localMusicProbeDone || (!isLocalFile && musicBgLoadedRemote)) {
+            return;
+          }
+          musicBgProbing = true;
+          var baseNames = ["music-bg", "tema_utama", "bgm", "nusantara", "latar", "prolog", "coastal"];
+          var exts = [".mp3", ".ogg", ".wav", ".m4a"];
+          var candidates = [];
+          for (var b = 0; b < ASSET_BASES.length; b++) {
+            for (var n = 0; n < baseNames.length; n++) {
+              for (var e = 0; e < exts.length; e++) {
+                candidates.push(ASSET_BASES[b] + "/suara/music-bg/" + baseNames[n] + exts[e]);
+              }
+            }
+          }
+          probeCandidateAudioUrls(
+            candidates,
+            0,
+            function (foundUrl) {
+              musicBgProbing = false;
+              localMusicProbeDone = true;
+              resolvedLocalMusicUrl = foundUrl;
+              startAudioBgElement(foundUrl);
+            },
+            function () {
+              musicBgProbing = false;
+              localMusicProbeDone = true;
+              usingMusicBgFile = false;
+              syncLevels();
+            }
+          );
+        }
+
+        function loadMusicRegistry() {
+          if (isLocalFile || typeof window.fetch !== "function") return;
+          window.fetch("/assets/suara/music-bg/available.json")
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (data) {
+              musicBgLoadedRemote = true;
+              if (data && data.files && typeof data.files === "object") {
+                musicBgFiles = data.files;
+                musicBgList = Array.isArray(data.list) ? data.list : Object.keys(data.files).map(function (k) { return data.files[k]; });
+                if (audioUnlocked && musicEnabled && enabled) {
+                  ensureMusicBgPlaying();
+                }
+              }
+            })
+            .catch(function () {});
         }
 
         function createLoopNoiseBuffer(ac, seconds, smoothFactor) {
@@ -3245,7 +3675,7 @@
         function scheduleMusicStep() {
           if (musicTimer) window.clearTimeout(musicTimer);
           musicTimer = window.setTimeout(function () {
-            if (enabled && musicEnabled && currentScreen === "playing" && !document.hidden) {
+            if (enabled && musicEnabled && !usingMusicBgFile && isMusicScreenActive() && !document.hidden) {
               var ac = ensureCtx();
               if (ac && musicGain) {
                 var scale = SCALES[currentRegion] || SCALES.coastal;
@@ -3288,8 +3718,13 @@
         }
 
         function startAmbienceAndMusic() {
+          audioUnlocked = true;
+          ensureMusicBgPlaying();
           var ac = ensureCtx();
-          if (!ac || typeof ac.createBuffer !== "function") return;
+          if (!ac || typeof ac.createBuffer !== "function") {
+            syncLevels();
+            return;
+          }
           if (ambienceStarted) {
             syncLevels();
             return;
@@ -3435,11 +3870,13 @@
               activeDubAudio.currentTime = 0;
             } catch (e) {}
             activeDubAudio = null;
+            syncLevels();
           }
         }
 
         function loadDubbingRegistry() {
-          if (typeof window.fetch !== "function") return;
+          loadMusicRegistry();
+          if (isLocalFile || typeof window.fetch !== "function") return;
           window.fetch("/assets/suara/dubbing/available.json")
             .then(function (r) { return r.ok ? r.json() : null; })
             .then(function (data) {
@@ -3456,9 +3893,36 @@
 
         function playDubbing(key, callbacks) {
           stopDubbing();
-          if (!enabled || !key || !dubbingFiles[key]) return false;
+          if (!enabled || !key) return false;
+          var srcUrl = dubbingFiles[key];
+          if (!srcUrl && isLocalFile && localDubCache[key]) {
+            srcUrl = localDubCache[key];
+          }
+          if (!srcUrl) {
+            if (isLocalFile && localDubCache[key] !== false) {
+              var dubCands = [];
+              var dubExts = [".mp3", ".ogg", ".wav", ".m4a"];
+              for (var b = 0; b < ASSET_BASES.length; b++) {
+                for (var e = 0; e < dubExts.length; e++) {
+                  dubCands.push(ASSET_BASES[b] + "/suara/dubbing/" + key + dubExts[e]);
+                }
+              }
+              probeCandidateAudioUrls(
+                dubCands,
+                0,
+                function (found) {
+                  localDubCache[key] = found;
+                  playDubbing(key, callbacks);
+                },
+                function () {
+                  localDubCache[key] = false;
+                }
+              );
+            }
+            return false;
+          }
           try {
-            var audio = new window.Audio(dubbingFiles[key]);
+            var audio = new window.Audio(srcUrl);
             audio.volume = Math.max(0, Math.min(1, volume));
             activeDubAudio = audio;
             var endedCalled = false;
@@ -3466,9 +3930,11 @@
               if (endedCalled) return;
               endedCalled = true;
               if (activeDubAudio === audio) activeDubAudio = null;
+              syncLevels();
               if (callbacks && typeof callbacks.onEnd === "function") callbacks.onEnd();
             }
             audio.addEventListener("play", function () {
+              syncLevels();
               if (callbacks && typeof callbacks.onStart === "function") callbacks.onStart();
             });
             audio.addEventListener("ended", finish);
@@ -3498,16 +3964,20 @@
           },
           playDubbing: playDubbing,
           stopDubbing: stopDubbing,
+          unlockFromGesture: function () {
+            if (!enabled) return;
+            startAmbienceAndMusic();
+          },
           setEnabled: function (val) {
             enabled = !!val;
             if (!enabled) stopDubbing();
-            if (enabled && (currentScreen === "playing" || currentScreen === "story")) startAmbienceAndMusic();
+            if (enabled) startAmbienceAndMusic();
             syncLevels();
           },
           isEnabled: function () { return enabled; },
           setMusicEnabled: function (val) {
             musicEnabled = !!val;
-            if (musicEnabled && enabled && currentScreen === "playing") startAmbienceAndMusic();
+            if (musicEnabled && enabled) startAmbienceAndMusic();
             syncLevels();
           },
           isMusicEnabled: function () { return musicEnabled; },
@@ -3528,13 +3998,17 @@
           },
           getVolumePercent: function () { return Math.round(volume * 100); },
           updateContext: function (screen, weather, region, fromUserGesture) {
-            if (screen && screen !== currentScreen) stopDubbing();
+            var screenChanged = screen && screen !== currentScreen;
+            if (screenChanged) stopDubbing();
             if (screen) currentScreen = screen;
             if (weather) currentWeather = weather;
             if (region) currentRegion = region;
             if (fromUserGesture && enabled) {
               startAmbienceAndMusic();
             } else {
+              if (enabled && musicEnabled && audioUnlocked && musicBgLoadedRemote) {
+                ensureMusicBgPlaying();
+              }
               syncLevels();
             }
           },
@@ -4949,9 +5423,7 @@
         "  vec2 vig = uv - 0.5;",
         "  float vigFactor = 1.0 - dot(vig, vig) * 0.24;",
         "  col *= vigFactor;",
-        "  if (uIsDawn > 0.5) {",
-        "    col = mix(col, col * vec3(1.06, 0.96, 0.90), 0.35);",
-        "  }",
+        "  col = mix(col, col * vec3(1.06, 0.96, 0.90), clamp(uIsDawn, 0.0, 1.0) * 0.35);",
         "  outColor = vec4(clamp(col, 0.0, 1.0), base.a);",
         "}"
       ].join("\n");
@@ -5101,7 +5573,7 @@
             gl.uniform1f(locs.uQuality, opts.hd2d ? 1.0 : 0.0);
             gl.uniform1f(locs.uIsRainy, opts.isRainy ? 1.0 : 0.0);
             gl.uniform1f(locs.uIsValley, opts.isValley ? 1.0 : 0.0);
-            gl.uniform1f(locs.uIsDawn, opts.isDawn ? 1.0 : 0.0);
+            gl.uniform1f(locs.uIsDawn, typeof opts.isDawn === "number" ? opts.isDawn : (opts.isDawn ? 1.0 : 0.0));
             gl.uniform2f(locs.uSunPos, opts.sunX !== undefined ? opts.sunX : 0.88, opts.sunY !== undefined ? opts.sunY : 0.1);
             gl.uniform2f(locs.uWaterBounds, opts.waterTop !== undefined ? opts.waterTop : (64 / h), opts.waterBot !== undefined ? opts.waterBot : (92 / h));
 
@@ -5137,6 +5609,35 @@
         var stateProvider = null;
         var storyInfoProvider = null;
         var currentCam = { zoom: 1.0, panX: 0, panY: 0 };
+        var storySkyState = { dawn: 0.96, golden: 0.0, sun: 0.04, key: "" };
+
+        function lerpNum(a, b, t) {
+          return a + (b - a) * t;
+        }
+
+        function lerpHex(hexA, hexB, t) {
+          var clamped = Math.max(0, Math.min(1, t));
+          var a = parseInt(hexA.slice(1), 16);
+          var b = parseInt(hexB.slice(1), 16);
+          var ar = (a >> 16) & 255, ag = (a >> 8) & 255, ab = a & 255;
+          var br = (b >> 16) & 255, bg = (b >> 8) & 255, bb = b & 255;
+          var r = Math.round(ar + (br - ar) * clamped);
+          var g = Math.round(ag + (bg - ag) * clamped);
+          var bl = Math.round(ab + (bb - ab) * clamped);
+          return "rgb(" + r + "," + g + "," + bl + ")";
+        }
+
+        function mixPalettes(dayHex, goldHex, dawnHex, goldF, dawnF) {
+          var step1 = goldF > 0.001 ? lerpHex(dayHex, goldHex, goldF) : dayHex;
+          if (dawnF <= 0.001) return step1;
+          var m = step1.charAt(0) === "#" ? step1 : null;
+          if (!m) {
+            var parts = step1.match(/\d+/g);
+            var h = ((1 << 24) + (Number(parts[0]) << 16) + (Number(parts[1]) << 8) + Number(parts[2])).toString(16).slice(1);
+            m = "#" + h;
+          }
+          return lerpHex(m, dawnHex, dawnF);
+        }
 
         for (var e = 0; e < 14; e++) {
           embers.push({ speed: 8 + (e % 4) * 4, phase: e * 0.7 });
@@ -5305,51 +5806,49 @@
           }
         }
 
-        function drawBackdropScene(ctx, mCtx, width, height, t, isRainy, region, shipDocked, timeOfDay) {
+        function drawBackdropScene(ctx, mCtx, width, height, t, isRainy, region, shipDocked, timeOfDay, skyBlend) {
           var isValley = region === "valley";
           var isHot = region === "harbor_hot";
           var isOtanaha = region === "otanaha";
           var isFestival = region === "festival";
           var isHarbor = region === "harbor" || isHot;
-          var isDawn = timeOfDay === "dawn";
-          var isGolden = timeOfDay === "golden";
+          var dawnF = skyBlend ? Math.max(0, Math.min(1, skyBlend.dawnFactor || 0)) : (timeOfDay === "dawn" ? 1.0 : 0.0);
+          var goldF = skyBlend ? Math.max(0, Math.min(1, skyBlend.goldenFactor || 0)) : ((isValley || isHot || timeOfDay === "golden") ? 1.0 : 0.0);
+          var sunProg = skyBlend && skyBlend.sunProgress !== undefined ? skyBlend.sunProgress : (dawnF > 0.5 ? 0.08 : 1.0);
 
           if (mCtx) {
             mCtx.fillStyle = "rgb(0, 0, 0)";
             mCtx.fillRect(0, 0, width, height);
           }
 
-          // 1. Sky
+          // 1. Sky (Smooth multi-band interpolation between dawn -> golden -> crisp morning)
           if (isRainy) {
             ctx.fillStyle = "#4e7185";
             ctx.fillRect(0, 0, width, 46);
             ctx.fillStyle = "#65889c";
             ctx.fillRect(0, 46, width, 24);
-          } else if (isDawn) {
-            ctx.fillStyle = "#3a4f7a";
-            ctx.fillRect(0, 0, width, 22);
-            ctx.fillStyle = "#9c5e6e";
-            ctx.fillRect(0, 22, width, 24);
-            ctx.fillStyle = "#eb9e64";
-            ctx.fillRect(0, 46, width, 24);
-          } else if (isValley || isHot || isGolden) {
-            ctx.fillStyle = "#e89c4a";
-            ctx.fillRect(0, 0, width, 46);
-            ctx.fillStyle = "#f4cb77";
-            ctx.fillRect(0, 46, width, 24);
           } else {
-            ctx.fillStyle = "#88cfe0";
-            ctx.fillRect(0, 0, width, 46);
-            ctx.fillStyle = "#a8dfec";
-            ctx.fillRect(0, 46, width, 24);
+            ctx.fillStyle = mixPalettes("#7ec8db", "#df9142", "#344973", goldF, dawnF);
+            ctx.fillRect(0, 0, width, 18);
+            ctx.fillStyle = mixPalettes("#8ad0e2", "#e8a050", "#6c5472", goldF, dawnF);
+            ctx.fillRect(0, 18, width, 16);
+            ctx.fillStyle = mixPalettes("#9ad8e7", "#f0ba64", "#9c5e6e", goldF, dawnF);
+            ctx.fillRect(0, 34, width, 16);
+            ctx.fillStyle = mixPalettes("#afe2ee", "#f6d080", "#eb9e64", goldF, dawnF);
+            ctx.fillRect(0, 50, width, 20);
           }
 
-          var sunX = isDawn ? 360 : 416;
-          var sunY = isDawn ? 34 : 10;
+          var sunX = Math.round(lerpNum(350, 416, sunProg));
+          var sunY = Math.round(lerpNum(38, 10, sunProg));
           if (!isRainy) {
-            ctx.fillStyle = isDawn ? "#ffb55a" : (isValley || isHot || isGolden ? "#ffdf6b" : "#f4d263");
+            var haloAlpha = dawnF * 0.25 + goldF * 0.18;
+            if (haloAlpha > 0.02) {
+              ctx.fillStyle = "rgba(255, 198, 122, " + haloAlpha.toFixed(3) + ")";
+              ctx.fillRect(sunX - 4, sunY - 4, 28, 28);
+            }
+            ctx.fillStyle = mixPalettes("#f4d263", "#ffdf6b", "#ffb058", goldF, dawnF);
             ctx.fillRect(sunX, sunY, 20, 20);
-            ctx.fillStyle = "#fff6dc";
+            ctx.fillStyle = mixPalettes("#fff9ea", "#fff6dc", "#ffe8c8", goldF, dawnF);
             ctx.fillRect(sunX + 4, sunY + 4, 12, 12);
             if (mCtx) {
               mCtx.fillStyle = "rgb(0, 0, 255)";
@@ -5361,14 +5860,14 @@
           var cloudSpeed = isRainy ? 10 : 5;
           var c1 = Math.floor((t * cloudSpeed) % (width + 60)) - 50;
           var c2 = Math.floor((t * (cloudSpeed * 0.7) + 220) % (width + 60)) - 50;
-          ctx.fillStyle = isRainy ? "#8fa2ad" : (isDawn ? "#f7c2a3" : (isValley ? "#ffe8bf" : "#fff9eb"));
+          ctx.fillStyle = isRainy ? "#8fa2ad" : mixPalettes("#fff9eb", "#ffe8bf", "#f7c2a3", goldF, dawnF);
           ctx.fillRect(c1, 14, 38, 10);
           ctx.fillRect(c1 + 6, 10, 24, 6);
           ctx.fillRect(c2, 24, 32, 8);
           ctx.fillRect(c2 + 5, 20, 18, 5);
 
           // Hills
-          ctx.fillStyle = isValley ? "#8c6d3b" : (isDawn ? "#2d4c49" : (isRainy ? "#2f5b44" : "#3f7a52"));
+          ctx.fillStyle = isValley ? "#8c6d3b" : (isRainy ? "#2f5b44" : mixPalettes("#3f7a52", "#47754b", "#2d4c49", goldF, dawnF));
           for (var hx = 0; hx < width; hx += 4) {
             var hh = (isOtanaha ? 20 : 14) + Math.floor(Math.sin(hx * 0.025) * 6 + Math.cos(hx * 0.05) * 4);
             ctx.fillRect(hx, 64 - hh, 4, hh);
@@ -5394,9 +5893,9 @@
               mCtx.fillRect(0, 64, width, 28);
             }
           } else {
-            ctx.fillStyle = isRainy ? "#18465e" : (isDawn ? "#264e6e" : (isOtanaha ? "#1d6b7a" : "#1d5e7d"));
+            ctx.fillStyle = isRainy ? "#18465e" : (isOtanaha ? "#1d6b7a" : mixPalettes("#1d5e7d", "#20627d", "#264e6e", goldF, dawnF));
             ctx.fillRect(0, 64, width, 28);
-            ctx.fillStyle = isRainy ? "#245d78" : (isDawn ? "#3b6c88" : (isOtanaha ? "#2d8aa0" : "#2b7fa1"));
+            ctx.fillStyle = isRainy ? "#245d78" : (isOtanaha ? "#2d8aa0" : mixPalettes("#2b7fa1", "#2f809c", "#3b6c88", goldF, dawnF));
             ctx.fillRect(0, 74, width, 18);
 
             if (mCtx) {
@@ -5405,7 +5904,7 @@
             }
 
             var waveShift = Math.floor(t * (isRainy ? 16 : 10));
-            ctx.fillStyle = isRainy ? "#6ca4b5" : (isDawn ? "#f0ba8b" : "#8ad4df");
+            ctx.fillStyle = isRainy ? "#6ca4b5" : mixPalettes("#8ad4df", "#f4c886", "#f0ba8b", goldF, dawnF);
             for (var wx = 0; wx < width; wx += 24) {
               var px = (wx + waveShift) % width;
               ctx.fillRect(px, 68, 8, 2);
@@ -5746,7 +6245,7 @@
           }
         }
 
-        function drawCutsceneScene(target, t, info, reduced) {
+        function drawCutsceneScene(target, t, info, reduced, dt) {
           var ctx = target.dCtx;
           var mCtx = target.mCtx;
           var w = target.diffuse.width;
@@ -5762,6 +6261,29 @@
           var py = currentCam.panY;
           var region = (info && info.scene) || "coastal";
           var timeOfDay = (info && info.timeOfDay) || "dawn";
+          var targetDawn = info && info.dawnLevel !== undefined ? info.dawnLevel : (timeOfDay === "dawn" ? 0.96 : 0.0);
+          var targetGolden = info && info.goldenLevel !== undefined ? info.goldenLevel : (timeOfDay === "golden" ? 1.0 : 0.0);
+          var targetSun = info && info.sunProgress !== undefined ? info.sunProgress : (timeOfDay === "dawn" ? 0.04 : 0.96);
+
+          var storyKey = (info && info.storySessionKey) || (info && info.storyKind) || "prologue";
+          if (storySkyState.key !== storyKey) {
+            storySkyState.key = storyKey;
+            storySkyState.dawn = targetDawn;
+            storySkyState.golden = targetGolden;
+            storySkyState.sun = targetSun;
+          } else {
+            var skyAlpha = reduced ? 1.0 : (1.0 - Math.exp(-Math.max(0.001, dt || 0.016) * 1.45));
+            storySkyState.dawn += (targetDawn - storySkyState.dawn) * skyAlpha;
+            storySkyState.golden += (targetGolden - storySkyState.golden) * skyAlpha;
+            storySkyState.sun += (targetSun - storySkyState.sun) * skyAlpha;
+          }
+
+          var skyBlend = {
+            dawnFactor: storySkyState.dawn,
+            goldenFactor: storySkyState.golden,
+            sunProgress: storySkyState.sun
+          };
+
           var shipX = (info && info.shipX) || 320;
           var shipBob = Math.sin(t * 1.7) * 1.5;
 
@@ -5774,7 +6296,7 @@
           mCtx.scale(z, z);
           mCtx.translate(-w / 2, -h / 2);
 
-          drawBackdropScene(ctx, mCtx, w, h, t, false, region, false, timeOfDay);
+          drawBackdropScene(ctx, mCtx, w, h, t, false, region, false, timeOfDay, skyBlend);
           if (region !== "valley") drawSeagulls(ctx, false);
 
           // Animated incoming trading vessel
@@ -5790,10 +6312,10 @@
           mCtx.fillStyle = "rgb(0, 76, 0)";
           mCtx.fillRect(80, 142, 320, 18);
 
-          // Pier lantern post casting warm light
+          // Pier lantern post casting warm light (fades smoothly as morning arrives)
           ctx.fillStyle = "#3a2112";
           ctx.fillRect(104, 108, 4, 36);
-          ctx.fillStyle = "#f4d263";
+          ctx.fillStyle = lerpHex("#d8b96a", "#f4d263", Math.max(storySkyState.dawn, storySkyState.golden));
           ctx.fillRect(102, 104, 8, 6);
           mCtx.fillStyle = "rgb(200, 0, 255)";
           mCtx.fillRect(101, 103, 10, 8);
@@ -5811,41 +6333,46 @@
             (info && info.kaaniPose) || "smiling", t, isKaaniTalking, true
           );
 
-          // Dawn fireflies / golden dust motes
-          if (!reduced) {
+          // Dawn fireflies / golden dust motes fading gently into morning sunlight
+          var fireflyStrength = Math.max(storySkyState.dawn, storySkyState.golden * 0.8);
+          if (!reduced && fireflyStrength > 0.05) {
+            ctx.save();
+            ctx.globalAlpha = Math.min(1, fireflyStrength);
             for (var i = 0; i < fireflies.length; i++) {
               var ff = fireflies[i];
               var fx = (ff.x + Math.sin(t * ff.speed + ff.phase) * 14) % w;
               var fy = ff.y + Math.cos(t * 1.1 + ff.phase) * 6;
-              ctx.fillStyle = timeOfDay === "dawn" ? "#ffdf6b" : "#fff9eb";
+              ctx.fillStyle = lerpHex("#fff9eb", "#ffdf6b", storySkyState.dawn);
               ctx.fillRect(Math.floor(fx), Math.floor(fy), 2, 2);
               mCtx.fillStyle = "rgb(0, 0, 220)";
               mCtx.fillRect(Math.floor(fx), Math.floor(fy), 2, 2);
             }
+            ctx.restore();
           }
 
           ctx.restore();
           mCtx.restore();
 
-          // Compute camera-transformed sun & waterline UVs so shader shadows/reflections lock to camera
-          var sunWorldX = timeOfDay === "dawn" ? 370 : 426;
-          var sunWorldY = timeOfDay === "dawn" ? 44 : 20;
+          // Compute camera-transformed sun & waterline UVs so shader shadows/reflections lock smoothly to sunrise arc
+          var sunWorldX = lerpNum(360, 426, storySkyState.sun);
+          var sunWorldY = lerpNum(48, 20, storySkyState.sun);
           var sunU = ((sunWorldX - w / 2) * z + w / 2 + px) / w;
           var sunV = ((sunWorldY - h / 2) * z + h / 2 + py) / h;
           var waterTop = ((64 - h / 2) * z + h / 2 + py) / h;
           var waterBot = ((92 - h / 2) * z + h / 2 + py) / h;
           var lampU = ((106 - w / 2) * z + w / 2 + px) / w;
           var lampV = ((107 - h / 2) * z + h / 2 + py) / h;
+          var lampPower = 0.24 + 0.56 * Math.max(storySkyState.dawn, storySkyState.golden * 0.75);
 
           return {
             sunX: sunU,
             sunY: sunV,
             waterTop: waterTop,
             waterBot: waterBot,
-            isDawn: timeOfDay === "dawn" || timeOfDay === "golden",
+            isDawn: Math.max(storySkyState.dawn, storySkyState.golden),
             isValley: region === "valley",
             lights: [
-              [lampU, lampV, 0.72 + Math.sin(t * 6.5) * 0.08, 0.28],
+              [lampU, lampV, lampPower + Math.sin(t * 6.5) * 0.06, 0.28],
               [0, 0, 0, 0.1],
               [0, 0, 0, 0.1]
             ]
@@ -5992,7 +6519,7 @@
           if (storyTarget && storyScreen && storyScreen.style.display !== "none") {
             storyTarget.dCtx.imageSmoothingEnabled = false;
             var sInfo = storyInfoProvider ? storyInfoProvider() : { scene: storyTarget.canvas.dataset.region || "coastal" };
-            var camOpts = drawCutsceneScene(storyTarget, animTime, sInfo, reduced);
+            var camOpts = drawCutsceneScene(storyTarget, animTime, sInfo, reduced, rawDt);
             storyTarget.present({
               time: animTime,
               hd2d: hd2d,
@@ -6267,6 +6794,10 @@
           document.getElementById("story-title").textContent = kind === "prologue" ? "Mimpi Dua Takar Garam" : "Catatan Pertama Nusantara";
           var badgeEl = document.getElementById("story-scene-badge");
           if (badgeEl) badgeEl.textContent = item.sceneLabel || "Teluk Tomini · Fajar";
+          var progressEl = document.getElementById("story-progress-fill");
+          if (progressEl) {
+            progressEl.style.width = Math.round(((stepIndex + 1) / Math.max(1, lines.length)) * 100) + "%";
+          }
           document.getElementById("story-speaker").textContent = storySpeakerName + " · " + (stepIndex + 1) + " / " + lines.length;
 
           var sceneCanvas = document.getElementById("story-scene-canvas");
@@ -7276,6 +7807,7 @@
         var saveData = SaveManager.load();
         var activeLevel = LevelManager.getLevelConfig(1);
         var storyState = { kind: "prologue", step: 0 };
+        var storySessionId = 0;
         var storyTalking = { speaker: "Narator", talking: false };
         var clearSaveArmed = false;
 
@@ -7306,10 +7838,15 @@
           var lines = storyState.kind === "prologue" ? Data.PROLOGUE_LINES : Data.EPILOGUE_LINES;
           var item = lines[storyState.step] || lines[0];
           return {
+            storySessionKey: storyState.kind + "_" + storySessionId,
+            storyKind: storyState.kind,
             speaker: item.speaker,
             talking: storyTalking.talking,
             scene: item.scene || "coastal",
             timeOfDay: item.timeOfDay || "dawn",
+            dawnLevel: item.dawnLevel,
+            goldenLevel: item.goldenLevel,
+            sunProgress: item.sunProgress,
             camera: item.camera || null,
             rakaPose: item.rakaPose || "holding_salt",
             kaaniPose: item.kaaniPose || "smiling",
@@ -7538,6 +8075,7 @@
         function openStory(kind) {
           storyState.kind = kind;
           storyState.step = 0;
+          storySessionId += 1;
           storyTalking = { speaker: "Narator", talking: false };
           UIManager.closeAllModals();
           UIManager.showScreen("story-screen");
@@ -7611,10 +8149,7 @@
 
           document.getElementById("btn-title-share").addEventListener("click", function () {
             AudioFX.playSelect();
-            shareGame(
-              "Jelajahi 7 babak teka-teki barter Nusantara di Ancient Merchant!",
-              "title-share-feedback"
-            );
+            openShareInstallModal("Jelajahi 7 babak teka-teki barter Nusantara di Ancient Merchant!");
           });
 
           // Story controls
@@ -7884,9 +8419,8 @@
           // Victory & Failure controls
           document.getElementById("btn-victory-share").addEventListener("click", function () {
             AudioFX.playSelect();
-            shareGame(
-              "Aku baru menuntaskan " + activeLevel.chapter + " (" + activeLevel.title + ") di Ancient Merchant: Jejak Barter Nusantara!",
-              "victory-share-feedback"
+            openShareInstallModal(
+              "Aku baru menuntaskan " + activeLevel.chapter + " (" + activeLevel.title + ") di Ancient Merchant: Jejak Barter Nusantara!"
             );
           });
 
@@ -7971,35 +8505,209 @@
           });
         }
 
-        function shareGame(customText, feedbackId) {
-          var shareUrl = "https://barter.mikhayl.my.id/";
-          var payload = {
-            title: "Ancient Merchant: Jejak Barter Nusantara",
-            text: customText || "Mainkan gim strategi teka-teki barter HD-2D 16-bit bernuansa Nusantara!",
-            url: shareUrl
-          };
-          var fbEl = document.getElementById(feedbackId);
-          function showFb(msg) {
-            if (!fbEl) return;
-            fbEl.textContent = msg;
-            window.setTimeout(function () {
-              if (fbEl.textContent === msg) fbEl.textContent = "";
-            }, 3500);
+        /* =========================================================================
+           PWAManager — Install Prompt, Offline Status, & Dual-Option Share Modal
+           ========================================================================= */
+        var activeShareMessage = "Mainkan gim strategi teka-teki barter HD-2D 16-bit bernuansa Nusantara!";
+        var PWAManager = (function () {
+          var deferredPrompt = null;
+          var isInstalled = false;
+          var isIOS = false;
+          var isLocalFile = window.location && window.location.protocol === "file:";
+
+          function detectInstalled() {
+            isInstalled =
+              (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+              (window.matchMedia && window.matchMedia("(display-mode: fullscreen)").matches) ||
+              window.navigator.standalone === true;
+            return isInstalled;
           }
-          if (navigator.share) {
-            navigator.share(payload).then(function () {
-              showFb("Terima kasih telah membagikan gim ini!");
-            }).catch(function () {});
-            return;
+
+          function syncUI() {
+            detectInstalled();
+            var installBtn = document.getElementById("btn-pwa-install-action");
+            var installDesc = document.getElementById("pwa-install-desc");
+            var iosGuide = document.getElementById("pwa-ios-guide");
+            var nativeShareBtn = document.getElementById("btn-share-native");
+
+            if (nativeShareBtn) {
+              nativeShareBtn.style.display = typeof navigator.share === "function" ? "inline-flex" : "none";
+            }
+            if (!installBtn || !installDesc) return;
+
+            if (iosGuide) iosGuide.style.display = "none";
+
+            if (isInstalled) {
+              installDesc.textContent = "Gim sudah terpasang sebagai aplikasi di perangkat ini dan mendukung mode offline.";
+              installBtn.textContent = "Sudah Terpasang";
+              installBtn.disabled = true;
+            } else if (isLocalFile) {
+              installDesc.textContent = "Kamu sedang menjalankan berkas lokal langsung. Untuk instalasi aplikasi PWA di layar utama, buka https://barter.mikhayl.my.id/ lewat Chrome, Edge, atau Safari.";
+              installBtn.textContent = "Buka Versi Web untuk Instal";
+              installBtn.disabled = false;
+            } else if (deferredPrompt) {
+              installDesc.textContent = "Pasang ikon Ancient Merchant ke layar utama HP atau desktop agar terbuka layar penuh dan tetap bisa dimainkan saat offline.";
+              installBtn.textContent = "Instal Aplikasi Sekarang";
+              installBtn.disabled = false;
+            } else if (isIOS) {
+              installDesc.textContent = "Di iPhone dan iPad, pasang langsung lewat menu Bagikan Safari agar berjalan seperti aplikasi mandiri.";
+              installBtn.textContent = "Lihat Panduan Safari iOS";
+              installBtn.disabled = false;
+              if (iosGuide) iosGuide.style.display = "block";
+            } else {
+              installDesc.textContent = "Gunakan tombol menu peramban (ikon ⋮ atau ikon instal di bilah alamat) lalu pilih Instal Aplikasi / Tambahkan ke Layar Utama.";
+              installBtn.textContent = "Petunjuk Instalasi";
+              installBtn.disabled = false;
+            }
           }
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(shareUrl).then(function () {
-              showFb("Tautan gim disalin ke papan klip!");
-            }).catch(function () {
-              showFb("Salin tautan dari bilah alamat peramban.");
+
+          function syncOfflineBanner() {
+            var toast = document.getElementById("offline-indicator");
+            if (!toast) return;
+            var offline = !isLocalFile && typeof navigator !== "undefined" && navigator.onLine === false;
+            toast.classList.toggle("visible", offline);
+          }
+
+          function init() {
+            detectInstalled();
+            var ua = (window.navigator && window.navigator.userAgent || "").toLowerCase();
+            isIOS = /iphone|ipad|ipod/.test(ua) && !window.MSStream;
+
+            if (!isLocalFile && "serviceWorker" in navigator) {
+              navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(function () {});
+            }
+
+            window.addEventListener("beforeinstallprompt", function (e) {
+              e.preventDefault();
+              deferredPrompt = e;
+              syncUI();
             });
-          } else {
-            showFb("Salin tautan dari bilah alamat peramban.");
+
+            window.addEventListener("appinstalled", function () {
+              isInstalled = true;
+              deferredPrompt = null;
+              syncUI();
+              setModalShareFeedback("Aplikasi berhasil dipasang di perangkatmu!");
+            });
+
+            window.addEventListener("online", syncOfflineBanner);
+            window.addEventListener("offline", syncOfflineBanner);
+            syncOfflineBanner();
+            syncUI();
+          }
+
+          function triggerInstall() {
+            if (isInstalled) return;
+            if (isLocalFile) {
+              setModalShareFeedback("Buka https://barter.mikhayl.my.id/ di peramban untuk memasang aplikasi PWA.");
+              return;
+            }
+            if (deferredPrompt) {
+              deferredPrompt.prompt();
+              deferredPrompt.userChoice.then(function (choice) {
+                if (choice && choice.outcome === "accepted") {
+                  isInstalled = true;
+                  deferredPrompt = null;
+                  setModalShareFeedback("Memasang Ancient Merchant ke layar utama...");
+                } else {
+                  setModalShareFeedback("Pemasangan dibatalkan. Kamu dapat menginstalnya kapan saja.");
+                }
+                syncUI();
+              }).catch(function () {});
+              return;
+            }
+            if (isIOS) {
+              var iosGuide = document.getElementById("pwa-ios-guide");
+              if (iosGuide) iosGuide.style.display = "block";
+              setModalShareFeedback("Ikuti 2 langkah Safari di atas untuk menambahkan ke Layar Utama.");
+              return;
+            }
+            setModalShareFeedback("Klik ikon instal di bilah alamat Chrome/Edge atau menu peramban ⋮ → Tambahkan ke Layar Utama.");
+          }
+
+          return {
+            init: init,
+            syncUI: syncUI,
+            triggerInstall: triggerInstall
+          };
+        })();
+
+        function setModalShareFeedback(msg) {
+          var el = document.getElementById("modal-share-feedback");
+          if (!el) return;
+          el.textContent = msg;
+          window.setTimeout(function () {
+            if (el.textContent === msg) el.textContent = "";
+          }, 4000);
+        }
+
+        function copyTextSafe(text) {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            return navigator.clipboard.writeText(text);
+          }
+          return new Promise(function (resolve, reject) {
+            try {
+              var ta = document.createElement("textarea");
+              ta.value = text;
+              ta.setAttribute("readonly", "");
+              ta.style.position = "fixed";
+              ta.style.opacity = "0";
+              document.body.appendChild(ta);
+              ta.select();
+              var ok = document.execCommand("copy");
+              document.body.removeChild(ta);
+              if (ok) resolve();
+              else reject();
+            } catch (err) {
+              reject(err);
+            }
+          });
+        }
+
+        function openShareInstallModal(customText) {
+          activeShareMessage = customText || "Mainkan gim strategi teka-teki barter HD-2D 16-bit bernuansa Nusantara!";
+          var fb = document.getElementById("modal-share-feedback");
+          if (fb) fb.textContent = "";
+          PWAManager.syncUI();
+          UIManager.openModal("modal-share-install");
+        }
+
+        function bindShareInstallModalEvents() {
+          var btnInstall = document.getElementById("btn-pwa-install-action");
+          if (btnInstall) {
+            btnInstall.addEventListener("click", function () {
+              AudioFX.playSelect();
+              PWAManager.triggerInstall();
+            });
+          }
+
+          var btnCopy = document.getElementById("btn-share-copy-link");
+          if (btnCopy) {
+            btnCopy.addEventListener("click", function () {
+              AudioFX.playSelect();
+              var shareUrl = "https://barter.mikhayl.my.id/";
+              copyTextSafe(shareUrl).then(function () {
+                setModalShareFeedback("Tautan https://barter.mikhayl.my.id/ berhasil disalin!");
+              }).catch(function () {
+                setModalShareFeedback("Salin tautan: https://barter.mikhayl.my.id/");
+              });
+            });
+          }
+
+          var btnNative = document.getElementById("btn-share-native");
+          if (btnNative) {
+            btnNative.addEventListener("click", function () {
+              AudioFX.playSelect();
+              if (typeof navigator.share === "function") {
+                navigator.share({
+                  title: "Ancient Merchant: Jejak Barter Nusantara",
+                  text: activeShareMessage,
+                  url: "https://barter.mikhayl.my.id/"
+                }).then(function () {
+                  setModalShareFeedback("Terima kasih telah membagikan gim ini!");
+                }).catch(function () {});
+              }
+            });
           }
         }
 
@@ -8031,8 +8739,45 @@
               getStorySceneInfo
             );
             bindEvents();
-            UIManager.showScreen("title-screen");
-            AudioFX.updateContext("title", "sunny", "coastal", false);
+            bindShareInstallModalEvents();
+            PWAManager.init();
+
+            // Unlock music-bg / 16-bit BGM cleanly on player's very first interaction anywhere
+            function onFirstGesture() {
+              AudioFX.unlockFromGesture();
+              document.removeEventListener("pointerdown", onFirstGesture);
+              document.removeEventListener("keydown", onFirstGesture);
+            }
+            document.addEventListener("pointerdown", onFirstGesture, { passive: true });
+            document.addEventListener("keydown", onFirstGesture, { passive: true });
+
+            var actionParam = "";
+            try {
+              if (window.location && window.location.search) {
+                actionParam = new URLSearchParams(window.location.search).get("action") || "";
+              }
+            } catch (e) {}
+
+            if (actionParam === "map") {
+              openJourneyMap();
+            } else if (actionParam === "encyclopedia") {
+              UIManager.showScreen("title-screen");
+              AudioFX.updateContext("title", "sunny", "coastal", false);
+              UIManager.renderEncyclopedia(saveData, "all");
+              UIManager.openModal("modal-encyclopedia");
+            } else if (actionParam === "play") {
+              var runIds = Object.keys(saveData.activeRuns || {});
+              if (runIds.length > 0) {
+                startLevel(Number(runIds[0]), false);
+              } else if (!saveData.prologueSeen) {
+                openStory("prologue");
+              } else {
+                openJourneyMap();
+              }
+            } else {
+              UIManager.showScreen("title-screen");
+              AudioFX.updateContext("title", "sunny", "coastal", false);
+            }
           },
           startLevel: startLevel,
           selectMerchant: function (merchantId) {
