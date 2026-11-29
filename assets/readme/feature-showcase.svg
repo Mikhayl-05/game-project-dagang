@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 250" width="1100" height="250" role="img" aria-label="Fitur Kemajuan Desa, Audio 16-Bit, dan Offline Solver">
+  <defs>
+    <style>
+      .eq1 { animation: eqBounce 0.8s ease-in-out infinite alternate; transform-origin: bottom; }
+      .eq2 { animation: eqBounce 0.65s ease-in-out 0.2s infinite alternate; transform-origin: bottom; }
+      .eq3 { animation: eqBounce 0.95s ease-in-out 0.4s infinite alternate; transform-origin: bottom; }
+      .eq4 { animation: eqBounce 0.7s ease-in-out 0.1s infinite alternate; transform-origin: bottom; }
+      .eq5 { animation: eqBounce 0.85s ease-in-out 0.3s infinite alternate; transform-origin: bottom; }
+      .scan-bar { animation: scanMove 2.8s ease-in-out infinite alternate; }
+      .pkd-spark { animation: sparkBlink 1.8s ease-in-out infinite alternate; }
+      @keyframes eqBounce {
+        0% { transform: scaleY(0.28); }
+        100% { transform: scaleY(1); }
+      }
+      @keyframes scanMove {
+        0% { transform: translateX(0px); }
+        100% { transform: translateX(170px); }
+      }
+      @keyframes sparkBlink {
+        0% { opacity: 0.45; }
+        100% { opacity: 1; }
+      }
+    </style>
+  </defs>
+
+  <rect x="2" y="2" width="1096" height="246" fill="#231710"/>
+  <rect x="6" y="6" width="1088" height="238" fill="#4a2c18"/>
+  <rect x="10" y="10" width="1080" height="230" fill="#efe0b9" stroke="#d39a2b" stroke-width="2"/>
+
+  <!-- Card 1: Kemajuan Desa (PKD) -->
+  <g transform="translate(26, 26)">
+    <rect x="0" y="0" width="336" height="198" fill="#f7edd4" stroke="#231710" stroke-width="3"/>
+    <rect x="0" y="0" width="336" height="28" fill="#2c5b31"/>
+    <text x="16" y="19" font-family="'Courier New', monospace" font-size="12" font-weight="900" fill="#f2cb57">KEMAJUAN DESA (4 BANGUNAN PKD)</text>
+
+    <rect x="14" y="42" width="148" height="64" fill="#fff8e5" stroke="#231710" stroke-width="2"/>
+    <text x="24" y="61" font-family="'Courier New', monospace" font-size="11.5" font-weight="900" fill="#1b5673">⚓ Dermaga Tomini</text>
+    <text x="24" y="78" font-family="'Trebuchet MS', sans-serif" font-size="10.5" fill="#4c3322">Buka Level 21 Bonus</text>
+    <text x="24" y="94" font-family="'Courier New', monospace" font-size="10" font-weight="700" fill="#9c6a16">+ Lentera &amp; +1 PKD</text>
+
+    <rect x="174" y="42" width="148" height="64" fill="#fff8e5" stroke="#231710" stroke-width="2"/>
+    <text x="184" y="61" font-family="'Courier New', monospace" font-size="11.5" font-weight="900" fill="#8a3622">🏮 Los Pasar Rakyat</text>
+    <text x="184" y="78" font-family="'Trebuchet MS', sans-serif" font-size="10.5" fill="#4c3322">+1 Rumor Terverifikasi</text>
+    <text x="184" y="94" font-family="'Courier New', monospace" font-size="10" font-weight="700" fill="#9c6a16">Diskon Biaya Tawar</text>
+
+    <rect x="14" y="118" width="148" height="64" fill="#fff8e5" stroke="#231710" stroke-width="2"/>
+    <text x="24" y="137" font-family="'Courier New', monospace" font-size="11.5" font-weight="900" fill="#4a2c18">📜 Balai Karawo</text>
+    <text x="24" y="154" font-family="'Trebuchet MS', sans-serif" font-size="10.5" fill="#4c3322">Buka 4 Jurnal Lanjutan</text>
+    <text x="24" y="170" font-family="'Courier New', monospace" font-size="10" font-weight="700" fill="#9c6a16">Panji Karawo Desa</text>
+
+    <rect x="174" y="118" width="148" height="64" fill="#fff8e5" stroke="#231710" stroke-width="2"/>
+    <text x="184" y="137" font-family="'Courier New', monospace" font-size="11.5" font-weight="900" fill="#2c5b31">📦 Gudang Desa</text>
+    <text x="184" y="154" font-family="'Trebuchet MS', sans-serif" font-size="10.5" fill="#4c3322">+1 s/d +2 Kapasitas Tas</text>
+    <text x="184" y="170" font-family="'Courier New', monospace" font-size="10" font-weight="700" fill="#9c6a16" class="pkd-spark">★ MAX LV 2</text>
+  </g>
+
+  <!-- Card 2: 16-Bit Audio & Pentatonic Synth -->
+  <g transform="translate(382, 26)">
+    <rect x="0" y="0" width="336" height="198" fill="#21150e" stroke="#231710" stroke-width="3"/>
+    <rect x="0" y="0" width="336" height="28" fill="#1b5673"/>
+    <text x="16" y="19" font-family="'Courier New', monospace" font-size="12" font-weight="900" fill="#f2cb57">WEB AUDIO 16-BIT &amp; SUASANA PASAR</text>
+
+    <!-- Equalizer Bars -->
+    <g transform="translate(26, 44)">
+      <rect x="0" y="0" width="284" height="66" fill="#132633" stroke="#4ea5bd" stroke-width="2"/>
+      <g transform="translate(28, 12)">
+        <rect x="0" y="8" width="14" height="42" fill="#4ea5bd" class="eq1" style="transform-box: fill-box;"/>
+        <rect x="24" y="4" width="14" height="46" fill="#f2cb57" class="eq2" style="transform-box: fill-box;"/>
+        <rect x="48" y="12" width="14" height="38" fill="#6ca653" class="eq3" style="transform-box: fill-box;"/>
+        <rect x="72" y="2" width="14" height="48" fill="#f2cb57" class="eq4" style="transform-box: fill-box;"/>
+        <rect x="96" y="10" width="14" height="40" fill="#4ea5bd" class="eq5" style="transform-box: fill-box;"/>
+        <rect x="120" y="6" width="14" height="44" fill="#ff9c7a" class="eq2" style="transform-box: fill-box;"/>
+        <rect x="144" y="14" width="14" height="36" fill="#f2cb57" class="eq1" style="transform-box: fill-box;"/>
+        <rect x="168" y="4" width="14" height="46" fill="#6ca653" class="eq4" style="transform-box: fill-box;"/>
+        <rect x="192" y="9" width="14" height="41" fill="#4ea5bd" class="eq3" style="transform-box: fill-box;"/>
+        <rect x="216" y="5" width="14" height="45" fill="#f2cb57" class="eq5" style="transform-box: fill-box;"/>
+      </g>
+    </g>
+
+    <text x="26" y="132" font-family="'Courier New', monospace" font-size="11.5" font-weight="700" fill="#f7edd4">• Melodi Pentatonis Nusantara + music-bg.mp3</text>
+    <text x="26" y="152" font-family="'Courier New', monospace" font-size="11.5" font-weight="700" fill="#8ad4df">• Ambience Ombak Teluk Tomini &amp; Riuh Pasar</text>
+    <text x="26" y="172" font-family="'Courier New', monospace" font-size="11.5" font-weight="700" fill="#f2cb57">• Voice Blip 16-Bit (Raka, Ka'ani, Narator)</text>
+  </g>
+
+  <!-- Card 3: Offline BFS Solver, Daily & Community -->
+  <g transform="translate(738, 26)">
+    <rect x="0" y="0" width="336" height="198" fill="#f7edd4" stroke="#231710" stroke-width="3"/>
+    <rect x="0" y="0" width="336" height="28" fill="#8a3622"/>
+    <text x="16" y="19" font-family="'Courier New', monospace" font-size="12" font-weight="900" fill="#fff7e2">OFFLINE BFS SOLVER &amp; MODE HARIAN</text>
+
+    <rect x="16" y="42" width="304" height="58" fill="#231710" stroke="#935f37" stroke-width="2"/>
+    <text x="28" y="61" font-family="'Courier New', monospace" font-size="11" font-weight="900" fill="#6ca653">✓ BFS VERIFIER: SOLVABLE IN ≤ N TURNS</text>
+    <rect x="28" y="72" width="280" height="12" fill="#3a2315" stroke="#b9824f" stroke-width="1"/>
+    <rect x="30" y="74" width="106" height="8" fill="#f2cb57" class="scan-bar"/>
+
+    <text x="20" y="124" font-family="'Trebuchet MS', sans-serif" font-size="12" font-weight="700" fill="#231710">📅 Tantangan Harian PRNG (Offline Seed)</text>
+    <text x="20" y="144" font-family="'Trebuchet MS', sans-serif" font-size="12" font-weight="700" fill="#231710">🛠 Editor &amp; Impor/Ekspor JSON Komunitas</text>
+    <text x="20" y="164" font-family="'Trebuchet MS', sans-serif" font-size="12" font-weight="700" fill="#231710">🎓 Pre-Test &amp; Post-Test Literasi Ekonomi</text>
+    <text x="20" y="184" font-family="'Trebuchet MS', sans-serif" font-size="12" font-weight="700" fill="#1b5673">🌐 Dwibahasa (Indonesia &amp; English)</text>
+  </g>
+</svg>

@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 330" width="1100" height="330" role="img" aria-label="Peta Perjalanan 6 Bab dan Bab Bonus Nusantara">
+  <defs>
+    <linearGradient id="mapSea" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#17465e"/>
+      <stop offset="50%" stop-color="#1f5d7a"/>
+      <stop offset="100%" stop-color="#133a4f"/>
+    </linearGradient>
+    <style>
+      .route-dash { stroke-dasharray: 9 7; animation: routeFlow 1.8s linear infinite; }
+      .node-pulse { animation: nodeGlow 2.2s ease-in-out infinite alternate; }
+      @keyframes routeFlow {
+        from { stroke-dashoffset: 32; }
+        to { stroke-dashoffset: 0; }
+      }
+      @keyframes nodeGlow {
+        from { stroke: #d39a2b; }
+        to { stroke: #fff4b8; }
+      }
+    </style>
+  </defs>
+
+  <!-- Outer Frame -->
+  <rect x="2" y="2" width="1096" height="326" fill="#231710"/>
+  <rect x="6" y="6" width="1088" height="318" fill="#4a2c18"/>
+  <rect x="12" y="12" width="1076" height="306" fill="url(#mapSea)" stroke="#d39a2b" stroke-width="2.5"/>
+
+  <!-- Parchment Top Banner -->
+  <rect x="12" y="12" width="1076" height="36" fill="#f7edd4" stroke="#231710" stroke-width="2"/>
+  <text x="30" y="35" font-family="'Courier New', monospace" font-size="13.5" font-weight="900" fill="#4a2c18">PETA EKSPEDISI JEJAK BARTER: 6 BAB NUSANTARA (20 LEVEL + 1 RUTE BONUS)</text>
+  <text x="1070" y="35" text-anchor="end" font-family="'Courier New', monospace" font-size="12" font-weight="900" fill="#1b5673">TELUK TOMINI ➔ BENTENG OTANAHA</text>
+
+  <!-- Subtle Grid Lines -->
+  <g stroke="#4ea5bd" stroke-width="1" opacity="0.16">
+    <line x1="12" y1="115" x2="1088" y2="115"/>
+    <line x1="12" y1="190" x2="1088" y2="190"/>
+    <line x1="12" y1="265" x2="1088" y2="265"/>
+    <line x1="220" y1="48" x2="220" y2="318"/>
+    <line x1="440" y1="48" x2="440" y2="318"/>
+    <line x1="660" y1="48" x2="660" y2="318"/>
+    <line x1="880" y1="48" x2="880" y2="318"/>
+  </g>
+
+  <!-- Animated Archipelago Sea Route -->
+  <path id="voyageRoute" d="M 105 140 C 180 95, 225 225, 285 205 C 345 185, 395 100, 465 115 C 535 130, 575 235, 645 210 C 715 185, 755 95, 825 118 C 885 138, 925 215, 995 180" fill="none" stroke="#f2cb57" stroke-width="4" class="route-dash"/>
+
+  <!-- Animated Tiny Sailing Ship Gliding Along the Route -->
+  <g>
+    <animateMotion dur="9s" repeatCount="indefinite" rotate="auto">
+      <mpath href="#voyageRoute"/>
+    </animateMotion>
+    <polygon points="-12,4 12,4 8,10 -8,10" fill="#6b4226" stroke="#231710" stroke-width="1.5"/>
+    <polygon points="-2,3 -2,-13 10,-3" fill="#fff7e2" stroke="#231710" stroke-width="1.5"/>
+  </g>
+
+  <!-- Chapter 1 -->
+  <g transform="translate(30, 88)">
+    <rect x="0" y="0" width="150" height="84" fill="#f7edd4" stroke="#231710" stroke-width="2.5"/>
+    <rect x="0" y="0" width="150" height="22" fill="#2a7b9b"/>
+    <text x="75" y="15" text-anchor="middle" font-family="'Courier New', monospace" font-size="11" font-weight="900" fill="#fff7e2">BAB 1 · LV 1–3</text>
+    <text x="75" y="42" text-anchor="middle" font-family="'Courier New', monospace" font-size="12" font-weight="900" fill="#231710">Desa Pesisir</text>
+    <text x="75" y="58" text-anchor="middle" font-family="'Trebuchet MS', sans-serif" font-size="10.5" fill="#4c3322">Barter Berantai</text>
+    <text x="75" y="73" text-anchor="middle" font-family="'Trebuchet MS', sans-serif" font-size="10.5" fill="#4c3322">&amp; Batas Stok</text>
+  </g>
+
+  <!-- Chapter 2 -->
+  <g transform="translate(210, 198)">
+    <rect x="0" y="0" width="155" height="84" fill="#f7edd4" stroke="#231710" stroke-width="2.5"/>
+    <rect x="0" y="0" width="155" height="22" fill="#478342"/>
+    <text x="77" y="15" text-anchor="middle" font-family="'Courier New', monospace" font-size="11" font-weight="900" fill="#fff7e2">BAB 2 · LV 4–7</text>
+    <text x="77" y="42" text-anchor="middle" font-family="'Courier New', monospace" font-size="12" font-weight="900" fill="#231710">Lembah Pertanian</text>
+    <text x="77" y="58" text-anchor="middle" font-family="'Trebuchet MS', sans-serif" font-size="10.5" fill="#4c3322">Kelangkaan, Panen</text>
+    <text x="77" y="73" text-anchor="middle" font-family="'Trebuchet MS', sans-serif" font-size="10.5" fill="#4c3322">Raya &amp; Substitusi</text>
+  </g>
+
+  <!-- Chapter 3 -->
+  <g transform="translate(388, 66)">
+    <rect x="0" y="0" width="155" height="84" fill="#f7edd4" stroke="#231710" stroke-width="2.5"/>
+    <rect x="0" y="0" width="155" height="22" fill="#9c6a16"/>
+    <text x="77" y="15" text-anchor="middle" font-family="'Courier New', monospace" font-size="11" font-weight="900" fill="#fff7e2">BAB 3 · LV 8–10</text>
+    <text x="77" y="42" text-anchor="middle" font-family="'Courier New', monospace" font-size="12" font-weight="900" fill="#231710">Pasar Kerajinan</text>
+    <text x="77" y="58" text-anchor="middle" font-family="'Trebuchet MS', sans-serif" font-size="10.5" fill="#4c3322">Karawo, Opportunity</text>
+    <text x="77" y="73" text-anchor="middle" font-family="'Trebuchet MS', sans-serif" font-size="10.5" fill="#4c3322">Cost &amp; Kapasitas Tas</text>
+  </g>
+
+  <!-- Chapter 4 -->
+  <g transform="translate(568, 198)">
+    <rect x="0" y="0" width="155" height="84" fill="#f7edd4" stroke="#231710" stroke-width="2.5"/>
+    <rect x="0" y="0" width="155" height="22" fill="#8a3622"/>
+    <text x="77" y="15" text-anchor="middle" font-family="'Courier New', monospace" font-size="11" font-weight="900" fill="#fff7e2">BAB 4 · LV 11–14</text>
+    <text x="77" y="42" text-anchor="middle" font-family="'Courier New', monospace" font-size="12" font-weight="900" fill="#231710">Pelabuhan Rempah</text>
+    <text x="77" y="58" text-anchor="middle" font-family="'Trebuchet MS', sans-serif" font-size="10.5" fill="#4c3322">Jadwal Kapal, Badai</text>
+    <text x="77" y="73" text-anchor="middle" font-family="'Trebuchet MS', sans-serif" font-size="10.5" fill="#4c3322">&amp; Uji Rumor Pasar</text>
+  </g>
+
+  <!-- Chapter 5 -->
+  <g transform="translate(748, 66)">
+    <rect x="0" y="0" width="160" height="84" fill="#f7edd4" stroke="#231710" stroke-width="2.5"/>
+    <rect x="0" y="0" width="160" height="22" fill="#a8332a"/>
+    <text x="80" y="15" text-anchor="middle" font-family="'Courier New', monospace" font-size="11" font-weight="900" fill="#fff7e2">BAB 5 · LV 15–17</text>
+    <text x="80" y="42" text-anchor="middle" font-family="'Courier New', monospace" font-size="11.5" font-weight="900" fill="#231710">Bandar Internasional</text>
+    <text x="80" y="58" text-anchor="middle" font-family="'Trebuchet MS', sans-serif" font-size="10.5" fill="#4c3322">Barang Mudah Rusak</text>
+    <text x="80" y="73" text-anchor="middle" font-family="'Trebuchet MS', sans-serif" font-size="10.5" fill="#4c3322">&amp; Tawar-Menawar</text>
+  </g>
+
+  <!-- Chapter 6 + Bonus -->
+  <g transform="translate(918, 178)">
+    <rect x="0" y="0" width="155" height="106" fill="#fff7dc" stroke="#231710" stroke-width="3"/>
+    <rect x="3" y="3" width="149" height="100" fill="none" stroke="#d39a2b" stroke-width="2" class="node-pulse"/>
+    <rect x="0" y="0" width="155" height="24" fill="#4a2c18"/>
+    <text x="77" y="16" text-anchor="middle" font-family="'Courier New', monospace" font-size="11" font-weight="900" fill="#f2cb57">BAB 6 · LV 18–20</text>
+    <text x="77" y="43" text-anchor="middle" font-family="'Courier New', monospace" font-size="11.5" font-weight="900" fill="#231710">Kota Perdagangan</text>
+    <text x="77" y="59" text-anchor="middle" font-family="'Trebuchet MS', sans-serif" font-size="10.5" fill="#4c3322">&amp; Benteng Otanaha</text>
+    <rect x="12" y="70" width="131" height="24" fill="#dcf0dc" stroke="#1f5c30" stroke-width="1.5"/>
+    <text x="77" y="86" text-anchor="middle" font-family="'Courier New', monospace" font-size="10" font-weight="900" fill="#1f5c30">+ BONUS LV 21 (DERMAGA)</text>
+  </g>
+</svg>

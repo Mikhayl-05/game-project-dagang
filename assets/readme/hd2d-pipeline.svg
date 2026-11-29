@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 300" width="1100" height="300" role="img" aria-label="Arsitektur Shader WebGL2 HD-2D Ancient Merchant">
+  <defs>
+    <linearGradient id="stageBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1a120c"/>
+      <stop offset="100%" stop-color="#2d1c11"/>
+    </linearGradient>
+    <radialGradient id="forgePoint" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffdd77" stop-opacity="1"/>
+      <stop offset="45%" stop-color="#ff7b29" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#ff7b29" stop-opacity="0"/>
+    </radialGradient>
+    <style>
+      .pipe-flow { stroke-dasharray: 7 5; animation: pipeAnim 1.2s linear infinite; }
+      .ray-anim { animation: rayMove 2.5s ease-in-out infinite alternate; }
+      .ripple-anim { animation: rippleShift 2.2s ease-in-out infinite alternate; }
+      .point-anim { animation: pointPulse 1.6s ease-in-out infinite alternate; }
+      @keyframes pipeAnim {
+        from { stroke-dashoffset: 24; }
+        to { stroke-dashoffset: 0; }
+      }
+      @keyframes rayMove {
+        from { opacity: 0.35; stroke-dashoffset: 16; }
+        to { opacity: 0.95; stroke-dashoffset: 0; }
+      }
+      @keyframes rippleShift {
+        from { transform: translateX(-6px); }
+        to { transform: translateX(6px); }
+      }
+      @keyframes pointPulse {
+        from { transform: scale(0.85); opacity: 0.7; }
+        to { transform: scale(1.18); opacity: 1; }
+      }
+    </style>
+  </defs>
+
+  <!-- Outer Frame -->
+  <rect x="2" y="2" width="1096" height="296" fill="#231710"/>
+  <rect x="6" y="6" width="1088" height="288" fill="url(#stageBg)" stroke="#b9824f" stroke-width="3"/>
+
+  <!-- Top Header -->
+  <rect x="14" y="14" width="1072" height="34" fill="#4a2c18" stroke="#d39a2b" stroke-width="1.5"/>
+  <text x="30" y="36" font-family="'Courier New', monospace" font-size="13.5" font-weight="900" fill="#f2cb57">ENGINE RENDER HD-2D CUSTOM (CANVAS 2D DIFFUSE + MASK  ▶  WEBGL2 FRAGMENT SHADER)</text>
+  <text x="1070" y="36" text-anchor="end" font-family="'Courier New', monospace" font-size="11.5" font-weight="700" fill="#8ad4df">MODE: HD-2D / KLASIK</text>
+
+  <!-- Pipeline Connectors -->
+  <line x1="230" y1="158" x2="270" y2="158" stroke="#4ea5bd" stroke-width="3.5" class="pipe-flow"/>
+  <line x1="485" y1="158" x2="525" y2="158" stroke="#f2cb57" stroke-width="3.5" class="pipe-flow"/>
+  <line x1="740" y1="158" x2="780" y2="158" stroke="#ff9c42" stroke-width="3.5" class="pipe-flow"/>
+
+  <!-- Stage 1: Dual Offscreen Buffers -->
+  <g transform="translate(24, 72)">
+    <rect x="0" y="0" width="206" height="172" fill="#f7edd4" stroke="#231710" stroke-width="3"/>
+    <rect x="0" y="0" width="206" height="26" fill="#6b4226"/>
+    <text x="103" y="17" text-anchor="middle" font-family="'Courier New', monospace" font-size="11.5" font-weight="900" fill="#f2cb57">1. DUAL 2D BUFFERS</text>
+
+    <rect x="14" y="40" width="178" height="52" fill="#efe0b9" stroke="#4a2c18" stroke-width="2"/>
+    <text x="24" y="59" font-family="'Courier New', monospace" font-size="11.5" font-weight="900" fill="#231710">uDiffuseTex (Albedo)</text>
+    <text x="24" y="77" font-family="'Trebuchet MS', sans-serif" font-size="11" fill="#4c3322">Sprite piksel 16-bit &amp; langit</text>
+
+    <rect x="14" y="102" width="178" height="56" fill="#231710" stroke="#935f37" stroke-width="2"/>
+    <text x="24" y="121" font-family="'Courier New', monospace" font-size="11.5" font-weight="900" fill="#f2cb57">uMaskTex (R / G / B)</text>
+    <text x="24" y="137" font-family="'Courier New', monospace" font-size="10.5" fill="#ff8f8f">R: Occlusion</text>
+    <text x="110" y="137" font-family="'Courier New', monospace" font-size="10.5" fill="#8fff9c">G: Surface</text>
+    <text x="24" y="151" font-family="'Courier New', monospace" font-size="10.5" fill="#8ad4df">B: Emissive (Lentera/Bara)</text>
+  </g>
+
+  <!-- Stage 2: Planar Water Reflection & Fresnel -->
+  <g transform="translate(270, 72)">
+    <rect x="0" y="0" width="215" height="172" fill="#133d52" stroke="#4ea5bd" stroke-width="3"/>
+    <rect x="0" y="0" width="215" height="26" fill="#1b5673"/>
+    <text x="107" y="17" text-anchor="middle" font-family="'Courier New', monospace" font-size="11.5" font-weight="900" fill="#fff7e2">2. PLANAR WATER &amp; FRESNEL</text>
+
+    <!-- Animated reflection visual -->
+    <rect x="14" y="38" width="187" height="72" fill="#1b5673" stroke="#231710" stroke-width="2"/>
+    <polygon points="40,70 65,44 90,70" fill="#d39a2b" opacity="0.85"/>
+    <g class="ripple-anim" opacity="0.7">
+      <line x1="26" y1="80" x2="180" y2="80" stroke="#fff7cc" stroke-width="2.5"/>
+      <line x1="38" y1="90" x2="168" y2="90" stroke="#4ea5bd" stroke-width="2"/>
+      <line x1="48" y1="100" x2="152" y2="100" stroke="#f2cb57" stroke-width="2"/>
+    </g>
+    <text x="107" y="131" text-anchor="middle" font-family="'Courier New', monospace" font-size="11" font-weight="700" fill="#f7edd4">Distorsi Ombak Sinusoidal</text>
+    <text x="107" y="147" text-anchor="middle" font-family="'Courier New', monospace" font-size="10.5" fill="#8ad4df">Sun Specular + Rain Ripples</text>
+    <text x="107" y="161" text-anchor="middle" font-family="'Courier New', monospace" font-size="10.5" fill="#f2cb57">Wet Puddle Plaza Reflection</text>
+  </g>
+
+  <!-- Stage 3: 2D Ray-Marched Shadows & Sunbeams -->
+  <g transform="translate(525, 72)">
+    <rect x="0" y="0" width="215" height="172" fill="#2a1d14" stroke="#d39a2b" stroke-width="3"/>
+    <rect x="0" y="0" width="215" height="26" fill="#4a2c18"/>
+    <text x="107" y="17" text-anchor="middle" font-family="'Courier New', monospace" font-size="11" font-weight="900" fill="#f2cb57">3. 18-STEP RAY-MARCHING</text>
+
+    <rect x="14" y="38" width="187" height="72" fill="#1d2c3a" stroke="#231710" stroke-width="2"/>
+    <circle cx="174" cy="52" r="11" fill="#fff4b8"/>
+    <rect x="74" y="64" width="26" height="36" fill="#935f37" stroke="#231710" stroke-width="2"/>
+    <polygon points="44,100 74,100 74,88 30,100" fill="#100c18" opacity="0.72"/>
+    <g stroke="#ffeaa0" stroke-width="2" stroke-dasharray="6 4" class="ray-anim">
+      <line x1="174" y1="52" x2="40" y2="100"/>
+      <line x1="174" y1="52" x2="95" y2="100"/>
+      <line x1="174" y1="52" x2="145" y2="100"/>
+    </g>
+    <text x="107" y="131" text-anchor="middle" font-family="'Courier New', monospace" font-size="11" font-weight="700" fill="#f7edd4">Bayangan Matahari 18-Step</text>
+    <text x="107" y="147" text-anchor="middle" font-family="'Courier New', monospace" font-size="10.5" fill="#ffeaa0">Volumetric Crepuscular Rays</text>
+    <text x="107" y="161" text-anchor="middle" font-family="'Courier New', monospace" font-size="10.5" fill="#d8c39b">Gradiasi Fajar &amp; Senja</text>
+  </g>
+
+  <!-- Stage 4: Dynamic Point Lights & Bloom -->
+  <g transform="translate(780, 72)">
+    <rect x="0" y="0" width="296" height="172" fill="#1f140d" stroke="#f2cb57" stroke-width="3"/>
+    <rect x="0" y="0" width="296" height="26" fill="#8a3622"/>
+    <text x="148" y="17" text-anchor="middle" font-family="'Courier New', monospace" font-size="11" font-weight="900" fill="#fff7e2">4. POINT LIGHTS &amp; 9-TAP BLOOM</text>
+
+    <!-- Glow Scene Preview -->
+    <rect x="14" y="38" width="268" height="72" fill="#151c28" stroke="#231710" stroke-width="2"/>
+    <circle cx="84" cy="76" r="36" fill="url(#forgePoint)" class="point-anim" style="transform-origin: 84px 76px;"/>
+    <circle cx="206" cy="72" r="32" fill="url(#forgePoint)" class="point-anim" style="transform-origin: 206px 72px;"/>
+    <rect x="76" y="72" width="16" height="14" fill="#ff6b22" stroke="#231710" stroke-width="1.5"/>
+    <rect x="200" y="64" width="12" height="16" fill="#fff2a6" stroke="#231710" stroke-width="1.5"/>
+
+    <text x="148" y="131" text-anchor="middle" font-family="'Courier New', monospace" font-size="11" font-weight="700" fill="#f7edd4">3x Point Light Berbayang (7-Step Occlusion)</text>
+    <text x="148" y="147" text-anchor="middle" font-family="'Courier New', monospace" font-size="10.5" fill="#ffbb66">Multi-Tap Emissive Bloom + Vignette</text>
+    <text x="148" y="161" text-anchor="middle" font-family="'Courier New', monospace" font-size="10.5" fill="#6ca653">Auto-Fallback ke 2D Klasik Jika Tanpa WebGL2</text>
+  </g>
+
+  <!-- Bottom Technical Footer -->
+  <text x="550" y="274" text-anchor="middle" font-family="'Courier New', monospace" font-size="11.5" font-weight="700" fill="#d8c39b">
+    Zero Asset Eksternal untuk Sprite · Semua Karakter, Kios, Kapal &amp; 18 Komoditas Digambar Prosedural Piksel Demi Piksel
+  </text>
+</svg>

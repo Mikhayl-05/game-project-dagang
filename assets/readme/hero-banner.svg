@@ -1,0 +1,283 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="Ancient Merchant: Jejak Barter Nusantara HD-2D Hero Banner">
+  <defs>
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#14324a"/>
+      <stop offset="38%" stop-color="#1f5a78"/>
+      <stop offset="72%" stop-color="#4ea5bd"/>
+      <stop offset="100%" stop-color="#f7cf86"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff9d6" stop-opacity="1"/>
+      <stop offset="35%" stop-color="#f2cb57" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#f2cb57" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="seaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2a7b9b"/>
+      <stop offset="45%" stop-color="#1b5673"/>
+      <stop offset="100%" stop-color="#0f3447"/>
+    </linearGradient>
+    <linearGradient id="woodPanel" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f7edd4"/>
+      <stop offset="100%" stop-color="#e6d2a4"/>
+    </linearGradient>
+    <linearGradient id="goldBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#9c6a16"/>
+      <stop offset="30%" stop-color="#f2cb57"/>
+      <stop offset="50%" stop-color="#fff8d6"/>
+      <stop offset="70%" stop-color="#d39a2b"/>
+      <stop offset="100%" stop-color="#9c6a16"/>
+    </linearGradient>
+    <linearGradient id="rayGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffeaa0" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#ffeaa0" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <style>
+      .sun-pulse { animation: sunPulse 5s ease-in-out infinite; transform-origin: 830px 115px; }
+      .ray-sweep { animation: raySweep 7s ease-in-out infinite alternate; transform-origin: 830px 115px; }
+      .cloud-slow { animation: cloudDrift 28s linear infinite; }
+      .cloud-fast { animation: cloudDrift 20s linear infinite; }
+      .wave-a { animation: waveSlideA 5.5s ease-in-out infinite alternate; }
+      .wave-b { animation: waveSlideB 4.2s ease-in-out infinite alternate; }
+      .ship-sail { animation: shipCruise 18s linear infinite; }
+      .ship-bob { animation: shipBob 2.6s ease-in-out infinite alternate; transform-origin: 0px 0px; }
+      .sparkle-1 { animation: sparkleFloat 3.4s ease-in-out infinite; }
+      .sparkle-2 { animation: sparkleFloat 4.2s ease-in-out 1.1s infinite; }
+      .sparkle-3 { animation: sparkleFloat 3.8s ease-in-out 2.1s infinite; }
+      .lantern-flicker { animation: lanternGlow 1.9s ease-in-out infinite alternate; }
+      .badge-pulse { animation: badgeGlow 2.8s ease-in-out infinite alternate; }
+      .flag-wave { animation: flagFlutter 1.4s ease-in-out infinite alternate; transform-origin: 1030px 92px; }
+      @keyframes sunPulse {
+        0%, 100% { transform: scale(1); opacity: 0.92; }
+        50% { transform: scale(1.09); opacity: 1; }
+      }
+      @keyframes raySweep {
+        0% { transform: rotate(-5deg) scaleY(0.95); opacity: 0.55; }
+        100% { transform: rotate(6deg) scaleY(1.06); opacity: 0.9; }
+      }
+      @keyframes cloudDrift {
+        0% { transform: translateX(-80px); }
+        100% { transform: translateX(1280px); }
+      }
+      @keyframes waveSlideA {
+        0% { transform: translateX(0px); }
+        100% { transform: translateX(-38px); }
+      }
+      @keyframes waveSlideB {
+        0% { transform: translateX(-30px); }
+        100% { transform: translateX(18px); }
+      }
+      @keyframes shipCruise {
+        0% { transform: translate(1180px, 265px); }
+        100% { transform: translate(420px, 265px); }
+      }
+      @keyframes shipBob {
+        0% { transform: translateY(0px) rotate(-1.6deg); }
+        100% { transform: translateY(-4px) rotate(1.8deg); }
+      }
+      @keyframes sparkleFloat {
+        0%, 100% { transform: translateY(0px) scale(0.8); opacity: 0.25; }
+        50% { transform: translateY(-16px) scale(1.25); opacity: 1; }
+      }
+      @keyframes lanternGlow {
+        0% { opacity: 0.65; r: 11; }
+        100% { opacity: 1; r: 16; }
+      }
+      @keyframes badgeGlow {
+        0% { stroke: #d39a2b; }
+        100% { stroke: #fff4b8; }
+      }
+      @keyframes flagFlutter {
+        0% { transform: skewY(0deg) scaleX(1); }
+        100% { transform: skewY(-6deg) scaleX(0.9); }
+      }
+    </style>
+  </defs>
+
+  <!-- Outer Pixel Border -->
+  <rect x="0" y="0" width="1200" height="420" fill="#231710"/>
+  <rect x="6" y="6" width="1188" height="408" fill="url(#skyGrad)"/>
+
+  <!-- Sun & Volumetric Crepuscular God Rays -->
+  <g class="sun-pulse">
+    <circle cx="830" cy="115" r="88" fill="url(#sunGlow)"/>
+    <circle cx="830" cy="115" r="30" fill="#fff7cc"/>
+  </g>
+  <g class="ray-sweep">
+    <polygon points="830,115 620,310 700,310" fill="url(#rayGrad)"/>
+    <polygon points="830,115 760,310 860,310" fill="url(#rayGrad)"/>
+    <polygon points="830,115 920,310 1050,310" fill="url(#rayGrad)"/>
+  </g>
+
+  <!-- Pixel Clouds -->
+  <g class="cloud-slow" opacity="0.82">
+    <rect x="0" y="46" width="90" height="16" fill="#fff6e0"/>
+    <rect x="18" y="34" width="54" height="14" fill="#fff6e0"/>
+    <rect x="12" y="58" width="70" height="6" fill="#e6d2a4"/>
+  </g>
+  <g class="cloud-fast" opacity="0.72">
+    <rect x="-180" y="82" width="110" height="16" fill="#fff6e0"/>
+    <rect x="-155" y="70" width="60" height="14" fill="#fff6e0"/>
+  </g>
+
+  <!-- Distant Gorontalo Mountains -->
+  <polygon points="6,275 180,175 360,245 540,165 730,250 930,185 1194,265 1194,295 6,295" fill="#295f70" opacity="0.72"/>
+  <polygon points="6,282 140,210 295,258 465,195 660,262 860,205 1194,272 1194,298 6,298" fill="#2c5b31" opacity="0.88"/>
+
+  <!-- Benteng Otanaha Cliff & Fortress (Right) -->
+  <polygon points="940,275 975,180 1035,148 1135,152 1194,205 1194,280" fill="#478342"/>
+  <polygon points="955,275 990,192 1045,165 1125,172 1194,230 1194,280" fill="#7d6e58"/>
+  <!-- Benteng Otanaha Stone Walls -->
+  <rect x="995" y="114" width="110" height="38" fill="#d8cbb2" stroke="#231710" stroke-width="3"/>
+  <rect x="995" y="102" width="18" height="14" fill="#d8cbb2" stroke="#231710" stroke-width="3"/>
+  <rect x="1026" y="102" width="18" height="14" fill="#d8cbb2" stroke="#231710" stroke-width="3"/>
+  <rect x="1057" y="102" width="18" height="14" fill="#d8cbb2" stroke="#231710" stroke-width="3"/>
+  <rect x="1087" y="102" width="18" height="14" fill="#d8cbb2" stroke="#231710" stroke-width="3"/>
+  <rect x="1038" y="128" width="22" height="24" fill="#4a2c18" stroke="#231710" stroke-width="2"/>
+  <!-- Flagpole on Otanaha -->
+  <line x1="1030" y1="74" x2="1030" y2="104" stroke="#231710" stroke-width="3"/>
+  <g class="flag-wave">
+    <polygon points="1030,76 1062,82 1030,90" fill="#a8332a"/>
+    <polygon points="1030,83 1054,85 1030,88" fill="#f2cb57"/>
+  </g>
+
+  <!-- Teluk Tomini Ocean -->
+  <rect x="6" y="274" width="1188" height="140" fill="url(#seaGrad)"/>
+
+  <!-- Animated Sun Specular Shimmer on Water -->
+  <g opacity="0.55">
+    <rect x="780" y="284" width="100" height="4" fill="#fff7cc">
+      <animate attributeName="width" values="80;120;80" dur="2.4s" repeatCount="indefinite"/>
+      <animate attributeName="x" values="790;770;790" dur="2.4s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="795" y="296" width="70" height="4" fill="#f2cb57">
+      <animate attributeName="width" values="95;55;95" dur="2.9s" repeatCount="indefinite"/>
+      <animate attributeName="x" values="782;802;782" dur="2.9s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="810" y="310" width="44" height="3" fill="#ffe699">
+      <animate attributeName="opacity" values="0.3;0.95;0.3" dur="1.8s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+
+  <!-- Animated Sailing Pinisi Ship -->
+  <g class="ship-sail">
+    <g class="ship-bob">
+      <!-- Hull -->
+      <polygon points="-52,0 52,0 38,18 -38,18" fill="#6b4226" stroke="#231710" stroke-width="3"/>
+      <rect x="-34" y="-6" width="68" height="6" fill="#935f37" stroke="#231710" stroke-width="2"/>
+      <!-- Masts & Sails -->
+      <line x1="-10" y1="0" x2="-10" y2="-66" stroke="#231710" stroke-width="4"/>
+      <line x1="18" y1="0" x2="18" y2="-52" stroke="#231710" stroke-width="3"/>
+      <polygon points="-8,-60 28,-48 26,-10 -8,-10" fill="#f7edd4" stroke="#231710" stroke-width="2.5"/>
+      <polygon points="20,-46 46,-36 44,-12 20,-12" fill="#efe0b9" stroke="#231710" stroke-width="2.5"/>
+      <polygon points="-12,-58 -42,-16 -12,-14" fill="#fff7e2" stroke="#231710" stroke-width="2"/>
+      <!-- Ship Lantern -->
+      <circle cx="-38" cy="-8" r="12" fill="#f2cb57" opacity="0.35" class="lantern-flicker"/>
+      <rect x="-41" y="-12" width="6" height="8" fill="#f2cb57" stroke="#231710" stroke-width="1.5"/>
+    </g>
+  </g>
+
+  <!-- Animated Multi-layer Waves -->
+  <g class="wave-a" opacity="0.68">
+    <path d="M-40,305 Q20,295 80,305 T200,305 T320,305 T440,305 T560,305 T680,305 T800,305 T920,305 T1040,305 T1160,305 T1280,305 L1280,322 L-40,322 Z" fill="#4ea5bd"/>
+  </g>
+  <g class="wave-b" opacity="0.72">
+    <path d="M-40,342 Q30,330 100,342 T240,342 T380,342 T520,342 T660,342 T800,342 T940,342 T1080,342 T1220,342 L1280,362 L-40,362 Z" fill="#2a7b9b"/>
+  </g>
+  <g class="wave-a" opacity="0.85">
+    <path d="M-40,378 Q25,368 90,378 T220,378 T350,378 T480,378 T610,378 T740,378 T870,378 T1000,378 T1130,378 T1260,378 L1260,414 L-40,414 Z" fill="#133d52"/>
+  </g>
+
+  <!-- Left Wooden Dock & Dulohupa Market Booth -->
+  <rect x="6" y="318" width="230" height="16" fill="#6b4226" stroke="#231710" stroke-width="3"/>
+  <rect x="28" y="334" width="14" height="80" fill="#4a2c18" stroke="#231710" stroke-width="2"/>
+  <rect x="108" y="334" width="14" height="80" fill="#4a2c18" stroke="#231710" stroke-width="2"/>
+  <rect x="188" y="334" width="14" height="80" fill="#4a2c18" stroke="#231710" stroke-width="2"/>
+  <!-- Market Stall -->
+  <rect x="34" y="256" width="124" height="62" fill="#935f37" stroke="#231710" stroke-width="3"/>
+  <polygon points="22,256 170,256 158,228 34,228" fill="#a8332a" stroke="#231710" stroke-width="3"/>
+  <polygon points="48,256 74,256 70,228 52,228" fill="#f7edd4"/>
+  <polygon points="96,256 122,256 118,228 100,228" fill="#f7edd4"/>
+  <polygon points="140,256 164,256 154,228 138,228" fill="#f7edd4"/>
+  <!-- Stall Lantern -->
+  <circle cx="152" cy="264" r="14" fill="#f2cb57" opacity="0.45" class="lantern-flicker"/>
+  <rect x="148" y="259" width="8" height="10" fill="#fff3b0" stroke="#231710" stroke-width="2"/>
+
+  <!-- Floating Golden Trade Sparkles -->
+  <g filter="url(#softGlow)">
+    <rect x="210" y="190" width="6" height="6" fill="#f2cb57" class="sparkle-1"/>
+    <rect x="945" y="220" width="6" height="6" fill="#fff4b8" class="sparkle-2"/>
+    <rect x="665" y="60" width="5" height="5" fill="#f2cb57" class="sparkle-3"/>
+    <rect x="310" y="92" width="5" height="5" fill="#ffe699" class="sparkle-2"/>
+  </g>
+
+  <!-- Centerpiece Wooden & Parchment Title Plaque -->
+  <g transform="translate(230, 56)">
+    <!-- Drop shadow -->
+    <rect x="8" y="10" width="740" height="252" fill="#140c06" opacity="0.65"/>
+    <!-- Outer Ink Border -->
+    <rect x="0" y="0" width="740" height="252" fill="#231710"/>
+    <!-- Wood Frame -->
+    <rect x="6" y="6" width="728" height="240" fill="#4a2c18"/>
+    <!-- Gold Trim -->
+    <rect x="12" y="12" width="716" height="228" fill="none" stroke="url(#goldBar)" stroke-width="4"/>
+    <!-- Parchment Surface -->
+    <rect x="18" y="18" width="704" height="216" fill="url(#woodPanel)"/>
+    <!-- Karawo Corner Accents -->
+    <polygon points="34,34 44,24 54,34 44,44" fill="#d39a2b" stroke="#231710" stroke-width="2"/>
+    <polygon points="686,34 696,24 706,34 696,44" fill="#d39a2b" stroke="#231710" stroke-width="2"/>
+    <polygon points="34,218 44,208 54,218 44,228" fill="#d39a2b" stroke="#231710" stroke-width="2"/>
+    <polygon points="686,218 696,208 706,218 696,228" fill="#d39a2b" stroke="#231710" stroke-width="2"/>
+
+    <!-- Kicker -->
+    <text x="370" y="48" text-anchor="middle" font-family="'Courier New', monospace" font-size="13" font-weight="700" letter-spacing="3" fill="#6b4226">
+      EDUKASI EKONOMI BARTER NUSANTARA · HD-2D WEBGL2
+    </text>
+
+    <!-- Main Title with Pixel Extrusion -->
+    <text x="374" y="102" text-anchor="middle" font-family="'Courier New', monospace" font-size="48" font-weight="900" letter-spacing="2" fill="#231710">
+      ANCIENT MERCHANT
+    </text>
+    <text x="370" y="98" text-anchor="middle" font-family="'Courier New', monospace" font-size="48" font-weight="900" letter-spacing="2" fill="#d39a2b" stroke="#231710" stroke-width="2">
+      ANCIENT MERCHANT
+    </text>
+
+    <!-- Subtitle -->
+    <text x="370" y="132" text-anchor="middle" font-family="'Courier New', monospace" font-size="21" font-weight="900" letter-spacing="1.5" fill="#1b5673">
+      JEJAK BARTER NUSANTARA
+    </text>
+
+    <!-- Motto -->
+    <text x="370" y="160" text-anchor="middle" font-family="'Trebuchet MS', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#4c3322">
+      Bangun Jaringan Dagang, Lestarikan Budaya Gorontalo &amp; Nusantara Tanpa Uang
+    </text>
+
+    <!-- Animated Feature Badges Row -->
+    <g transform="translate(68, 178)">
+      <rect x="0" y="0" width="136" height="32" fill="#4a2c18" stroke="#231710" stroke-width="2.5"/>
+      <rect x="2" y="2" width="132" height="28" fill="none" stroke="#d39a2b" stroke-width="1.5" class="badge-pulse"/>
+      <text x="68" y="21" text-anchor="middle" font-family="'Courier New', monospace" font-size="12" font-weight="900" fill="#f2cb57">6 BAB · 21 LEVEL</text>
+
+      <rect x="150" y="0" width="146" height="32" fill="#1b5673" stroke="#231710" stroke-width="2.5"/>
+      <rect x="152" y="2" width="142" height="28" fill="none" stroke="#4ea5bd" stroke-width="1.5"/>
+      <text x="223" y="21" text-anchor="middle" font-family="'Courier New', monospace" font-size="12" font-weight="900" fill="#f7edd4">18 KOMODITAS</text>
+
+      <rect x="310" y="0" width="146" height="32" fill="#2c5b31" stroke="#231710" stroke-width="2.5"/>
+      <rect x="312" y="2" width="142" height="28" fill="none" stroke="#6ca653" stroke-width="1.5"/>
+      <text x="383" y="21" text-anchor="middle" font-family="'Courier New', monospace" font-size="12" font-weight="900" fill="#f7edd4">WEBGL2 SHADER</text>
+
+      <rect x="470" y="0" width="144" height="32" fill="#d39a2b" stroke="#231710" stroke-width="2.5"/>
+      <text x="542" y="21" text-anchor="middle" font-family="'Courier New', monospace" font-size="11.5" font-weight="900" fill="#231710">barter.mikhayl.my.id</text>
+    </g>
+  </g>
+
+  <!-- Gold & Wood Frame Inner Trim -->
+  <rect x="6" y="6" width="1188" height="408" fill="none" stroke="#b9824f" stroke-width="4"/>
+  <rect x="2" y="2" width="1196" height="416" fill="none" stroke="#231710" stroke-width="4"/>
+</svg>
