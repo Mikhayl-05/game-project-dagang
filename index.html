@@ -1138,59 +1138,43 @@
 
     .modal-footer-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; padding-top: 4px; }
 
-    /* Share & PWA Install 2-Option Modal */
-    .share-options-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-    .share-option-card {
-      padding: 14px;
-      background-color: var(--sand-bg);
-      border: 3px solid var(--ink);
-      box-shadow: inset 0 0 0 2px var(--wood-trim);
+    /* Share & PWA Install Compact 2-Option Modal */
+    .share-compact-actions {
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
       gap: 10px;
     }
-    .share-option-kicker {
-      font-family: var(--font-display);
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--wood-mid);
-      text-transform: uppercase;
+    .share-compact-btn {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      text-align: center;
     }
-    .share-option-title {
+    .share-compact-title {
       font-family: var(--font-display);
-      font-size: 16px;
+      font-size: 14px;
       font-weight: 900;
-      color: var(--ink);
-      margin-top: 2px;
+      line-height: 1.2;
     }
-    .share-option-desc {
-      font-size: 12.5px;
-      line-height: 1.48;
-      color: var(--ink-soft);
-      margin-top: 4px;
-    }
-    .share-url-preview {
-      padding: 7px 10px;
-      background-color: #fff9ea;
-      border: 2px solid var(--wood-dark);
-      font-family: var(--font-display);
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--ocean-deep);
-      word-break: break-all;
+    .share-compact-sub {
+      font-size: 11px;
+      font-weight: 600;
+      opacity: 0.85;
+      line-height: 1.2;
     }
     .share-ios-guide {
-      padding: 10px 12px;
+      padding: 8px 10px;
       background-color: #fff9ea;
       border: 2px solid var(--wood-dark);
-      font-size: 12.5px;
-      line-height: 1.5;
+      font-size: 12px;
+      line-height: 1.4;
       color: var(--ink);
+      text-align: center;
     }
 
     /* Non-intrusive PWA Offline Toast */
@@ -1487,7 +1471,6 @@
       .modal-body {
         padding-bottom: calc(16px + env(safe-area-inset-bottom));
       }
-      .share-options-grid { grid-template-columns: 1fr; }
       .encyclopedia-grid { grid-template-columns: 1fr; }
       .outcome-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .settings-row { flex-direction: column; align-items: stretch; }
@@ -2146,64 +2129,31 @@
     </div>
   </div>
 
-  <!-- MODAL 2 OPSI: INSTAL APLIKASI (PWA) & BAGIKAN / SALIN TAUTAN -->
+  <!-- MODAL RINGKAS: INSTAL PWA & SALIN LINK -->
   <div id="modal-share-install" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="share-install-title">
-    <div class="modal-box" style="max-width: 580px;">
+    <div class="modal-box" style="max-width: 380px;">
       <div class="modal-head">
-        <h2 id="share-install-title" class="modal-title">Instal &amp; Bagikan Gim</h2>
+        <h2 id="share-install-title" class="modal-title">Bagikan Gim</h2>
         <button class="modal-close" type="button" data-close-modal="modal-share-install" aria-label="Tutup">X</button>
       </div>
-      <div class="modal-body">
-        <p id="share-install-subtitle" style="font-size: 13px; color: var(--ink-soft); line-height: 1.45;">
-          Pilih untuk memasang gim langsung di layar utama perangkatmu agar bisa dimainkan offline, atau salin tautan untuk mengajak teman bermain.
-        </p>
+      <div class="modal-body" style="gap: 10px;">
+        <div class="share-compact-actions">
+          <button id="btn-pwa-install-action" class="pixel-btn pixel-btn-gold share-compact-btn" type="button">
+            <span id="pwa-install-label" class="share-compact-title">Instal Aplikasi (PWA)</span>
+            <span id="pwa-install-sub" class="share-compact-sub">Layar penuh &amp; bisa dimainkan offline</span>
+          </button>
 
-        <div class="share-options-grid">
-          <div class="share-option-card">
-            <div>
-              <div class="share-option-kicker">Opsi 1 · Aplikasi Offline</div>
-              <h3 class="share-option-title">Instal Aplikasi (PWA)</h3>
-              <p id="pwa-install-desc" class="share-option-desc">
-                Pasang ikon Ancient Merchant ke layar utama HP atau desktop agar terbuka layar penuh tanpa bilah peramban dan tetap dapat dimainkan saat offline.
-              </p>
-            </div>
-            <div style="display: flex; flex-direction: column; gap: 8px;">
-              <div id="pwa-ios-guide" class="share-ios-guide" style="display: none;">
-                <strong>Cara pasang di iPhone / iPad (Safari):</strong><br />
-                1. Ketuk tombol <strong>Bagikan (Share)</strong> pada bilah Safari.<br />
-                2. Gulir ke bawah lalu pilih <strong>Tambah ke Layar Utama</strong>.
-              </div>
-              <button id="btn-pwa-install-action" class="pixel-btn pixel-btn-gold" type="button" style="width: 100%; min-height: 44px;">
-                Instal Aplikasi
-              </button>
-            </div>
-          </div>
-
-          <div class="share-option-card">
-            <div>
-              <div class="share-option-kicker">Opsi 2 · Ajak Teman</div>
-              <h3 class="share-option-title">Bagikan / Salin Tautan</h3>
-              <p class="share-option-desc">
-                Salin tautan resmi gim ke papan klip atau bagikan langsung lewat aplikasi pesan pilihanmu.
-              </p>
-            </div>
-            <div style="display: flex; flex-direction: column; gap: 8px;">
-              <div class="share-url-preview">https://barter.mikhayl.my.id/</div>
-              <button id="btn-share-copy-link" class="pixel-btn pixel-btn-green" type="button" style="width: 100%; min-height: 44px;">
-                Salin Tautan
-              </button>
-              <button id="btn-share-native" class="pixel-btn" type="button" style="width: 100%; min-height: 42px; display: none;">
-                Bagikan lewat Perangkat
-              </button>
-            </div>
-          </div>
+          <button id="btn-share-copy-link" class="pixel-btn pixel-btn-green share-compact-btn" type="button">
+            <span class="share-compact-title">Salin Link Gim</span>
+            <span class="share-compact-sub">barter.mikhayl.my.id</span>
+          </button>
         </div>
 
-        <div id="modal-share-feedback" class="share-feedback" style="text-align: center; margin-top: 2px;" aria-live="polite"></div>
-
-        <div class="modal-footer-actions">
-          <button class="pixel-btn pixel-btn-wood" type="button" data-close-modal="modal-share-install">Tutup</button>
+        <div id="pwa-ios-guide" class="share-ios-guide" style="display: none;">
+          Ketuk <strong>Bagikan</strong> di Safari &rarr; pilih <strong>Tambah ke Layar Utama</strong>.
         </div>
+
+        <div id="modal-share-feedback" class="share-feedback" style="text-align: center; min-height: 18px;" aria-live="polite"></div>
       </div>
     </div>
   </div>
@@ -8149,7 +8099,7 @@
 
           document.getElementById("btn-title-share").addEventListener("click", function () {
             AudioFX.playSelect();
-            openShareInstallModal("Jelajahi 7 babak teka-teki barter Nusantara di Ancient Merchant!");
+            openShareInstallModal();
           });
 
           // Story controls
@@ -8419,9 +8369,7 @@
           // Victory & Failure controls
           document.getElementById("btn-victory-share").addEventListener("click", function () {
             AudioFX.playSelect();
-            openShareInstallModal(
-              "Aku baru menuntaskan " + activeLevel.chapter + " (" + activeLevel.title + ") di Ancient Merchant: Jejak Barter Nusantara!"
-            );
+            openShareInstallModal();
           });
 
           document.getElementById("btn-victory-quest").addEventListener("click", function () {
@@ -8506,9 +8454,8 @@
         }
 
         /* =========================================================================
-           PWAManager — Install Prompt, Offline Status, & Dual-Option Share Modal
+           PWAManager — Install Prompt, Offline Status, & Compact Share Modal
            ========================================================================= */
-        var activeShareMessage = "Mainkan gim strategi teka-teki barter HD-2D 16-bit bernuansa Nusantara!";
         var PWAManager = (function () {
           var deferredPrompt = null;
           var isInstalled = false;
@@ -8526,37 +8473,32 @@
           function syncUI() {
             detectInstalled();
             var installBtn = document.getElementById("btn-pwa-install-action");
-            var installDesc = document.getElementById("pwa-install-desc");
+            var installLabel = document.getElementById("pwa-install-label");
+            var installSub = document.getElementById("pwa-install-sub");
             var iosGuide = document.getElementById("pwa-ios-guide");
-            var nativeShareBtn = document.getElementById("btn-share-native");
 
-            if (nativeShareBtn) {
-              nativeShareBtn.style.display = typeof navigator.share === "function" ? "inline-flex" : "none";
-            }
-            if (!installBtn || !installDesc) return;
-
+            if (!installBtn || !installLabel || !installSub) return;
             if (iosGuide) iosGuide.style.display = "none";
 
             if (isInstalled) {
-              installDesc.textContent = "Gim sudah terpasang sebagai aplikasi di perangkat ini dan mendukung mode offline.";
-              installBtn.textContent = "Sudah Terpasang";
+              installLabel.textContent = "Sudah Terpasang";
+              installSub.textContent = "Aplikasi offline aktif di perangkat ini";
               installBtn.disabled = true;
             } else if (isLocalFile) {
-              installDesc.textContent = "Kamu sedang menjalankan berkas lokal langsung. Untuk instalasi aplikasi PWA di layar utama, buka https://barter.mikhayl.my.id/ lewat Chrome, Edge, atau Safari.";
-              installBtn.textContent = "Buka Versi Web untuk Instal";
+              installLabel.textContent = "Instal Aplikasi (PWA)";
+              installSub.textContent = "Buka barter.mikhayl.my.id di browser untuk instal";
               installBtn.disabled = false;
             } else if (deferredPrompt) {
-              installDesc.textContent = "Pasang ikon Ancient Merchant ke layar utama HP atau desktop agar terbuka layar penuh dan tetap bisa dimainkan saat offline.";
-              installBtn.textContent = "Instal Aplikasi Sekarang";
+              installLabel.textContent = "Instal Aplikasi (PWA)";
+              installSub.textContent = "Pasang langsung ke layar utama";
               installBtn.disabled = false;
             } else if (isIOS) {
-              installDesc.textContent = "Di iPhone dan iPad, pasang langsung lewat menu Bagikan Safari agar berjalan seperti aplikasi mandiri.";
-              installBtn.textContent = "Lihat Panduan Safari iOS";
+              installLabel.textContent = "Instal di iPhone / iPad";
+              installSub.textContent = "Ketuk Bagikan -> Tambah ke Layar Utama";
               installBtn.disabled = false;
-              if (iosGuide) iosGuide.style.display = "block";
             } else {
-              installDesc.textContent = "Gunakan tombol menu peramban (ikon ⋮ atau ikon instal di bilah alamat) lalu pilih Instal Aplikasi / Tambahkan ke Layar Utama.";
-              installBtn.textContent = "Petunjuk Instalasi";
+              installLabel.textContent = "Instal Aplikasi (PWA)";
+              installSub.textContent = "Layar penuh & dapat dimainkan offline";
               installBtn.disabled = false;
             }
           }
@@ -8587,7 +8529,7 @@
               isInstalled = true;
               deferredPrompt = null;
               syncUI();
-              setModalShareFeedback("Aplikasi berhasil dipasang di perangkatmu!");
+              setModalShareFeedback("Aplikasi berhasil dipasang!");
             });
 
             window.addEventListener("online", syncOfflineBanner);
@@ -8599,7 +8541,7 @@
           function triggerInstall() {
             if (isInstalled) return;
             if (isLocalFile) {
-              setModalShareFeedback("Buka https://barter.mikhayl.my.id/ di peramban untuk memasang aplikasi PWA.");
+              setModalShareFeedback("Buka https://barter.mikhayl.my.id/ di browser untuk instal.");
               return;
             }
             if (deferredPrompt) {
@@ -8608,9 +8550,9 @@
                 if (choice && choice.outcome === "accepted") {
                   isInstalled = true;
                   deferredPrompt = null;
-                  setModalShareFeedback("Memasang Ancient Merchant ke layar utama...");
+                  setModalShareFeedback("Memasang aplikasi ke layar utama...");
                 } else {
-                  setModalShareFeedback("Pemasangan dibatalkan. Kamu dapat menginstalnya kapan saja.");
+                  setModalShareFeedback("Pemasangan dibatalkan.");
                 }
                 syncUI();
               }).catch(function () {});
@@ -8619,10 +8561,9 @@
             if (isIOS) {
               var iosGuide = document.getElementById("pwa-ios-guide");
               if (iosGuide) iosGuide.style.display = "block";
-              setModalShareFeedback("Ikuti 2 langkah Safari di atas untuk menambahkan ke Layar Utama.");
               return;
             }
-            setModalShareFeedback("Klik ikon instal di bilah alamat Chrome/Edge atau menu peramban ⋮ → Tambahkan ke Layar Utama.");
+            setModalShareFeedback("Pilih menu browser (⋮) lalu Tambah ke Layar utama / Instal.");
           }
 
           return {
@@ -8638,7 +8579,7 @@
           el.textContent = msg;
           window.setTimeout(function () {
             if (el.textContent === msg) el.textContent = "";
-          }, 4000);
+          }, 3500);
         }
 
         function copyTextSafe(text) {
@@ -8664,8 +8605,7 @@
           });
         }
 
-        function openShareInstallModal(customText) {
-          activeShareMessage = customText || "Mainkan gim strategi teka-teki barter HD-2D 16-bit bernuansa Nusantara!";
+        function openShareInstallModal() {
           var fb = document.getElementById("modal-share-feedback");
           if (fb) fb.textContent = "";
           PWAManager.syncUI();
@@ -8687,26 +8627,10 @@
               AudioFX.playSelect();
               var shareUrl = "https://barter.mikhayl.my.id/";
               copyTextSafe(shareUrl).then(function () {
-                setModalShareFeedback("Tautan https://barter.mikhayl.my.id/ berhasil disalin!");
+                setModalShareFeedback("Link disalin: https://barter.mikhayl.my.id/");
               }).catch(function () {
-                setModalShareFeedback("Salin tautan: https://barter.mikhayl.my.id/");
+                setModalShareFeedback("Salin link: https://barter.mikhayl.my.id/");
               });
-            });
-          }
-
-          var btnNative = document.getElementById("btn-share-native");
-          if (btnNative) {
-            btnNative.addEventListener("click", function () {
-              AudioFX.playSelect();
-              if (typeof navigator.share === "function") {
-                navigator.share({
-                  title: "Ancient Merchant: Jejak Barter Nusantara",
-                  text: activeShareMessage,
-                  url: "https://barter.mikhayl.my.id/"
-                }).then(function () {
-                  setModalShareFeedback("Terima kasih telah membagikan gim ini!");
-                }).catch(function () {});
-              }
             });
           }
         }
