@@ -329,6 +329,31 @@
       overflow: hidden;
     }
 
+    html:fullscreen,
+    html:-webkit-full-screen,
+    :fullscreen {
+      width: 100%;
+      height: 100%;
+      background-color: #1a120c;
+    }
+
+    html:fullscreen .app-viewport,
+    html:-webkit-full-screen .app-viewport {
+      height: 100dvh;
+      max-height: 100dvh;
+      min-height: 0;
+      padding: 0;
+      background: #1a120c;
+    }
+
+    html:fullscreen .game-frame,
+    html:-webkit-full-screen .game-frame {
+      height: 100dvh;
+      max-height: 100dvh;
+      border-width: 0;
+      box-shadow: none;
+    }
+
     /* SCREEN 1: TITLE */
     .title-screen {
       position: relative;
@@ -13707,9 +13732,148 @@
             }
           });
 
-          window.addEventListener("resize", function () {
+          // Auto Fullscreen when Mobile Landscape is detected
+          var autoEnteredFullscreen = false;
+          var userExitedFullscreenInLandscape = false;
+          var fsTransitionLock = false;
+
+          function getFullscreenElement() {
+            return document.fullscreenElement ||
+              document.webkitFullscreenElement ||
+              document.mozFullScreenElement ||
+              document.msFullscreenElement ||
+              null;
+          }
+
+          function isMobileDevice() {
+            var coarse = window.matchMedia && (
+              window.matchMedia("(pointer: coarse)").matches ||
+              window.matchMedia("(hover: none)").matches
+            );
+            var touchPts = typeof navigator !== "undefined" && Number(navigator.maxTouchPoints) > 0;
+            return !!(coarse || touchPts || ("ontouchstart" in window));
+          }
+
+          function isMobileLandscape() {
+            if (!isMobileDevice()) return false;
+            var w = window.innerWidth || document.documentElement.clientWidth || 0;
+            var h = window.innerHeight || document.documentElement.clientHeight || 0;
+            return w > h && h <= 580 && w <= 1024;
+          }
+
+          function isAlreadyStandalone() {
+            return !!(
+              (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+              (window.matchMedia && window.matchMedia("(display-mode: fullscreen)").matches) ||
+              window.navigator.standalone === true
+            );
+          }
+
+          function requestLandscapeFullscreen(fromUserGesture) {
+            if (fsTransitionLock || isAlreadyStandalone()) return;
+            if (!isMobileLandscape()) return;
+            if (getFullscreenElement()) {
+              autoEnteredFullscreen = true;
+              return;
+            }
+            if (userExitedFullscreenInLandscape && !fromUserGesture) return;
+
+            var el = document.documentElement;
+            var reqFn = el && (
+              el.requestFullscreen ||
+              el.webkitRequestFullscreen ||
+              el.mozRequestFullScreen ||
+              el.msRequestFullscreen
+            );
+            if (typeof reqFn !== "function") return;
+
+            fsTransitionLock = true;
+            try {
+              var res = reqFn === el.requestFullscreen
+                ? reqFn.call(el, { navigationUI: "hide" })
+                : reqFn.call(el);
+              if (res && typeof res.then === "function") {
+                res.then(function () {
+                  autoEnteredFullscreen = true;
+                  userExitedFullscreenInLandscape = false;
+                  fsTransitionLock = false;
+                  UIManager.updateRumorMarquee();
+                }).catch(function () {
+                  fsTransitionLock = false;
+                });
+              } else {
+                autoEnteredFullscreen = !!getFullscreenElement();
+                fsTransitionLock = false;
+              }
+            } catch (e) {
+              fsTransitionLock = false;
+            }
+          }
+
+          function exitAutoFullscreenIfPortrait() {
+            if (isMobileLandscape()) return;
+            userExitedFullscreenInLandscape = false;
+            if (!autoEnteredFullscreen || !getFullscreenElement()) {
+              autoEnteredFullscreen = false;
+              return;
+            }
+            var exitFn = document.exitFullscreen ||
+              document.webkitExitFullscreen ||
+              document.mozCancelFullScreen ||
+              document.msExitFullscreen;
+            autoEnteredFullscreen = false;
+            if (typeof exitFn === "function") {
+              try {
+                var p = exitFn.call(document);
+                if (p && typeof p.catch === "function") p.catch(function () {});
+              } catch (e) {}
+            }
+          }
+
+          function syncLandscapeFullscreenState() {
             UIManager.updateRumorMarquee();
+            if (isMobileLandscape()) {
+              requestLandscapeFullscreen(false);
+            } else {
+              exitAutoFullscreenIfPortrait();
+            }
+          }
+
+          function onFullscreenChange() {
+            if (!getFullscreenElement() && autoEnteredFullscreen) {
+              autoEnteredFullscreen = false;
+              if (isMobileLandscape()) {
+                userExitedFullscreenInLandscape = true;
+              }
+            } else if (getFullscreenElement() && isMobileLandscape()) {
+              autoEnteredFullscreen = true;
+              userExitedFullscreenInLandscape = false;
+            }
+            UIManager.updateRumorMarquee();
+          }
+
+          document.addEventListener("fullscreenchange", onFullscreenChange);
+          document.addEventListener("webkitfullscreenchange", onFullscreenChange);
+
+          // Browsers require a user tap/click to enter Fullscreen API if orientationchange lacked transient activation
+          function onLandscapeGestureTry() {
+            if (!isMobileLandscape() || getFullscreenElement() || userExitedFullscreenInLandscape || isAlreadyStandalone()) {
+              return;
+            }
+            requestLandscapeFullscreen(true);
+          }
+          document.addEventListener("touchend", onLandscapeGestureTry, { passive: true });
+          document.addEventListener("click", onLandscapeGestureTry, { passive: true });
+
+          window.addEventListener("resize", syncLandscapeFullscreenState);
+          window.addEventListener("orientationchange", function () {
+            window.setTimeout(syncLandscapeFullscreenState, 120);
           });
+          if (window.screen && window.screen.orientation && typeof window.screen.orientation.addEventListener === "function") {
+            window.screen.orientation.addEventListener("change", function () {
+              window.setTimeout(syncLandscapeFullscreenState, 120);
+            });
+          }
         }
 
         /* =========================================================================
