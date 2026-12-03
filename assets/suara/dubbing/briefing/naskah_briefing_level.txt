@@ -1,0 +1,236 @@
+================================================================================
+NASKAH DUBBING — BRIEFING LEVEL (21 BAB)
+Folder Audio: assets/suara/dubbing/briefing/
+Diputar saat pemain menekan tombol "Putar Suara Briefing" di layar Briefing.
+================================================================================
+
+[1] Nama File : bab_1.mp3 (atau .ogg / .wav)
+    Key Audio : briefing/bab_1
+    Level     : Level 1 — Pasar Desa Pesisir (Bab 1 · Desa Pesisir)
+    Topik     : Barter berantai & biaya peluang
+    Pembicara : Narator / Ka'ani
+    Nada      : Informatif, hangat, membangun konteks strategi pasar
+    Dialog    :
+    "Pagi di tepian Teluk Tomini! Kepala desa membutuhkan 1 Pedang Besi untuk pengawalan kapal dagang. Pandai Besi baru menyalakan tungku pada giliran ke-3 setelah kayu tersedia—pilih lapak dengan cermat agar 3 Garammu tidak terbuang pada tawaran pengalih!"
+
+--------------------------------------------------------------------------------
+
+[2] Nama File : bab_2.mp3 (atau .ogg / .wav)
+    Key Audio : briefing/bab_2
+    Level     : Level 2 — Gerabah & Ikan Asin (Bab 1 · Desa Pesisir)
+    Topik     : Barter berantai & pengawetan
+    Pembicara : Narator / Ka'ani
+    Nada      : Informatif, hangat, membangun konteks strategi pasar
+    Dialog    :
+    "Untuk bekal pelayaran ke pedalaman, warga memerlukan 1 Ikan Asin. Penggaram Ikan baru datang pada giliran ke-3 setelah Perajin Tembikar selesai menyiapkan garam. Bandingkan kelima pedagang agar tidak terjebak tawaran beras atau gerabah berlebih!"
+
+--------------------------------------------------------------------------------
+
+[3] Nama File : bab_3.mp3 (atau .ogg / .wav)
+    Key Audio : briefing/bab_3
+    Level     : Level 3 — Stok Terbatas Kampung Nelayan (Bab 1 · Kampung Nelayan)
+    Topik     : Stok terbatas & alokasi
+    Pembicara : Narator / Ka'ani
+    Nada      : Informatif, hangat, membangun konteks strategi pasar
+    Dialog    :
+    "Di Kampung Nelayan, setiap lapak hanya punya stok 1 unit dan Empu Gerabah baru membuka lapaknya pada giliran ke-3 setelah kamu berdagang dengan Mak Ani! Kumpulkan 2 Ikan Asin dari dua sumber yang berbeda."
+
+--------------------------------------------------------------------------------
+
+[4] Nama File : bab_4.mp3 (atau .ogg / .wav)
+    Key Audio : briefing/bab_4
+    Level     : Level 4 — Kemarau di Lembah (Bab 2 · Lembah Pertanian)
+    Topik     : Kelangkaan & nilai tukar relatif
+    Pembicara : Narator / Ka'ani
+    Nada      : Informatif, hangat, membangun konteks strategi pasar
+    Dialog    :
+    "Lembah Pertanian dilanda kemarau panjang! Persediaan air bersih menipis. Perajin Karawo Ina baru membuka pameran pada giliran ke-3 setelah bahan baku beras dari Tia masuk. Hindari tawaran ikan dan tembikar yang menguras Air serta Kain Polos!"
+
+--------------------------------------------------------------------------------
+
+[5] Nama File : bab_5.mp3 (atau .ogg / .wav)
+    Key Audio : briefing/bab_5
+    Level     : Level 5 — Panen Raya Beras (Bab 2 · Lembah Pertanian)
+    Topik     : Kelebihan pasokan & permintaan
+    Pembicara : Narator / Ka'ani
+    Nada      : Informatif, hangat, membangun konteks strategi pasar
+    Dialog    :
+    "Hujan kembali turun dan lembah mengalami panen raya! Karena Beras melimpah, Siti meminta 3 Beras sekaligus untuk 1 Kain Polos—dan Bapak Rempah baru membuka lapaknya setelah Siti berdagang. Satu transaksi pengalih saja akan menghanguskan 3 Berasmu!"
+
+--------------------------------------------------------------------------------
+
+[6] Nama File : bab_6.mp3 (atau .ogg / .wav)
+    Key Audio : briefing/bab_6
+    Level     : Level 6 — Kebun Rempah Lembah (Bab 2 · Kebun Rempah)
+    Topik     : Komoditas rempah (Pala & Cengkih)
+    Pembicara : Narator / Ka'ani
+    Nada      : Informatif, hangat, membangun konteks strategi pasar
+    Dialog    :
+    "Di lereng kebun rempah, Saudagar Pala baru membuka kiosnya di lapak paling kiri pada giliran ke-4 setelah Cengkih diramu! Hitung kebutuhan total 2 Lada + 1 Garam di antara 6 kios kebun."
+
+--------------------------------------------------------------------------------
+
+[7] Nama File : bab_7.mp3 (atau .ogg / .wav)
+    Key Audio : briefing/bab_7
+    Level     : Level 7 — Jalur Hasil Hutan (Bab 2 · Hutan Produksi)
+    Topik     : Barang alternatif (substitusi)
+    Pembicara : Narator / Ka'ani
+    Nada      : Informatif, hangat, membangun konteks strategi pasar
+    Dialog    :
+    "Di pinggir Hutan Produksi, penganyam membuka dua lapak berbeda mulai giliran ke-3! Kamu bisa memakai Kayu Bakar yang menghabiskan seluruh 2 Berasmu, ATAU memakai barang alternatif Hasil Hutan agar 1 Beras tetap utuh untuk skor tantangan!"
+
+--------------------------------------------------------------------------------
+
+[8] Nama File : bab_8.mp3 (atau .ogg / .wav)
+    Key Audio : briefing/bab_8
+    Level     : Level 8 — Sentra Tenun & Karawo (Bab 3 · Pasar Kerajinan)
+    Topik     : Rantai produksi bertingkat
+    Pembicara : Narator / Ka'ani
+    Nada      : Informatif, hangat, membangun konteks strategi pasar
+    Dialog    :
+    "Selamat datang di Pasar Kerajinan! Pelajari proses produksi bertingkat sambil menghindari pedagang spekulan. Empu Karawo baru akan membuka bengkelnya setelah Kain Tenun selesai diproduksi dan memasuki giliran ke-4!"
+
+--------------------------------------------------------------------------------
+
+[9] Nama File : bab_9.mp3 (atau .ogg / .wav)
+    Key Audio : briefing/bab_9
+    Level     : Level 9 — Kapal dari Seberang (Bab 3 · Dermaga Kerajinan)
+    Topik     : Biaya peluang & event kedatangan
+    Pembicara : Narator / Ka'ani
+    Nada      : Informatif, hangat, membangun konteks strategi pasar
+    Dialog    :
+    "Di Dermaga Pelabuhan, Ari Penganyam baru muncul di giliran ke-3 setelah kamu berdagang Kain dengan Bela! Sementara itu, kapal dari seberang datang di giliran ke-2 membawa Guci Keramik yang menggoda."
+
+--------------------------------------------------------------------------------
+
+[10] Nama File : bab_10.mp3 (atau .ogg / .wav)
+    Key Audio : briefing/bab_10
+    Level     : Level 10 — Kapasitas Gudang Pelabuhan (Bab 3 · Gudang Pelabuhan)
+    Topik     : Kapasitas inventaris terbatas
+    Pembicara : Narator / Ka'ani
+    Nada      : Informatif, hangat, membangun konteks strategi pasar
+    Dialog    :
+    "Aturan baru: Tas Raka memiliki BATAS KAPASITAS (3 barang tanpa upgrade Gudang)! Saudagar Keramik baru merapat di giliran ke-4 setelah Kain Tenun dirangkai. Hati-hati terhadap tawaran bundel Beras yang membuat tas meluber!"
+
+--------------------------------------------------------------------------------
+
+[11] Nama File : bab_11.mp3 (atau .ogg / .wav)
+    Key Audio : briefing/bab_11
+    Level     : Level 11 — Pedagang Keliling Senja (Bab 4 · Pelabuhan Rempah)
+    Topik     : Jadwal muncul & pergi event
+    Pembicara : Narator / Ka'ani
+    Nada      : Informatif, hangat, membangun konteks strategi pasar
+    Dialog    :
+    "Pedagang Keliling (Kapten Mira) hanya berlabuh pada giliran ke-2 hingga ke-3 setelah Kain Tenun tersedia, lalu berangkat pada akhir giliran ke-3! Siapkan bahan dari sisi kanan lebih dulu sebelum tergoda lapak Kayu atau Lada!"
+
+--------------------------------------------------------------------------------
+
+[12] Nama File : bab_12.mp3 (atau .ogg / .wav)
+    Key Audio : briefing/bab_12
+    Level     : Level 12 — Kapal Terlambat di Badai (Bab 4 · Jalur Laut Badai)
+    Topik     : Cuaca badai & gangguan distribusi
+    Pembicara : Narator / Ka'ani
+    Nada      : Informatif, hangat, membangun konteks strategi pasar
+    Dialog    :
+    "Badai barat menunda kapal pengangkut garam! Ada dua jalur untuk memperoleh 1 Kain Polos dalam 3 giliran: jalur cepat melalui Nelayan Yusuf (menyisakan 1 Garam), atau jalur boros melalui Penjual Kayu Rahim (menghabiskan seluruh Garam!)."
+
+--------------------------------------------------------------------------------
+
+[13] Nama File : bab_13.mp3 (atau .ogg / .wav)
+    Key Audio : briefing/bab_13
+    Level     : Level 13 — Jalur Rempah Antardaerah (Bab 4 · Bandar Rempah)
+    Topik     : Permintaan antardaerah
+    Pembicara : Narator / Ka'ani
+    Nada      : Informatif, hangat, membangun konteks strategi pasar
+    Dialog    :
+    "Pelabuhan Rempah mempertemukan pedagang lintas kepulauan! Barang yang berlimpah di daerah asalmu bisa sangat dicari di wilayah lain. Penenun Antarbandar baru bersedia menukar Kain Tenun di giliran ke-3 setelah Tembikar terkumpul."
+
+--------------------------------------------------------------------------------
+
+[14] Nama File : bab_14.mp3 (atau .ogg / .wav)
+    Key Audio : briefing/bab_14
+    Level     : Level 14 — Uji Rumor Pasar (Bab 4 · Pasar Rumor)
+    Topik     : Membaca keandalan rumor
+    Pembicara : Narator / Ka'ani
+    Nada      : Informatif, hangat, membangun konteks strategi pasar
+    Dialog    :
+    "Banyak kabar burung beredar di pelabuhan hari ini! Periksa profil tiap pedagang sebelum percaya pada penawaran yang menggiurkan di permukaan. Empu Sulam baru membuka bengkel di giliran ke-3 setelah Kain Tenun jadi."
+
+--------------------------------------------------------------------------------
+
+[15] Nama File : bab_15.mp3 (atau .ogg / .wav)
+    Key Audio : briefing/bab_15
+    Level     : Level 15 — Dermaga Panas & Ikan Segar (Bab 5 · Bandar Internasional)
+    Topik     : Barang mudah rusak & urutan waktu
+    Pembicara : Narator / Ka'ani
+    Nada      : Informatif, hangat, membangun konteks strategi pasar
+    Dialog    :
+    "Matahari terik menyengat bandar! Peramu Rempah di ujung kiri baru siap meracik di giliran ke-3 setelah Kayu Bakar disiapkan. AWAS: Ikan Segar kini MUDAH RUSAK—ambil Kayu Bakar lebih dulu sebelum mengambil Ikan Segar!"
+
+--------------------------------------------------------------------------------
+
+[16] Nama File : bab_16.mp3 (atau .ogg / .wav)
+    Key Audio : briefing/bab_16
+    Level     : Level 16 — Seni Tawar-Menawar Bandar (Bab 5 · Bandar Internasional)
+    Topik     : Negosiasi opsional yang adil
+    Pembicara : Narator / Ka'ani
+    Nada      : Informatif, hangat, membangun konteks strategi pasar
+    Dialog    :
+    "Di Bandar Internasional, Saudagar Porselen baru melayani pembeli pada giliran ke-3 setelah kamu menyiapkan kain dari Penenun Bandar! Beberapa pedagang mendukung Tawar-Menawar (Opsional) untuk menghemat Beras."
+
+--------------------------------------------------------------------------------
+
+[17] Nama File : bab_17.mp3 (atau .ogg / .wav)
+    Key Audio : briefing/bab_17
+    Level     : Level 17 — Pasar Hidup: Gelar Karya (Bab 5 · Bandar Internasional)
+    Topik     : Pasokan berubah & kombinasi event
+    Pembicara : Narator / Ka'ani
+    Nada      : Informatif, hangat, membangun konteks strategi pasar
+    Dialog    :
+    "Hari Gelar Karya tiba! Warga butuh 2 gulung Kain Polos. Kapal garam akan tiba SETELAH transaksi ke-1—mengubah tawaran Ilham dari 2 Ikan menjadi 1 Ikan, sekaligus membuka lapak Amina dan Suri!"
+
+--------------------------------------------------------------------------------
+
+[18] Nama File : bab_18.mp3 (atau .ogg / .wav)
+    Key Audio : briefing/bab_18
+    Level     : Level 18 — Pusat Perdagangan 5 Langkah (Bab 6 · Kota Perdagangan)
+    Topik     : Rantai barter panjang
+    Pembicara : Narator / Ka'ani
+    Nada      : Informatif, hangat, membangun konteks strategi pasar
+    Dialog    :
+    "Kota Perdagangan menuntut perencanaan berlapis! Rangkai Garam dan Beras melalui hasil hutan, ikan asin, kain tenun, dan pala hingga menjadi Kain Karawo. Empu Kota baru membuka bengkelnya di giliran ke-5 setelah Kain Tenun dan Pala siap!"
+
+--------------------------------------------------------------------------------
+
+[19] Nama File : bab_19.mp3 (atau .ogg / .wav)
+    Key Audio : briefing/bab_19
+    Level     : Level 19 — Kapasitas, Waktu & Konsekuensi (Bab 6 · Persimpangan Kota)
+    Topik     : Pilihan dengan konsekuensi gabungan
+    Pembicara : Narator / Ka'ani
+    Nada      : Informatif, hangat, membangun konteks strategi pasar
+    Dialog    :
+    "Ujian ganda di Persimpangan Kota! Tasmu berkapasitas 4 barang (sebelum upgrade Gudang), Ikan Segar membusuk bila melewati 1 giliran berikutnya, dan Saudagar Porselen baru buka di giliran ke-3 setelah Tembikar tersedia!"
+
+--------------------------------------------------------------------------------
+
+[20] Nama File : bab_20.mp3 (atau .ogg / .wav)
+    Key Audio : briefing/bab_20
+    Level     : Level 20 — Bandar Dagang Otanaha (Bab 6 · Festival Benteng Otanaha)
+    Topik     : Ujian gabungan Nusantara
+    Pembicara : Narator / Ka'ani
+    Nada      : Informatif, hangat, membangun konteks strategi pasar
+    Dialog    :
+    "Ujian terakhir di kawasan perbukitan Benteng Otanaha! Gabungkan seluruh keahlianmu: membaca kelangkaan, kapasitas 4 slot, kapal Sani di giliran ke-3, dan Empu Ina yang baru membuka sulaman di giliran ke-4 setelah Guci siap."
+
+--------------------------------------------------------------------------------
+
+[21] Nama File : bab_21.mp3 (atau .ogg / .wav)
+    Key Audio : briefing/bab_21
+    Level     : Level 21 — Ekspedisi Jalur Rempah (Bab Bonus · Pelabuhan Tomini)
+    Topik     : Rute Bonus Bangun Desa
+    Pembicara : Narator / Ka'ani
+    Nada      : Informatif, hangat, membangun konteks strategi pasar
+    Dialog    :
+    "Dermaga Kayu Tomini yang kamu bangun membuka rute pelayaran khusus! Nakhoda Ekspedisi baru berlabuh pada giliran ke-3 setelah Kain Tenun siap. Hadapi gabungan kapasitas, mudah rusak, dan pedagang pengalih!"
+
+--------------------------------------------------------------------------------

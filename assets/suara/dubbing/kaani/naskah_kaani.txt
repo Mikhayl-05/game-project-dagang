@@ -1,0 +1,349 @@
+================================================================================
+NASKAH DUBBING — KA'ANI PEMANDU PASAR (21 BAB + GILIRAN HABIS)
+Folder Audio: assets/suara/dubbing/kaani/
+Diputar saat pemain menekan tombol suara di panel Pemandu Pasar (Ka'ani).
+================================================================================
+
+[1] Nama File : bab_1_intro.mp3 (atau .ogg / .wav)
+    Key Audio : kaani/bab_1_intro
+    Situasi   : Panduan Awal Level 1 — Pasar Desa Pesisir
+    Pembicara : Ka'ani
+    Dialog    :
+    "Pagi di tepian Teluk Tomini! Kepala desa membutuhkan 1 Pedang Besi untuk pengawalan kapal dagang. Pandai Besi baru menyalakan tungku pada giliran ke-3 setelah kayu tersedia—pilih lapak dengan cermat agar 3 Garammu tidak terbuang pada tawaran pengalih!"
+
+[2] Nama File : bab_1_menang.mp3 (atau .ogg / .wav)
+    Key Audio : kaani/bab_1_menang
+    Situasi   : Kemenangan Level 1 — Pasar Desa Pesisir
+    Pembicara : Ka'ani
+    Dialog    :
+    "Pedang Besi berkilau gagah! Kamu telah menimbang biaya peluang di antara lima pedagang dan merangkai rantai barter yang tepat."
+
+--------------------------------------------------------------------------------
+
+[3] Nama File : bab_2_intro.mp3 (atau .ogg / .wav)
+    Key Audio : kaani/bab_2_intro
+    Situasi   : Panduan Awal Level 2 — Gerabah & Ikan Asin
+    Pembicara : Ka'ani
+    Dialog    :
+    "Untuk bekal pelayaran ke pedalaman, warga memerlukan 1 Ikan Asin. Penggaram Ikan baru datang pada giliran ke-3 setelah Perajin Tembikar selesai menyiapkan garam. Bandingkan kelima pedagang agar tidak terjebak tawaran beras atau gerabah berlebih!"
+
+[4] Nama File : bab_2_menang.mp3 (atau .ogg / .wav)
+    Key Audio : kaani/bab_2_menang
+    Situasi   : Kemenangan Level 2 — Gerabah & Ikan Asin
+    Pembicara : Ka'ani
+    Dialog    :
+    "Ikan Asin kering terbungkus rapi! Penggaraman membuat hasil laut tahan dibawa menembus jalur darat."
+
+--------------------------------------------------------------------------------
+
+[5] Nama File : bab_3_intro.mp3 (atau .ogg / .wav)
+    Key Audio : kaani/bab_3_intro
+    Situasi   : Panduan Awal Level 3 — Stok Terbatas Kampung Nelayan
+    Pembicara : Ka'ani
+    Dialog    :
+    "Di Kampung Nelayan, setiap lapak hanya punya stok 1 unit dan Empu Gerabah baru membuka lapaknya pada giliran ke-3 setelah kamu berdagang dengan Mak Ani! Kumpulkan 2 Ikan Asin dari dua sumber yang berbeda."
+
+[6] Nama File : bab_3_menang.mp3 (atau .ogg / .wav)
+    Key Audio : kaani/bab_3_menang
+    Situasi   : Kemenangan Level 3 — Stok Terbatas Kampung Nelayan
+    Pembicara : Ka'ani
+    Dialog    :
+    "Tembikar bakar berhasil diamankan! Membagi modal ke dua pemasok berbeda menyelamatkanmu dari kelangkaan stok."
+
+--------------------------------------------------------------------------------
+
+[7] Nama File : bab_4_intro.mp3 (atau .ogg / .wav)
+    Key Audio : kaani/bab_4_intro
+    Situasi   : Panduan Awal Level 4 — Kemarau di Lembah
+    Pembicara : Ka'ani
+    Dialog    :
+    "Lembah Pertanian dilanda kemarau panjang! Persediaan air bersih menipis. Perajin Karawo Ina baru membuka pameran pada giliran ke-3 setelah bahan baku beras dari Tia masuk. Hindari tawaran ikan dan tembikar yang menguras Air serta Kain Polos!"
+
+[8] Nama File : bab_4_menang.mp3 (atau .ogg / .wav)
+    Key Audio : kaani/bab_4_menang
+    Situasi   : Kemenangan Level 4 — Kemarau di Lembah
+    Pembicara : Ka'ani
+    Dialog    :
+    "Kain Karawo indah berhasil diperoleh! Kamu memahami bagaimana kelangkaan air mengubah daya tawar terhadap beras."
+
+--------------------------------------------------------------------------------
+
+[9] Nama File : bab_5_intro.mp3 (atau .ogg / .wav)
+    Key Audio : kaani/bab_5_intro
+    Situasi   : Panduan Awal Level 5 — Panen Raya Beras
+    Pembicara : Ka'ani
+    Dialog    :
+    "Hujan kembali turun dan lembah mengalami panen raya! Karena Beras melimpah, Siti meminta 3 Beras sekaligus untuk 1 Kain Polos—dan Bapak Rempah baru membuka lapaknya setelah Siti berdagang. Satu transaksi pengalih saja akan menghanguskan 3 Berasmu!"
+
+[10] Nama File : bab_5_menang.mp3 (atau .ogg / .wav)
+    Key Audio : kaani/bab_5_menang
+    Situasi   : Kemenangan Level 5 — Panen Raya Beras
+    Pembicara : Ka'ani
+    Dialog    :
+    "Hebat! Kamu menolak semua tawaran pengalih dan menyesuaikan strategi ketika barang di tas sedang melimpah."
+
+--------------------------------------------------------------------------------
+
+[11] Nama File : bab_6_intro.mp3 (atau .ogg / .wav)
+    Key Audio : kaani/bab_6_intro
+    Situasi   : Panduan Awal Level 6 — Kebun Rempah Lembah
+    Pembicara : Ka'ani
+    Dialog    :
+    "Di lereng kebun rempah, Saudagar Pala baru membuka kiosnya di lapak paling kiri pada giliran ke-4 setelah Cengkih diramu! Hitung kebutuhan total 2 Lada + 1 Garam di antara 6 kios kebun."
+
+[12] Nama File : bab_6_menang.mp3 (atau .ogg / .wav)
+    Key Audio : kaani/bab_6_menang
+    Situasi   : Kemenangan Level 6 — Kebun Rempah Lembah
+    Pembicara : Ka'ani
+    Dialog    :
+    "Pala harum tersimpan aman! Kamu mengenal beragam komoditas rempah Nusantara beserta nilai rantainya."
+
+--------------------------------------------------------------------------------
+
+[13] Nama File : bab_7_intro.mp3 (atau .ogg / .wav)
+    Key Audio : kaani/bab_7_intro
+    Situasi   : Panduan Awal Level 7 — Jalur Hasil Hutan
+    Pembicara : Ka'ani
+    Dialog    :
+    "Di pinggir Hutan Produksi, penganyam membuka dua lapak berbeda mulai giliran ke-3! Kamu bisa memakai Kayu Bakar yang menghabiskan seluruh 2 Berasmu, ATAU memakai barang alternatif Hasil Hutan agar 1 Beras tetap utuh untuk skor tantangan!"
+
+[14] Nama File : bab_7_menang.mp3 (atau .ogg / .wav)
+    Key Audio : kaani/bab_7_menang
+    Situasi   : Kemenangan Level 7 — Jalur Hasil Hutan
+    Pembicara : Ka'ani
+    Dialog    :
+    "Upiya Karanji selesai lewat jalur barang alternatif dengan 1 Beras tersisa! Substitusi menekan biaya peluang secara nyata."
+
+--------------------------------------------------------------------------------
+
+[15] Nama File : bab_8_intro.mp3 (atau .ogg / .wav)
+    Key Audio : kaani/bab_8_intro
+    Situasi   : Panduan Awal Level 8 — Sentra Tenun & Karawo
+    Pembicara : Ka'ani
+    Dialog    :
+    "Selamat datang di Pasar Kerajinan! Pelajari proses produksi bertingkat sambil menghindari pedagang spekulan. Empu Karawo baru akan membuka bengkelnya setelah Kain Tenun selesai diproduksi dan memasuki giliran ke-4!"
+
+[16] Nama File : bab_8_menang.mp3 (atau .ogg / .wav)
+    Key Audio : kaani/bab_8_menang
+    Situasi   : Kemenangan Level 8 — Sentra Tenun & Karawo
+    Pembicara : Ka'ani
+    Dialog    :
+    "Kain Karawo rampung disulam! Kamu memilih bahan penunjang yang tepat daripada tergoda komoditas lain yang memutus rantai produksi."
+
+--------------------------------------------------------------------------------
+
+[17] Nama File : bab_9_intro.mp3 (atau .ogg / .wav)
+    Key Audio : kaani/bab_9_intro
+    Situasi   : Panduan Awal Level 9 — Kapal dari Seberang
+    Pembicara : Ka'ani
+    Dialog    :
+    "Di Dermaga Pelabuhan, Ari Penganyam baru muncul di giliran ke-3 setelah kamu berdagang Kain dengan Bela! Sementara itu, kapal dari seberang datang di giliran ke-2 membawa Guci Keramik yang menggoda."
+
+[18] Nama File : bab_9_menang.mp3 (atau .ogg / .wav)
+    Key Audio : kaani/bab_9_menang
+    Situasi   : Kemenangan Level 9 — Kapal dari Seberang
+    Pembicara : Ka'ani
+    Dialog    :
+    "Upiya Karanji aman di tangan! Kamu berhasil menahan godaan guci dan mengabaikan tawaran tembikar demi menjaga stok Kain untuk Ari."
+
+--------------------------------------------------------------------------------
+
+[19] Nama File : bab_10_intro.mp3 (atau .ogg / .wav)
+    Key Audio : kaani/bab_10_intro
+    Situasi   : Panduan Awal Level 10 — Kapasitas Gudang Pelabuhan
+    Pembicara : Ka'ani
+    Dialog    :
+    "Aturan baru: Tas Raka memiliki BATAS KAPASITAS (3 barang tanpa upgrade Gudang)! Saudagar Keramik baru merapat di giliran ke-4 setelah Kain Tenun dirangkai. Hati-hati terhadap tawaran bundel Beras yang membuat tas meluber!"
+
+[20] Nama File : bab_10_menang.mp3 (atau .ogg / .wav)
+    Key Audio : kaani/bab_10_menang
+    Situasi   : Kemenangan Level 10 — Kapasitas Gudang Pelabuhan
+    Pembicara : Ka'ani
+    Dialog    :
+    "1 Keramik berhasil dimuat! Mengelola kapasitas membuatmu berhati-hati terhadap barter yang menggandakan jumlah barang tanpa tujuan."
+
+--------------------------------------------------------------------------------
+
+[21] Nama File : bab_11_intro.mp3 (atau .ogg / .wav)
+    Key Audio : kaani/bab_11_intro
+    Situasi   : Panduan Awal Level 11 — Pedagang Keliling Senja
+    Pembicara : Ka'ani
+    Dialog    :
+    "Pedagang Keliling (Kapten Mira) hanya berlabuh pada giliran ke-2 hingga ke-3 setelah Kain Tenun tersedia, lalu berangkat pada akhir giliran ke-3! Siapkan bahan dari sisi kanan lebih dulu sebelum tergoda lapak Kayu atau Lada!"
+
+[22] Nama File : bab_11_menang.mp3 (atau .ogg / .wav)
+    Key Audio : kaani/bab_11_menang
+    Situasi   : Kemenangan Level 11 — Pedagang Keliling Senja
+    Pembicara : Ka'ani
+    Dialog    :
+    "Guci Keramik berhasil ditukar tepat sebelum Kapten Mira mengangkat jangkar—atau melalui jalur cadangan jika waktu mepet!"
+
+--------------------------------------------------------------------------------
+
+[23] Nama File : bab_12_intro.mp3 (atau .ogg / .wav)
+    Key Audio : kaani/bab_12_intro
+    Situasi   : Panduan Awal Level 12 — Kapal Terlambat di Badai
+    Pembicara : Ka'ani
+    Dialog    :
+    "Badai barat menunda kapal pengangkut garam! Ada dua jalur untuk memperoleh 1 Kain Polos dalam 3 giliran: jalur cepat melalui Nelayan Yusuf (menyisakan 1 Garam), atau jalur boros melalui Penjual Kayu Rahim (menghabiskan seluruh Garam!)."
+
+[24] Nama File : bab_12_menang.mp3 (atau .ogg / .wav)
+    Key Audio : kaani/bab_12_menang
+    Situasi   : Kemenangan Level 12 — Kapal Terlambat di Badai
+    Pembicara : Ka'ani
+    Dialog    :
+    "1 Kain Polos berhasil diamankan—dan bila memilih jalur Yusuf, kamu masih menyisakan 1 Garam untuk rute berikutnya!"
+
+--------------------------------------------------------------------------------
+
+[25] Nama File : bab_13_intro.mp3 (atau .ogg / .wav)
+    Key Audio : kaani/bab_13_intro
+    Situasi   : Panduan Awal Level 13 — Jalur Rempah Antardaerah
+    Pembicara : Ka'ani
+    Dialog    :
+    "Pelabuhan Rempah mempertemukan pedagang lintas kepulauan! Barang yang berlimpah di daerah asalmu bisa sangat dicari di wilayah lain. Penenun Antarbandar baru bersedia menukar Kain Tenun di giliran ke-3 setelah Tembikar terkumpul."
+
+[26] Nama File : bab_13_menang.mp3 (atau .ogg / .wav)
+    Key Audio : kaani/bab_13_menang
+    Situasi   : Kemenangan Level 13 — Jalur Rempah Antardaerah
+    Pembicara : Ka'ani
+    Dialog    :
+    "Kain Tenun berhasil diperoleh! Perdagangan antardaerah menguntungkan ketika kamu menolak tawaran sempit yang menukar Pala atau Cengkih terlalu murah."
+
+--------------------------------------------------------------------------------
+
+[27] Nama File : bab_14_intro.mp3 (atau .ogg / .wav)
+    Key Audio : kaani/bab_14_intro
+    Situasi   : Panduan Awal Level 14 — Uji Rumor Pasar
+    Pembicara : Ka'ani
+    Dialog    :
+    "Banyak kabar burung beredar di pelabuhan hari ini! Periksa profil tiap pedagang sebelum percaya pada penawaran yang menggiurkan di permukaan. Empu Sulam baru membuka bengkel di giliran ke-3 setelah Kain Tenun jadi."
+
+[28] Nama File : bab_14_menang.mp3 (atau .ogg / .wav)
+    Key Audio : kaani/bab_14_menang
+    Situasi   : Kemenangan Level 14 — Uji Rumor Pasar
+    Pembicara : Ka'ani
+    Dialog    :
+    "Kain Karawo diraih! Memverifikasi informasi langsung ke tiap kios melindungimu dari penukar Keramik dan Lada yang menyesatkan."
+
+--------------------------------------------------------------------------------
+
+[29] Nama File : bab_15_intro.mp3 (atau .ogg / .wav)
+    Key Audio : kaani/bab_15_intro
+    Situasi   : Panduan Awal Level 15 — Dermaga Panas & Ikan Segar
+    Pembicara : Ka'ani
+    Dialog    :
+    "Matahari terik menyengat bandar! Peramu Rempah di ujung kiri baru siap meracik di giliran ke-3 setelah Kayu Bakar disiapkan. AWAS: Ikan Segar kini MUDAH RUSAK—ambil Kayu Bakar lebih dulu sebelum mengambil Ikan Segar!"
+
+[30] Nama File : bab_15_menang.mp3 (atau .ogg / .wav)
+    Key Audio : kaani/bab_15_menang
+    Situasi   : Kemenangan Level 15 — Dermaga Panas & Ikan Segar
+    Pembicara : Ka'ani
+    Dialog    :
+    "Bubuk Cengkih diraih sebelum ikan sempat membusuk! Mengurutkan bahan tahan lama dan menghindari tukar salah menjaga komoditas segar tetap bernilai."
+
+--------------------------------------------------------------------------------
+
+[31] Nama File : bab_16_intro.mp3 (atau .ogg / .wav)
+    Key Audio : kaani/bab_16_intro
+    Situasi   : Panduan Awal Level 16 — Seni Tawar-Menawar Bandar
+    Pembicara : Ka'ani
+    Dialog    :
+    "Di Bandar Internasional, Saudagar Porselen baru melayani pembeli pada giliran ke-3 setelah kamu menyiapkan kain dari Penenun Bandar! Beberapa pedagang mendukung Tawar-Menawar (Opsional) untuk menghemat Beras."
+
+[32] Nama File : bab_16_menang.mp3 (atau .ogg / .wav)
+    Key Audio : kaani/bab_16_menang
+    Situasi   : Kemenangan Level 16 — Seni Tawar-Menawar Bandar
+    Pembicara : Ka'ani
+    Dialog    :
+    "Keramik niaga berhasil diperoleh! Negosiasi yang cermat dan ketahanan menolak jebakan guci menyelamatkan modalmu."
+
+--------------------------------------------------------------------------------
+
+[33] Nama File : bab_17_intro.mp3 (atau .ogg / .wav)
+    Key Audio : kaani/bab_17_intro
+    Situasi   : Panduan Awal Level 17 — Pasar Hidup: Gelar Karya
+    Pembicara : Ka'ani
+    Dialog    :
+    "Hari Gelar Karya tiba! Warga butuh 2 gulung Kain Polos. Kapal garam akan tiba SETELAH transaksi ke-1—mengubah tawaran Ilham dari 2 Ikan menjadi 1 Ikan, sekaligus membuka lapak Amina dan Suri!"
+
+[34] Nama File : bab_17_menang.mp3 (atau .ogg / .wav)
+    Key Audio : kaani/bab_17_menang
+    Situasi   : Kemenangan Level 17 — Pasar Hidup: Gelar Karya
+    Pembicara : Ka'ani
+    Dialog    :
+    "Dua gulung Kain Polos tiba tepat waktu! Kamu tahu kapan bertindak sebelum pasar berubah dan kapan menahan modal."
+
+--------------------------------------------------------------------------------
+
+[35] Nama File : bab_18_intro.mp3 (atau .ogg / .wav)
+    Key Audio : kaani/bab_18_intro
+    Situasi   : Panduan Awal Level 18 — Pusat Perdagangan 5 Langkah
+    Pembicara : Ka'ani
+    Dialog    :
+    "Kota Perdagangan menuntut perencanaan berlapis! Rangkai Garam dan Beras melalui hasil hutan, ikan asin, kain tenun, dan pala hingga menjadi Kain Karawo. Empu Kota baru membuka bengkelnya di giliran ke-5 setelah Kain Tenun dan Pala siap!"
+
+[36] Nama File : bab_18_menang.mp3 (atau .ogg / .wav)
+    Key Audio : kaani/bab_18_menang
+    Situasi   : Kemenangan Level 18 — Pusat Perdagangan 5 Langkah
+    Pembicara : Ka'ani
+    Dialog    :
+    "Lima langkah tepat sasaran! Kemampuan melacak rantai dari belakang ke depan membuat pasar yang padat pedagang tetap mudah diurai."
+
+--------------------------------------------------------------------------------
+
+[37] Nama File : bab_19_intro.mp3 (atau .ogg / .wav)
+    Key Audio : kaani/bab_19_intro
+    Situasi   : Panduan Awal Level 19 — Kapasitas, Waktu & Konsekuensi
+    Pembicara : Ka'ani
+    Dialog    :
+    "Ujian ganda di Persimpangan Kota! Tasmu berkapasitas 4 barang (sebelum upgrade Gudang), Ikan Segar membusuk bila melewati 1 giliran berikutnya, dan Saudagar Porselen baru buka di giliran ke-3 setelah Tembikar tersedia!"
+
+[38] Nama File : bab_19_menang.mp3 (atau .ogg / .wav)
+    Key Audio : kaani/bab_19_menang
+    Situasi   : Kemenangan Level 19 — Kapasitas, Waktu & Konsekuensi
+    Pembicara : Ka'ani
+    Dialog    :
+    "Keramik niaga selamat tiba di tangan! Mengamankan bahan tahan lama lebih dulu menyelamatkan ruang tas dan mencegah ikan membusuk."
+
+--------------------------------------------------------------------------------
+
+[39] Nama File : bab_20_intro.mp3 (atau .ogg / .wav)
+    Key Audio : kaani/bab_20_intro
+    Situasi   : Panduan Awal Level 20 — Bandar Dagang Otanaha
+    Pembicara : Ka'ani
+    Dialog    :
+    "Ujian terakhir di kawasan perbukitan Benteng Otanaha! Gabungkan seluruh keahlianmu: membaca kelangkaan, kapasitas 4 slot, kapal Sani di giliran ke-3, dan Empu Ina yang baru membuka sulaman di giliran ke-4 setelah Guci siap."
+
+[40] Nama File : bab_20_menang.mp3 (atau .ogg / .wav)
+    Key Audio : kaani/bab_20_menang
+    Situasi   : Kemenangan Level 20 — Bandar Dagang Otanaha
+    Pembicara : Ka'ani
+    Dialog    :
+    "Luar biasa! Kain Karawo pusaka dari Bandar Otanaha kini lengkap. Kamu telah menuntaskan seluruh 20 bab utama Jejak Barter Nusantara!"
+
+--------------------------------------------------------------------------------
+
+[41] Nama File : bab_21_intro.mp3 (atau .ogg / .wav)
+    Key Audio : kaani/bab_21_intro
+    Situasi   : Panduan Awal Level 21 — Ekspedisi Jalur Rempah
+    Pembicara : Ka'ani
+    Dialog    :
+    "Dermaga Kayu Tomini yang kamu bangun membuka rute pelayaran khusus! Nakhoda Ekspedisi baru berlabuh pada giliran ke-3 setelah Kain Tenun siap. Hadapi gabungan kapasitas, mudah rusak, dan pedagang pengalih!"
+
+[42] Nama File : bab_21_menang.mp3 (atau .ogg / .wav)
+    Key Audio : kaani/bab_21_menang
+    Situasi   : Kemenangan Level 21 — Ekspedisi Jalur Rempah
+    Pembicara : Ka'ani
+    Dialog    :
+    "Piagam Ekspedisi Tomini resmi disematkan! Pelabuhan desamu kini tersohor di jalur niaga Nusantara."
+
+--------------------------------------------------------------------------------
+
+[43] Nama File : giliran_habis.mp3 (atau .ogg / .wav)
+    Key Audio : kaani/giliran_habis
+    Situasi   : Pemain kehabisan giliran sebelum target tercapai
+    Pembicara : Ka'ani
+    Dialog    :
+    "Giliran habis sebelum target tercapai. Jangan menyerah—klik Ulangi dan susun urutan transaksi baru!"
+================================================================================

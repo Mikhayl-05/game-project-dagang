@@ -1,0 +1,195 @@
+================================================================================
+NASKAH DUBBING — REKAP NARATOR & EVENT PASAR
+Folder Audio: assets/suara/dubbing/narator/ (serta prolog/ & epilog/)
+================================================================================
+
+[BAGIAN A] NARATOR PROLOG & EPILOG (Aktif Langsung di Layar Cerita)
+
+  P1. File: assets/suara/dubbing/prolog/01_narator_fajar.mp3
+      Latar : Teluk Tomini · Fajar Pesisir
+      Teks  : "Fajar menyingsing di pesisir Teluk Tomini. Di dermaga rumah panggung, Raka terbangun setelah bermimpi tentang kapal niaga yang penuh kain sulam dan rempah Nusantara."
+  P2. File: assets/suara/dubbing/prolog/05_narator_langkah.mp3
+      Latar : Gerbang Pasar Desa Pesisir · Pagi
+      Teks  : "Dengan dua takar garam di tas, Raka dan Ka'ani melangkah ke Pasar Desa Pesisir. Petualangan Jejak Barter Nusantara dimulai!"
+  E1. File: assets/suara/dubbing/epilog/01_narator_otanaha.mp3
+      Latar : Bukit Benteng Otanaha
+      Teks  : "Dari dermaga Teluk Tomini hingga kota perdagangan dan Benteng Otanaha, dua puluh perjalanan telah mengajarkan arti kelangkaan, waktu, kapasitas, dan biaya peluang."
+
+--------------------------------------------------------------------------------
+[BAGIAN B] NARASI PEMBUKA, PENUTUP & EVENT KAPAL/PASAR (21 BAB)
+
+Level 1 — Pasar Desa Pesisir
+  - Pembuka (Briefing: briefing/bab_1.mp3):
+    "Pagi di tepian Teluk Tomini! Kepala desa membutuhkan 1 Pedang Besi untuk pengawalan kapal dagang. Pandai Besi baru menyalakan tungku pada giliran ke-3 setelah kayu tersedia—pilih lapak dengan cermat agar 3 Garammu tidak terbuang pada tawaran pengalih!"
+  - Penutup (Kemenangan):
+    "Pedang Besi berkilau gagah! Kamu telah menimbang biaya peluang di antara lima pedagang dan merangkai rantai barter yang tepat."
+  - Event Setelah Giliran 2 [Tungku Pandai Besi Menyala!]:
+    "Pandai Besi Desa siap menempa! Bawakan 1 Ikan Segar dan 1 Kayu Bakar sebelum giliran habis."
+
+Level 2 — Gerabah & Ikan Asin
+  - Pembuka (Briefing: briefing/bab_2.mp3):
+    "Untuk bekal pelayaran ke pedalaman, warga memerlukan 1 Ikan Asin. Penggaram Ikan baru datang pada giliran ke-3 setelah Perajin Tembikar selesai menyiapkan garam. Bandingkan kelima pedagang agar tidak terjebak tawaran beras atau gerabah berlebih!"
+  - Penutup (Kemenangan):
+    "Ikan Asin kering terbungkus rapi! Penggaraman membuat hasil laut tahan dibawa menembus jalur darat."
+  - Event Setelah Giliran 2 [Dapur Penggaraman Dibuka!]:
+    "Penggaram Ikan kini siap mengolah 1 Ikan Segar + 1 Garam menjadi 1 Ikan Asin."
+
+Level 3 — Stok Terbatas Kampung Nelayan
+  - Pembuka (Briefing: briefing/bab_3.mp3):
+    "Di Kampung Nelayan, setiap lapak hanya punya stok 1 unit dan Empu Gerabah baru membuka lapaknya pada giliran ke-3 setelah kamu berdagang dengan Mak Ani! Kumpulkan 2 Ikan Asin dari dua sumber yang berbeda."
+  - Penutup (Kemenangan):
+    "Tembikar bakar berhasil diamankan! Membagi modal ke dua pemasok berbeda menyelamatkanmu dari kelangkaan stok."
+  - Event Setelah Giliran 2 [Kiln Empu Gerabah Dingin Sempurna!]:
+    "Empu Gerabah kini membuka lapak: 2 Ikan Asin -> 1 Tembikar."
+
+Level 4 — Kemarau di Lembah
+  - Pembuka (Briefing: briefing/bab_4.mp3):
+    "Lembah Pertanian dilanda kemarau panjang! Persediaan air bersih menipis. Perajin Karawo Ina baru membuka pameran pada giliran ke-3 setelah bahan baku beras dari Tia masuk. Hindari tawaran ikan dan tembikar yang menguras Air serta Kain Polos!"
+  - Penutup (Kemenangan):
+    "Kain Karawo indah berhasil diperoleh! Kamu memahami bagaimana kelangkaan air mengubah daya tawar terhadap beras."
+  - Event Setelah Giliran 2 [Pameran Sulam Ina Dibuka!]:
+    "Ina · Karawo kini membuka lapaknya dengan syarat 2 Beras + 1 Kayu Bakar."
+
+Level 5 — Panen Raya Beras
+  - Pembuka (Briefing: briefing/bab_5.mp3):
+    "Hujan kembali turun dan lembah mengalami panen raya! Karena Beras melimpah, Siti meminta 3 Beras sekaligus untuk 1 Kain Polos—dan Bapak Rempah baru membuka lapaknya setelah Siti berdagang. Satu transaksi pengalih saja akan menghanguskan 3 Berasmu!"
+  - Penutup (Kemenangan):
+    "Hebat! Kamu menolak semua tawaran pengalih dan menyesuaikan strategi ketika barang di tas sedang melimpah."
+  - Event Setelah Giliran 1 [Gudang Cengkih Dibuka!]:
+    "Bapak Rempah siap menerima 1 Kain Polos + 1 Garam."
+
+Level 6 — Kebun Rempah Lembah
+  - Pembuka (Briefing: briefing/bab_6.mp3):
+    "Di lereng kebun rempah, Saudagar Pala baru membuka kiosnya di lapak paling kiri pada giliran ke-4 setelah Cengkih diramu! Hitung kebutuhan total 2 Lada + 1 Garam di antara 6 kios kebun."
+  - Penutup (Kemenangan):
+    "Pala harum tersimpan aman! Kamu mengenal beragam komoditas rempah Nusantara beserta nilai rantainya."
+  - Event Setelah Giliran 3 [Saudagar Pala Tiba di Kebun!]:
+    "Saudagar Pala membuka penukaran 1 Bubuk Cengkih + 1 Lada -> 1 Pala."
+
+Level 7 — Jalur Hasil Hutan
+  - Pembuka (Briefing: briefing/bab_7.mp3):
+    "Di pinggir Hutan Produksi, penganyam membuka dua lapak berbeda mulai giliran ke-3! Kamu bisa memakai Kayu Bakar yang menghabiskan seluruh 2 Berasmu, ATAU memakai barang alternatif Hasil Hutan agar 1 Beras tetap utuh untuk skor tantangan!"
+  - Penutup (Kemenangan):
+    "Upiya Karanji selesai lewat jalur barang alternatif dengan 1 Beras tersisa! Substitusi menekan biaya peluang secara nyata."
+  - Event Setelah Giliran 2 [Bengkel Anyaman Ari Dibuka!]:
+    "Ari siap menganyam Upiya Karanji—baik melalui Jalur Rotan maupun Jalur Kayu!"
+
+Level 8 — Sentra Tenun & Karawo
+  - Pembuka (Briefing: briefing/bab_8.mp3):
+    "Selamat datang di Pasar Kerajinan! Pelajari proses produksi bertingkat sambil menghindari pedagang spekulan. Empu Karawo baru akan membuka bengkelnya setelah Kain Tenun selesai diproduksi dan memasuki giliran ke-4!"
+  - Penutup (Kemenangan):
+    "Kain Karawo rampung disulam! Kamu memilih bahan penunjang yang tepat daripada tergoda komoditas lain yang memutus rantai produksi."
+  - Event Setelah Giliran 3 [Bengkel Empu Karawo Dibuka!]:
+    "Setelah giliran ke-3 dan Kain Tenun rampung, Empu Karawo siap menyulam Kain Tenun + Tembikar."
+
+Level 9 — Kapal dari Seberang
+  - Pembuka (Briefing: briefing/bab_9.mp3):
+    "Di Dermaga Pelabuhan, Ari Penganyam baru muncul di giliran ke-3 setelah kamu berdagang Kain dengan Bela! Sementara itu, kapal dari seberang datang di giliran ke-2 membawa Guci Keramik yang menggoda."
+  - Penutup (Kemenangan):
+    "Upiya Karanji aman di tangan! Kamu berhasil menahan godaan guci dan mengabaikan tawaran tembikar demi menjaga stok Kain untuk Ari."
+  - Event Setelah Giliran 1 [Kapal dari Seberang Berlabuh!]:
+    "Sani (Pedagang Kapal) kini membuka lapak di dermaga dengan penawaran 1 Kain Polos -> 1 Guci Keramik."
+  - Event Setelah Giliran 2 [Ari · Penganyam Tiba di Kios Kiri!]:
+    "Penganyam Upiya Karanji kini siap menerima 2 Kain Polos jika kamu sudah menyisihkan kain dari Bela."
+
+Level 10 — Kapasitas Gudang Pelabuhan
+  - Pembuka (Briefing: briefing/bab_10.mp3):
+    "Aturan baru: Tas Raka memiliki BATAS KAPASITAS (3 barang tanpa upgrade Gudang)! Saudagar Keramik baru merapat di giliran ke-4 setelah Kain Tenun dirangkai. Hati-hati terhadap tawaran bundel Beras yang membuat tas meluber!"
+  - Penutup (Kemenangan):
+    "1 Keramik berhasil dimuat! Mengelola kapasitas membuatmu berhati-hati terhadap barter yang menggandakan jumlah barang tanpa tujuan."
+  - Event Setelah Giliran 3 [Saudagar Keramik Merapat!]:
+    "Setelah giliran ke-3 dan Kain Tenun siap, Saudagar Keramik membuka lapaknya di sisi kiri."
+
+Level 11 — Pedagang Keliling Senja
+  - Pembuka (Briefing: briefing/bab_11.mp3):
+    "Pedagang Keliling (Kapten Mira) hanya berlabuh pada giliran ke-2 hingga ke-3 setelah Kain Tenun tersedia, lalu berangkat pada akhir giliran ke-3! Siapkan bahan dari sisi kanan lebih dulu sebelum tergoda lapak Kayu atau Lada!"
+  - Penutup (Kemenangan):
+    "Guci Keramik berhasil ditukar tepat sebelum Kapten Mira mengangkat jangkar—atau melalui jalur cadangan jika waktu mepet!"
+  - Event Setelah Giliran 1 [Kapten Mira Merapat ke Dermaga!]:
+    "Kapten Mira tiba di dermaga! Ia segera melayani penukaran Kain Tenun -> Guci Keramik hingga akhir giliran ke-3."
+  - Event Setelah Giliran 3 [Kapten Mira Berangkat!]:
+    "Kapal Kapten Mira bertolak! Gudang Darat Cadangan kini membuka penawaran darurat."
+
+Level 12 — Kapal Terlambat di Badai
+  - Pembuka (Briefing: briefing/bab_12.mp3):
+    "Badai barat menunda kapal pengangkut garam! Ada dua jalur untuk memperoleh 1 Kain Polos dalam 3 giliran: jalur cepat melalui Nelayan Yusuf (menyisakan 1 Garam), atau jalur boros melalui Penjual Kayu Rahim (menghabiskan seluruh Garam!)."
+  - Penutup (Kemenangan):
+    "1 Kain Polos berhasil diamankan—dan bila memilih jalur Yusuf, kamu masih menyisakan 1 Garam untuk rute berikutnya!"
+
+Level 13 — Jalur Rempah Antardaerah
+  - Pembuka (Briefing: briefing/bab_13.mp3):
+    "Pelabuhan Rempah mempertemukan pedagang lintas kepulauan! Barang yang berlimpah di daerah asalmu bisa sangat dicari di wilayah lain. Penenun Antarbandar baru bersedia menukar Kain Tenun di giliran ke-3 setelah Tembikar terkumpul."
+  - Penutup (Kemenangan):
+    "Kain Tenun berhasil diperoleh! Perdagangan antardaerah menguntungkan ketika kamu menolak tawaran sempit yang menukar Pala atau Cengkih terlalu murah."
+  - Event Setelah Giliran 2 [Penenun Antarbandar Membuka Lapak!]:
+    "Lapak Penenun di sisi kiri mulai buka setelah transaksi ke-2 bila Tembikar sudah di tangan."
+
+Level 14 — Uji Rumor Pasar
+  - Pembuka (Briefing: briefing/bab_14.mp3):
+    "Banyak kabar burung beredar di pelabuhan hari ini! Periksa profil tiap pedagang sebelum percaya pada penawaran yang menggiurkan di permukaan. Empu Sulam baru membuka bengkel di giliran ke-3 setelah Kain Tenun jadi."
+  - Penutup (Kemenangan):
+    "Kain Karawo diraih! Memverifikasi informasi langsung ke tiap kios melindungimu dari penukar Keramik dan Lada yang menyesatkan."
+  - Event Setelah Giliran 2 [Empu Sulam Membuka Bengkel!]:
+    "Setelah giliran ke-2 dan Kain Tenun tersedia, Empu Sulam di sisi kiri siap menerima pesanan Karawo."
+
+Level 15 — Dermaga Panas & Ikan Segar
+  - Pembuka (Briefing: briefing/bab_15.mp3):
+    "Matahari terik menyengat bandar! Peramu Rempah di ujung kiri baru siap meracik di giliran ke-3 setelah Kayu Bakar disiapkan. AWAS: Ikan Segar kini MUDAH RUSAK—ambil Kayu Bakar lebih dulu sebelum mengambil Ikan Segar!"
+  - Penutup (Kemenangan):
+    "Bubuk Cengkih diraih sebelum ikan sempat membusuk! Mengurutkan bahan tahan lama dan menghindari tukar salah menjaga komoditas segar tetap bernilai."
+  - Event Setelah Giliran 2 [Peramu Rempah Menyalakan Tungku!]:
+    "Setelah giliran ke-2 dan Kayu Bakar terkumpul, Peramu Rempah di sisi kiri siap menerima Ikan Segar + Kayu Bakar."
+
+Level 16 — Seni Tawar-Menawar Bandar
+  - Pembuka (Briefing: briefing/bab_16.mp3):
+    "Di Bandar Internasional, Saudagar Porselen baru melayani pembeli pada giliran ke-3 setelah kamu menyiapkan kain dari Penenun Bandar! Beberapa pedagang mendukung Tawar-Menawar (Opsional) untuk menghemat Beras."
+  - Penutup (Kemenangan):
+    "Keramik niaga berhasil diperoleh! Negosiasi yang cermat dan ketahanan menolak jebakan guci menyelamatkan modalmu."
+  - Event Setelah Giliran 2 [Galeri Saudagar Porselen Dibuka!]:
+    "Saudagar Porselen kini melayani penukaran 2 Kain Polos (+ Beras atau tawar) untuk 1 Keramik."
+
+Level 17 — Pasar Hidup: Gelar Karya
+  - Pembuka (Briefing: briefing/bab_17.mp3):
+    "Hari Gelar Karya tiba! Warga butuh 2 gulung Kain Polos. Kapal garam akan tiba SETELAH transaksi ke-1—mengubah tawaran Ilham dari 2 Ikan menjadi 1 Ikan, sekaligus membuka lapak Amina dan Suri!"
+  - Penutup (Kemenangan):
+    "Dua gulung Kain Polos tiba tepat waktu! Kamu tahu kapan bertindak sebelum pasar berubah dan kapan menahan modal."
+  - Event Setelah Giliran 1 [Kapal Pembawa Garam Berlabuh!]:
+    "Pasokan garam pulih! Ilham kini menukar 1 Garam -> 1 Ikan, sedangkan Amina & Suri membuka lapak Kain Polos."
+
+Level 18 — Pusat Perdagangan 5 Langkah
+  - Pembuka (Briefing: briefing/bab_18.mp3):
+    "Kota Perdagangan menuntut perencanaan berlapis! Rangkai Garam dan Beras melalui hasil hutan, ikan asin, kain tenun, dan pala hingga menjadi Kain Karawo. Empu Kota baru membuka bengkelnya di giliran ke-5 setelah Kain Tenun dan Pala siap!"
+  - Penutup (Kemenangan):
+    "Lima langkah tepat sasaran! Kemampuan melacak rantai dari belakang ke depan membuat pasar yang padat pedagang tetap mudah diurai."
+  - Event Setelah Giliran 2 [Saudagar Maluku Bersandar!]:
+    "Saudagar Maluku membuka penawaran 1 Ikan Asin + 1 Kayu Bakar -> 1 Pala."
+  - Event Setelah Giliran 4 [Empu Kota Membuka Mahakarya!]:
+    "Kain Tenun dan Pala siap! Empu Kota kini membuka sulaman Kain Karawo."
+
+Level 19 — Kapasitas, Waktu & Konsekuensi
+  - Pembuka (Briefing: briefing/bab_19.mp3):
+    "Ujian ganda di Persimpangan Kota! Tasmu berkapasitas 4 barang (sebelum upgrade Gudang), Ikan Segar membusuk bila melewati 1 giliran berikutnya, dan Saudagar Porselen baru buka di giliran ke-3 setelah Tembikar tersedia!"
+  - Penutup (Kemenangan):
+    "Keramik niaga selamat tiba di tangan! Mengamankan bahan tahan lama lebih dulu menyelamatkan ruang tas dan mencegah ikan membusuk."
+  - Event Setelah Giliran 2 [Saudagar Porselen Membuka Kios!]:
+    "Lapak Porselen kini buka bila kamu telah menukar Tembikar dan masih menjaga kesegaran 2 Ikan Segar."
+
+Level 20 — Bandar Dagang Otanaha
+  - Pembuka (Briefing: briefing/bab_20.mp3):
+    "Ujian terakhir di kawasan perbukitan Benteng Otanaha! Gabungkan seluruh keahlianmu: membaca kelangkaan, kapasitas 4 slot, kapal Sani di giliran ke-3, dan Empu Ina yang baru membuka sulaman di giliran ke-4 setelah Guci siap."
+  - Penutup (Kemenangan):
+    "Luar biasa! Kain Karawo pusaka dari Bandar Otanaha kini lengkap. Kamu telah menuntaskan seluruh 20 bab utama Jejak Barter Nusantara!"
+  - Event Setelah Giliran 2 [Kapal Niaga Otanaha Tiba!]:
+    "Saudagar Kapal Sani membuka lapak di tengah bandar! Tukar 1 Kain Polos + 2 Ikan Segar untuk Guci Keramik."
+  - Event Setelah Giliran 3 [Pendopo Empu Ina Dibuka!]:
+    "Empu Ina di sisi kiri siap menerima 1 Kain Polos + 1 Guci Keramik bila Guci sudah tersedia."
+
+Level 21 — Ekspedisi Jalur Rempah
+  - Pembuka (Briefing: briefing/bab_21.mp3):
+    "Dermaga Kayu Tomini yang kamu bangun membuka rute pelayaran khusus! Nakhoda Ekspedisi baru berlabuh pada giliran ke-3 setelah Kain Tenun siap. Hadapi gabungan kapasitas, mudah rusak, dan pedagang pengalih!"
+  - Penutup (Kemenangan):
+    "Piagam Ekspedisi Tomini resmi disematkan! Pelabuhan desamu kini tersohor di jalur niaga Nusantara."
+  - Event Setelah Giliran 2 [Kapal Ekspedisi Tomini Bersandar!]:
+    "Nakhoda Ekspedisi kini membuka lapaknya di sisi kiri setelah Kain Tenun selesai ditenun."
+
+================================================================================

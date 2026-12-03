@@ -1,0 +1,48 @@
+================================================================================
+NASKAH DUBBING — PROLOG PERJALANAN (5 ADEGAN)
+Folder Audio: assets/suara/dubbing/prolog/
+================================================================================
+
+[1] Nama File : 01_narator_fajar.mp3 (atau .ogg / .wav)
+    Pembicara : Narator
+    Latar     : Teluk Tomini · Fajar Pesisir
+    Nada      : Hangat, sinematik, tenang (membuka petualangan fajar)
+    Dialog    :
+    "Fajar menyingsing di pesisir Teluk Tomini. Di dermaga rumah panggung, Raka terbangun setelah bermimpi tentang kapal niaga yang penuh kain sulam dan rempah Nusantara."
+
+--------------------------------------------------------------------------------
+
+[2] Nama File : 02_raka_garam.mp3 (atau .ogg / .wav)
+    Pembicara : Raka
+    Latar     : Dermaga Rumah Panggung · Fajar Menyingsing
+    Nada      : Penuh tekad namun penasaran, suara pemuda bersemangat
+    Dialog    :
+    "Ka'ani, warga desa ingin membangun kembali jalur dagang dari pesisir hingga Otanaha. Aku hanya membawa dua takar garam laut untuk memulai."
+
+--------------------------------------------------------------------------------
+
+[3] Nama File : 03_kaani_nilai.mp3 (atau .ogg / .wav)
+    Pembicara : Ka'ani
+    Latar     : Tepian Pasar Pesisir · Mentari Terbit
+    Nada      : Bijak, ramah, mengayomi seperti pemandu pasar berpengalaman
+    Dialog    :
+    "Jangan khawatir, Raka! Di pasar barter, nilai lahir dari kebutuhan. Dengarkan rumor pasar, periksa stok, jaga kesegaran barang, dan susun urutan tukarmu."
+
+--------------------------------------------------------------------------------
+
+[4] Nama File : 04_raka_kapal.mp3 (atau .ogg / .wav)
+    Pembicara : Raka
+    Latar     : Cakrawala Kapal Niaga · Pagi Cerah
+    Nada      : Antusias menunjuk ke arah dermaga dan kapal yang merapat
+    Dialog    :
+    "Lihat di kejauhan—perahu-perahu sudah mulai merapat! Mari kita telusuri 6 kawasan Nusantara dan wujudkan jaringan dagang kita."
+
+--------------------------------------------------------------------------------
+
+[5] Nama File : 05_narator_langkah.mp3 (atau .ogg / .wav)
+    Pembicara : Narator
+    Latar     : Gerbang Pasar Desa Pesisir · Pagi
+    Nada      : Mengalun mantap sebagai kalimat penutup prolog menuju permainan
+    Dialog    :
+    "Dengan dua takar garam di tas, Raka dan Ka'ani melangkah ke Pasar Desa Pesisir. Petualangan Jejak Barter Nusantara dimulai!"
+================================================================================

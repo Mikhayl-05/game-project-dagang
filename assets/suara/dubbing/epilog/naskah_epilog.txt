@@ -1,0 +1,30 @@
+================================================================================
+NASKAH DUBBING — EPILOG SAUDAGAR (3 ADEGAN)
+Folder Audio: assets/suara/dubbing/epilog/
+================================================================================
+
+[1] Nama File : 01_narator_otanaha.mp3 (atau .ogg / .wav)
+    Pembicara : Narator
+    Latar     : Bukit Benteng Otanaha
+    Nada      : Khidmat, bangga, reflektif di sore keemasan
+    Dialog    :
+    "Dari dermaga Teluk Tomini hingga kota perdagangan dan Benteng Otanaha, dua puluh perjalanan telah mengajarkan arti kelangkaan, waktu, kapasitas, dan biaya peluang."
+
+--------------------------------------------------------------------------------
+
+[2] Nama File : 02_kaani_gelar_karya.mp3 (atau .ogg / .wav)
+    Pembicara : Ka'ani
+    Latar     : Festival Perdagangan Nusantara
+    Nada      : Gembira, bangga melihat perkembangan pasar dan warga
+    Dialog    :
+    "Lihatlah, warga kini piawai membaca perubahan pasokan dan rumor pasar. Bahkan tanpa uang, barang yang tepat di waktu yang tepat membuka jalan bagi semua perajin."
+
+--------------------------------------------------------------------------------
+
+[3] Nama File : 03_raka_nusantara.mp3 (atau .ogg / .wav)
+    Pembicara : Raka
+    Latar     : Dermaga Nusantara
+    Nada      : Optimis, berwibawa sebagai nakhoda niaga yang telah matang
+    Dialog    :
+    "Desa kita terus tumbuh berkat kemakmuran bersama. Catatan barter ini akan menjadi warisan bagi pelabuhan-pelabuhan berikutnya di Nusantara!"
+================================================================================

@@ -1,0 +1,618 @@
+================================================================================
+NASKAH DUBBING — DIALOG SELURUH PEDAGANG PASAR (21 BAB)
+Folder Audio: assets/suara/dubbing/pedagang/bab_<id>/
+Diputar otomatis saat kios pedagang diklik di pasar.
+================================================================================
+
+### BAB / LEVEL 1: Pasar Desa Pesisir (Bab 1 · Desa Pesisir) ###
+Folder: assets/suara/dubbing/pedagang/bab_1/
+
+  (1) Lapak Gerabah — Pedagang Pengalih [ID: l1_trap]
+      - Sapaan Normal   : l1_trap_sapaan.mp3  (Key: pedagang/bab_1/l1_trap_sapaan)
+        Dialog: "Tukar 2 Garam dengan 1 Tembikar kokoh! Yakin Pandai Besi butuh gerabah, bukan besi dan kayu?"
+
+  (2) Pandai Besi — Pandai Besi Desa [ID: blacksmith]
+      - Sapaan Normal   : blacksmith_sapaan.mp3  (Key: pedagang/bab_1/blacksmith_sapaan)
+        Dialog: "Paronku sudah menyala! Serahkan 1 Ikan Segar dan 1 Kayu Bakar—akan kutempa 1 Pedang Besi."
+      - Saat Terkunci   : blacksmith_terkunci.mp3 (Key: pedagang/bab_1/blacksmith_terkunci)
+        Dialog: "Tungku besiku baru menyala pada giliran ke-3 setelah kamu mengambil kayu dari Penebang Kayu!"
+
+  (3) Pengasap Ikan — Pengolah Hasil Laut [ID: l1_smoker]
+      - Sapaan Normal   : l1_smoker_sapaan.mp3  (Key: pedagang/bab_1/l1_smoker_sapaan)
+        Dialog: "Beri 1 Ikan Segar dan 1 Garam, kuberi 2 Ikan Asin! Namun hati-hati, Pandai Besi perlu ikan segar."
+
+  (4) Penebang Kayu — Penebang Kayu Pesisir [ID: woodcutter]
+      - Sapaan Normal   : woodcutter_sapaan.mp3  (Key: pedagang/bab_1/woodcutter_sapaan)
+        Dialog: "Kayu keras kering baru dibelah! Beri 1 Garam dan bawa pulang 1 Kayu Bakar."
+
+  (5) Nelayan — Nelayan Teluk Tomini [ID: fisherman]
+      - Sapaan Normal   : fisherman_sapaan.mp3  (Key: pedagang/bab_1/fisherman_sapaan)
+        Dialog: "Pasang pagi membawa ikan perak! Tukar 1 Garam laut dengan 1 Ikan Segar tangkapan subuh ini."
+
+--------------------------------------------------------------------------------
+
+### BAB / LEVEL 2: Gerabah & Ikan Asin (Bab 1 · Desa Pesisir) ###
+Folder: assets/suara/dubbing/pedagang/bab_2/
+
+  (1) Penggaram Ikan — Pengolah Hasil Laut [ID: salter_2]
+      - Sapaan Normal   : salter_2_sapaan.mp3  (Key: pedagang/bab_2/salter_2_sapaan)
+        Dialog: "Bawakan 1 Ikan Segar dan 1 Garam—akan kuolah menjadi 1 Ikan Asin tahan lama!"
+      - Saat Terkunci   : salter_2_terkunci.mp3 (Key: pedagang/bab_2/salter_2_terkunci)
+        Dialog: "Tungku penggaramanku baru dibuka pada giliran ke-3 setelah kamu membantu Perajin Tembikar!"
+
+  (2) Pengepul Beras — Pedagang Pangan [ID: l2_trap_rice]
+      - Sapaan Normal   : l2_trap_rice_sapaan.mp3  (Key: pedagang/bab_2/l2_trap_rice_sapaan)
+        Dialog: "Serahkan seluruh 2 Kayu Bakarmu untuk 2 Beras! Pikirkan baik-baik—masih adakah kayu untuk Garam?"
+
+  (3) Nelayan Katir — Nelayan Pesisir [ID: fisher_2]
+      - Sapaan Normal   : fisher_2_sapaan.mp3  (Key: pedagang/bab_2/fisher_2_sapaan)
+        Dialog: "Layarku robek! Beri 1 Kain Polos untuk kutambal, kubalas dengan 1 Ikan Segar."
+
+  (4) Pedagang Pecah Belah — Penjual Gerabah [ID: l2_pottery_dealer]
+      - Sapaan Normal   : l2_pottery_dealer_sapaan.mp3  (Key: pedagang/bab_2/l2_pottery_dealer_sapaan)
+        Dialog: "Tukar 1 Garam dan 1 Kain Polos dengan 2 Tembikar sekaligus! Tapi dari mana kamu dapat Ikan Segar?"
+
+  (5) Perajin Tembikar — Pengrajin Gerabah [ID: potter_2]
+      - Sapaan Normal   : potter_2_sapaan.mp3  (Key: pedagang/bab_2/potter_2_sapaan)
+        Dialog: "Tungku tembikarku butuh Kayu Bakar! Tukarkan 1 Kayu Bakar dengan 1 takar Garam cadanganku."
+
+--------------------------------------------------------------------------------
+
+### BAB / LEVEL 3: Stok Terbatas Kampung Nelayan (Bab 1 · Kampung Nelayan) ###
+Folder: assets/suara/dubbing/pedagang/bab_3/
+
+  (1) Pak Daud · Gudang — Pedagang Bekal Laut [ID: salter_3b]
+      - Sapaan Normal   : salter_3b_sapaan.mp3  (Key: pedagang/bab_3/salter_3b_sapaan)
+        Dialog: "Aku punya 1 Ikan Asin cadangan, tapi aku butuh 1 Garam dan 1 Beras untuk ransum melaut."
+
+  (2) Penebang Rawa — Penjual Kayu [ID: trap_3]
+      - Sapaan Normal   : trap_3_sapaan.mp3  (Key: pedagang/bab_3/trap_3_sapaan)
+        Dialog: "Tukar 1 Garam dengan 2 Kayu Bakar! Murah, bukan—atau justru memotong jatah Ikan Asin?"
+
+  (3) Empu Gerabah — Perajin Tembikar [ID: potter_3]
+      - Sapaan Normal   : potter_3_sapaan.mp3  (Key: pedagang/bab_3/potter_3_sapaan)
+        Dialog: "Untuk keluarga bengkelku, aku menukar 1 Tembikar dengan 2 Ikan Asin."
+      - Saat Terkunci   : potter_3_terkunci.mp3 (Key: pedagang/bab_3/potter_3_terkunci)
+        Dialog: "Gerabah masih panas di tungku! Temui Mak Ani lebih dulu dan kembali di giliran ke-3 dengan 2 Ikan Asin."
+
+  (4) Penenun Kampung — Pedagang Sandang [ID: l3_weaver]
+      - Sapaan Normal   : l3_weaver_sapaan.mp3  (Key: pedagang/bab_3/l3_weaver_sapaan)
+        Dialog: "Tukar 1 Berasmu dengan 2 Kain Polos! Tapi pikirkan: tanpa Beras, Pak Daud takkan melepas Ikan Asinnya."
+
+  (5) Mak Ani · Ikan Asin — Pengrajin Ikan Asin [ID: salter_3a]
+      - Sapaan Normal   : salter_3a_sapaan.mp3  (Key: pedagang/bab_3/salter_3a_sapaan)
+        Dialog: "Stokku tinggal 1 ikat Ikan Asin. Tukar dengan 1 Garam!"
+
+--------------------------------------------------------------------------------
+
+### BAB / LEVEL 4: Kemarau di Lembah (Bab 2 · Lembah Pertanian) ###
+Folder: assets/suara/dubbing/pedagang/bab_4/
+
+  (1) Ina · Karawo — Perajin Sulam Karawo [ID: ina]
+      - Sapaan Normal   : ina_sapaan.mp3  (Key: pedagang/bab_4/ina_sapaan)
+        Dialog: "Bawakan 2 Beras dan 1 Kayu Bakar untuk mengantar 1 Kain Karawo istimewa!"
+      - Saat Terkunci   : ina_terkunci.mp3 (Key: pedagang/bab_4/ina_terkunci)
+        Dialog: "Benang sulamku baru siap pada giliran ke-3 setelah panen beras dari Tia ditukarkan!"
+
+  (2) Pemancing Danau — Pedagang Ikan Lembah [ID: l4_trap_fish]
+      - Sapaan Normal   : l4_trap_fish_sapaan.mp3  (Key: pedagang/bab_4/l4_trap_fish_sapaan)
+        Dialog: "1 Kendi Air ditukar 2 Ikan Segar! Tapi kalau air habis, dari mana kamu dapat 2 Beras?"
+
+  (3) Jali · Bekal — Penjual Bekal Lembah [ID: jali]
+      - Sapaan Normal   : jali_sapaan.mp3  (Key: pedagang/bab_4/jali_sapaan)
+        Dialog: "Aku butuh Kain Polos untuk membungkus bekal. Ayo tukar 1 Kain Polos dengan 1 Kayu Bakar."
+
+  (4) Pedagang Gerabah — Penjual Pecah Belah [ID: l4_trap_pot]
+      - Sapaan Normal   : l4_trap_pot_sapaan.mp3  (Key: pedagang/bab_4/l4_trap_pot_sapaan)
+        Dialog: "1 Garam dan 1 Kain Polos kubalas 2 Tembikar! Yakin mau melepaskan Kain Polos milik Jali?"
+
+  (5) Tia · Warga — Warga Lembah Pertanian [ID: tia]
+      - Sapaan Normal   : tia_sapaan.mp3  (Key: pedagang/bab_4/tia_sapaan)
+        Dialog: "Sudah berminggu-minggu hujan tak turun. Jika bawa 1 Kendi Air, aku tukar dengan 2 takar Beras!"
+
+--------------------------------------------------------------------------------
+
+### BAB / LEVEL 5: Panen Raya Beras (Bab 2 · Lembah Pertanian) ###
+Folder: assets/suara/dubbing/pedagang/bab_5/
+
+  (1) Penebang Padi — Pedagang Kayu Lembah [ID: l5_trap_rice_wood]
+      - Sapaan Normal   : l5_trap_rice_wood_sapaan.mp3  (Key: pedagang/bab_5/l5_trap_rice_wood_sapaan)
+        Dialog: "Tukar 2 Beras dengan 2 Kayu Bakar! Tapi kalau sisa Berasmu tinggal 1, cukupkah ke Siti?"
+
+  (2) Bapak Rempah — Petani Cengkih [ID: spice_5]
+      - Sapaan Normal   : spice_5_sapaan.mp3  (Key: pedagang/bab_5/spice_5_sapaan)
+        Dialog: "Beras di desaku sudah penuh. Bawakan 1 Kain Polos dan 1 Garam laut untuk 1 Bubuk Cengkih!"
+      - Saat Terkunci   : spice_5_terkunci.mp3 (Key: pedagang/bab_5/spice_5_terkunci)
+        Dialog: "Kiosku baru buka setelah kamu menenun Kain Polos bersama Siti di sisi kanan!"
+
+  (3) Penjual Gerabah — Perajin Lembah [ID: potter_5]
+      - Sapaan Normal   : potter_5_sapaan.mp3  (Key: pedagang/bab_5/potter_5_sapaan)
+        Dialog: "Mau tukar 2 Beras dengan Tembikar? Cek dulu apakah misi utamamu butuh tembikar!"
+
+  (4) Penukar Sungai — Pemasok Ikan [ID: l5_water_trader]
+      - Sapaan Normal   : l5_water_trader_sapaan.mp3  (Key: pedagang/bab_5/l5_water_trader_sapaan)
+        Dialog: "1 Kendi Air dan 1 Garam kubalas 2 Ikan Segar! Tapi ingat: Bapak Rempah mencari Garam!"
+
+  (5) Siti · Penenun — Penenun Lembah [ID: weaver_5]
+      - Sapaan Normal   : weaver_5_sapaan.mp3  (Key: pedagang/bab_5/weaver_5_sapaan)
+        Dialog: "Semua warga sudah panen padi! Kalau mau tukar ke Kain Polos, aku minta 3 Beras sekaligus."
+
+--------------------------------------------------------------------------------
+
+### BAB / LEVEL 6: Kebun Rempah Lembah (Bab 2 · Kebun Rempah) ###
+Folder: assets/suara/dubbing/pedagang/bab_6/
+
+  (1) Saudagar Pala — Kolektor Rempah Timur [ID: nutmeg_6]
+      - Sapaan Normal   : nutmeg_6_sapaan.mp3  (Key: pedagang/bab_6/nutmeg_6_sapaan)
+        Dialog: "Untuk 1 Pala dari Kepulauan Timur, aku meminta 1 Bubuk Cengkih dan 1 Lada."
+      - Saat Terkunci   : nutmeg_6_terkunci.mp3 (Key: pedagang/bab_6/nutmeg_6_terkunci)
+        Dialog: "Aku baru menuruni bukit pada giliran ke-4 setelah Peramu Cengkih menyiapkan Bubuk Cengkih!"
+
+  (2) Petani Lada II — Kebun Lada Selatan [ID: pep_6b]
+      - Sapaan Normal   : pep_6b_sapaan.mp3  (Key: pedagang/bab_6/pep_6b_sapaan)
+        Dialog: "Tukar 1 Berasmu dengan 1 ikat Lada segar!"
+
+  (3) Pembuat Ikan Kering — Pedagang Bekal [ID: l6_trap_salt]
+      - Sapaan Normal   : l6_trap_salt_sapaan.mp3  (Key: pedagang/bab_6/l6_trap_salt_sapaan)
+        Dialog: "Serahkan 2 Garam sekaligus untuk 2 Ikan Asin! Tapi bagaimana nasib rantai rempahmu?"
+
+  (4) Peramu Cengkih — Pengolah Rempah [ID: clove_6]
+      - Sapaan Normal   : clove_6_sapaan.mp3  (Key: pedagang/bab_6/clove_6_sapaan)
+        Dialog: "Beri aku 1 Lada dan 1 Garam—akan kuserahkan 1 Bubuk Cengkih pilihan."
+
+  (5) Pedagang Kain Kebun — Pedagang Keliling [ID: l6_trap_rice]
+      - Sapaan Normal   : l6_trap_rice_sapaan.mp3  (Key: pedagang/bab_6/l6_trap_rice_sapaan)
+        Dialog: "1 Beras dan 1 Garam untuk 2 Kain Polos! Hati-hati, kebun ini menukar rempah, bukan kain!"
+
+  (6) Petani Lada I — Kebun Lada Utara [ID: pep_6a]
+      - Sapaan Normal   : pep_6a_sapaan.mp3  (Key: pedagang/bab_6/pep_6a_sapaan)
+        Dialog: "Kami butuh pengawet dapur! Tukar 1 Garam dengan 1 ikat Lada."
+
+--------------------------------------------------------------------------------
+
+### BAB / LEVEL 7: Jalur Hasil Hutan (Bab 2 · Hutan Produksi) ###
+Folder: assets/suara/dubbing/pedagang/bab_7/
+
+  (1) Penebang Tebing — Penjual Kayu Mahal [ID: wood_7_slow]
+      - Sapaan Normal   : wood_7_slow_sapaan.mp3  (Key: pedagang/bab_7/wood_7_slow_sapaan)
+        Dialog: "Kayu tebing sulit diambil, perlu 2 Beras sekaligus untuk 1 Kayu Bakar. Berasmu akan habis!"
+
+  (2) Ari · Jalur Rotan — Penganyam Upiya Hemat [ID: ari_7_alt]
+      - Sapaan Normal   : ari_7_alt_sapaan.mp3  (Key: pedagang/bab_7/ari_7_alt_sapaan)
+        Dialog: "Dengan 1 Hasil Hutan dan 1 Kain Polos, aku menganyam 1 Upiya Karanji lebih hemat!"
+      - Saat Terkunci   : ari_7_alt_terkunci.mp3 (Key: pedagang/bab_7/ari_7_alt_terkunci)
+        Dialog: "Aku baru mulai menganyam pada giliran ke-3 setelah kamu membawa Hasil Hutan dari Pencari Rotan!"
+
+  (3) Perajin Batu Hutan — Pedagang Pengalih [ID: l7_trap_pot]
+      - Sapaan Normal   : l7_trap_pot_sapaan.mp3  (Key: pedagang/bab_7/l7_trap_pot_sapaan)
+        Dialog: "Tukar 1 Beras + 1 Garam untuk 2 Tembikar! Tapi siapa yang butuh tembikar di hutan ini?"
+
+  (4) Penenun Hutan — Penenun Pedesaan [ID: cloth_7]
+      - Sapaan Normal   : cloth_7_sapaan.mp3  (Key: pedagang/bab_7/cloth_7_sapaan)
+        Dialog: "Garam jarang sampai ke tepi hutan. Tukar 1 Garam dengan 1 Kain Polos!"
+
+  (5) Pencari Rotan — Pengumpul Hasil Hutan [ID: forest_7]
+      - Sapaan Normal   : forest_7_sapaan.mp3  (Key: pedagang/bab_7/forest_7_sapaan)
+        Dialog: "Rotan dan damar mudah kutemui pagi ini! Tukar 1 Beras dengan 1 ikat Hasil Hutan."
+
+  (6) Ari · Jalur Kayu — Penganyam Jalur Mahal [ID: l7_ari_wood]
+      - Sapaan Normal   : l7_ari_wood_sapaan.mp3  (Key: pedagang/bab_7/l7_ari_wood_sapaan)
+        Dialog: "1 Kayu Bakar + 1 Kain Polos -> 1 Upiya Karanji. Sayang semua Berasmu sudah habis!"
+      - Saat Terkunci   : l7_ari_wood_terkunci.mp3 (Key: pedagang/bab_7/l7_ari_wood_terkunci)
+        Dialog: "Jalur ini baru terbuka pada giliran ke-3 jika kamu memilih Kayu Bakar dari Penebang Tebing."
+
+--------------------------------------------------------------------------------
+
+### BAB / LEVEL 8: Sentra Tenun & Karawo (Bab 3 · Pasar Kerajinan) ###
+Folder: assets/suara/dubbing/pedagang/bab_8/
+
+  (1) Empu Karawo — Maestro Sulam [ID: c8_karawo]
+      - Sapaan Normal   : c8_karawo_sapaan.mp3  (Key: pedagang/bab_8/c8_karawo_sapaan)
+        Dialog: "Bawakan 1 Kain Tenun halus dan 1 Tembikar perendam benang—akan kusulam menjadi 1 Kain Karawo!"
+      - Saat Terkunci   : c8_karawo_terkunci.mp3 (Key: pedagang/bab_8/c8_karawo_terkunci)
+        Dialog: "Aku baru melayani sulam Karawo setelah Kain Tenun selesai ditenun dan memasuki giliran ke-4!"
+
+  (2) Saudagar Rempah — Pengepul Cengkih (Godaan) [ID: c8_trap_spice]
+      - Sapaan Normal   : c8_trap_spice_sapaan.mp3  (Key: pedagang/bab_8/c8_trap_spice_sapaan)
+        Dialog: "Lada dan Air bisa ditukar 2 Bubuk Cengkih harum—tapi tak ada pengrajin di sini yang butuh cengkih!"
+
+  (3) Penenun Ikat — Perajin Kain Tenun [ID: c8_woven]
+      - Sapaan Normal   : c8_woven_sapaan.mp3  (Key: pedagang/bab_8/c8_woven_sapaan)
+        Dialog: "Serahkan 1 Kain Polos dan 1 Hasil Hutan (pewarna & alat tenun) untuk 1 Kain Tenun!"
+
+  (4) Perajin Kendi — Pengrajin Tembikar [ID: c8_pottery]
+      - Sapaan Normal   : c8_pottery_sapaan.mp3  (Key: pedagang/bab_8/c8_pottery_sapaan)
+        Dialog: "Untuk mengaduk tanah liat aku perlu 1 Kendi Air bersih. Imbalannya 1 Tembikar!"
+
+  (5) Penjual Kopiah — Lapak Upiya (Godaan) [ID: c8_trap_cap]
+      - Sapaan Normal   : c8_trap_cap_sapaan.mp3  (Key: pedagang/bab_8/c8_trap_cap_sapaan)
+        Dialog: "1 Hasil Hutan langsung jadi 1 Upiya Karanji! Tapi hati-hati, Penenun butuh Hasil Hutan untuk Kain Tenun."
+
+  (6) Penjual Kapas — Pemasok Kain Polos [ID: c8_cloth]
+      - Sapaan Normal   : c8_cloth_sapaan.mp3  (Key: pedagang/bab_8/c8_cloth_sapaan)
+        Dialog: "Berikan 1 Lada, bawa pulang 1 gulung Kain Polos!"
+
+--------------------------------------------------------------------------------
+
+### BAB / LEVEL 9: Kapal dari Seberang (Bab 3 · Dermaga Kerajinan) ###
+Folder: assets/suara/dubbing/pedagang/bab_9/
+
+  (1) Ari · Penganyam — Penganyam Upiya Karanji [ID: ari]
+      - Sapaan Normal   : ari_sapaan.mp3  (Key: pedagang/bab_9/ari_sapaan)
+        Dialog: "Untuk menganyam dan melapisi Upiya Karanji ini aku butuh 2 gulung Kain Polos."
+      - Saat Terkunci   : ari_terkunci.mp3 (Key: pedagang/bab_9/ari_terkunci)
+        Dialog: "Aku baru menggelar anyaman Upiya setelah kamu membeli Kain dari Bela dan memasuki giliran ke-3."
+
+  (2) Sani · Kapal — Pedagang Kapal Seberang [ID: sani]
+      - Sapaan Normal   : sani_sapaan.mp3  (Key: pedagang/bab_9/sani_sapaan)
+        Dialog: "Baru mendarat dari pelayaran! Mau tukar 1 Kain Polos dengan 1 Guci Keramik halus ini?"
+      - Saat Terkunci   : sani_terkunci.mp3 (Key: pedagang/bab_9/sani_terkunci)
+        Dialog: "Kapalku sedang merapat ke dermaga dan akan buka setelah transaksi pertamamu."
+
+  (3) Pengepul Gerabah — Penjual Tembikar (Jebakan) [ID: l9_trap_pottery]
+      - Sapaan Normal   : l9_trap_pottery_sapaan.mp3  (Key: pedagang/bab_9/l9_trap_pottery_sapaan)
+        Dialog: "1 Garam dan 1 Lada bisa ditukar 2 Tembikar sekaligus! Tapi awas, Lada-mu akan kurang untuk 2 Kain Polos."
+
+  (4) Bela · Penenun — Pedagang Kain Dermaga [ID: bela]
+      - Sapaan Normal   : bela_sapaan.mp3  (Key: pedagang/bab_9/bela_sapaan)
+        Dialog: "Lada Nusantara selalu dicari! Aku punya 2 gulung Kain Polos, masing-masing seharga 1 Lada."
+
+  (5) Nelayan Tambatan — Pemasok Ikan [ID: l9_fisher]
+      - Sapaan Normal   : l9_fisher_sapaan.mp3  (Key: pedagang/bab_9/l9_fisher_sapaan)
+        Dialog: "Kalau mau Ikan Segar dari perahu kecilku, 1 Garam saja—tapi cek dulu apakah ikan berguna untuk misimu!"
+
+--------------------------------------------------------------------------------
+
+### BAB / LEVEL 10: Kapasitas Gudang Pelabuhan (Bab 3 · Gudang Pelabuhan) ###
+Folder: assets/suara/dubbing/pedagang/bab_10/
+
+  (1) Saudagar Keramik — Pedagang Porselen [ID: g10_final]
+      - Sapaan Normal   : g10_final_sapaan.mp3  (Key: pedagang/bab_10/g10_final_sapaan)
+        Dialog: "1 Kain Tenun halus akan kutukar langsung dengan 1 Keramik berglasir!"
+      - Saat Terkunci   : g10_final_terkunci.mp3 (Key: pedagang/bab_10/g10_final_terkunci)
+        Dialog: "Aku baru menambat perahu porselen setelah kamu menukar Kain Tenun di Pengepul dan memasuki giliran ke-4!"
+
+  (2) Pemasok Beras Curah — Pedagang Bundel (Penuh Sesak) [ID: g10_trap_bundle]
+      - Sapaan Normal   : g10_trap_bundle_sapaan.mp3  (Key: pedagang/bab_10/g10_trap_bundle_sapaan)
+        Dialog: "1 Garam kutukar 3 Beras sekaligus! Awas: tas berkapasitas 3 pasti langsung penuh atau meluber!"
+
+  (3) Perajin Gerabah — Pembuat Tembikar [ID: g10_pot]
+      - Sapaan Normal   : g10_pot_sapaan.mp3  (Key: pedagang/bab_10/g10_pot_sapaan)
+        Dialog: "1 Garam cukup untuk 1 Tembikar yang ringkas di tasmu."
+
+  (4) Pengepul Pelabuhan — Penukar Lanjutan [ID: g10_mid]
+      - Sapaan Normal   : g10_mid_sapaan.mp3  (Key: pedagang/bab_10/g10_mid_sapaan)
+        Dialog: "2 Ikan dan 1 Tembikar bisa kurangkai menjadi 1 Kain Tenun ringkas!"
+
+  (5) Pengrajin Kain Dermaga — Penukar Salah Arah [ID: g10_trap_karawo]
+      - Sapaan Normal   : g10_trap_karawo_sapaan.mp3  (Key: pedagang/bab_10/g10_trap_karawo_sapaan)
+        Dialog: "Beri 1 Garam dan 1 Tembikar, kuberi 2 Kain Polos! Tapi ingat, Saudagar Keramik mencari Kain Tenun."
+
+  (6) Nelayan Borongan — Pemasok Ikan Dermaga [ID: g10_pack]
+      - Sapaan Normal   : g10_pack_sapaan.mp3  (Key: pedagang/bab_10/g10_pack_sapaan)
+        Dialog: "Beri 1 Garam, kuberi 2 Ikan Segar sekaligus! Awas, cek ruang tasmu dulu ya!"
+
+--------------------------------------------------------------------------------
+
+### BAB / LEVEL 11: Pedagang Keliling Senja (Bab 4 · Pelabuhan Rempah) ###
+Folder: assets/suara/dubbing/pedagang/bab_11/
+
+  (1) Kapten Mira · Keliling — Pedagang Kapal Keliling [ID: m11_mira]
+      - Sapaan Normal   : m11_mira_sapaan.mp3  (Key: pedagang/bab_11/m11_mira_sapaan)
+        Dialog: "Cepat sebelum pasang surut! Tukar 1 Kain Tenun dengan 1 Guci Keramik!"
+      - Saat Terkunci   : m11_mira_terkunci.mp3 (Key: pedagang/bab_11/m11_mira_terkunci)
+        Dialog: "Kapal kami bersandar pada giliran 2–3 dan hanya berdagang dengan yang sudah membawa Kain Tenun dari Penenun!"
+      - Saat Berangkat  : m11_mira_terkunci.mp3 (Key: pedagang/bab_11/m11_mira_terkunci)
+        Dialog: "Kapten Mira sudah berlayar meninggalkan pelabuhan."
+
+  (2) Penebang Dermaga — Penjual Kayu (Jebakan) [ID: m11_trap_wood]
+      - Sapaan Normal   : m11_trap_wood_sapaan.mp3  (Key: pedagang/bab_11/m11_trap_wood_sapaan)
+        Dialog: "1 Garam untuk 2 Kayu Bakar! Tapi tidak ada pengrajin di pelabuhan ini yang menerima kayu."
+
+  (3) Penenun Pelabuhan — Perajin Kain Tenun [ID: m11_weaver]
+      - Sapaan Normal   : m11_weaver_sapaan.mp3  (Key: pedagang/bab_11/m11_weaver_sapaan)
+        Dialog: "Bawakan 1 Ikan Asin dan 1 Beras—kuserahkan 1 Kain Tenun untukmu."
+
+  (4) Gudang Darat Cadangan — Jalur Cadangan Pelabuhan [ID: m11_backup]
+      - Sapaan Normal   : m11_backup_sapaan.mp3  (Key: pedagang/bab_11/m11_backup_sapaan)
+        Dialog: "Kapal Mira sudah pergi! Guci di gudang darat meminta 1 Kain Tenun + 1 Ikan Asin tambahan."
+      - Saat Terkunci   : m11_backup_terkunci.mp3 (Key: pedagang/bab_11/m11_backup_terkunci)
+        Dialog: "Gudang cadangan darat baru dibuka setelah giliran ke-3 jika Kapten Mira terlanjur berlayar."
+
+  (5) Penukar Rempah — Pengepul Lada (Jebakan) [ID: m11_trap_pep]
+      - Sapaan Normal   : m11_trap_pep_sapaan.mp3  (Key: pedagang/bab_11/m11_trap_pep_sapaan)
+        Dialog: "Tukar 1 Beras dengan 1 Lada! Hati-hati, Beras sangat dibutuhkan Penenun Pelabuhan."
+
+  (6) Penggaram Dermaga — Pemasok Ikan Asin [ID: m11_salter]
+      - Sapaan Normal   : m11_salter_sapaan.mp3  (Key: pedagang/bab_11/m11_salter_sapaan)
+        Dialog: "Beri 1 Garam untuk 1 Ikan Asin siap angkut!"
+
+--------------------------------------------------------------------------------
+
+### BAB / LEVEL 12: Kapal Terlambat di Badai (Bab 4 · Jalur Laut Badai) ###
+Folder: assets/suara/dubbing/pedagang/bab_12/
+
+  (1) Lela · Kain — Pedagang Kain Pesisir [ID: lela]
+      - Sapaan Normal   : lela_sapaan.mp3  (Key: pedagang/bab_12/lela_sapaan)
+        Dialog: "Punya 2 Ikan Segar? Bawa kemari! Aku tukar langsung dengan 1 gulung Kain Polos."
+      - Saat Terkunci   : lela_terkunci.mp3 (Key: pedagang/bab_12/lela_terkunci)
+        Dialog: "Aku baru buka setelah kamu berdagang Ikan Segar dengan Yusuf dan memasuki giliran ke-2."
+
+  (2) Rahim · Kayu — Penjual Kayu (Jalur Boros) [ID: rahim]
+      - Sapaan Normal   : rahim_sapaan.mp3  (Key: pedagang/bab_12/rahim_sapaan)
+        Dialog: "1 Garam kutukar 2 ikat Kayu Bakar—bisa dipakai di Lapak Tenun Darurat, tapi akan menguras cadangan garammu."
+
+  (3) Pengasin Pesisir — Penjual Ikan Asin (Jebakan) [ID: l12_salt_fish]
+      - Sapaan Normal   : l12_salt_fish_sapaan.mp3  (Key: pedagang/bab_12/l12_salt_fish_sapaan)
+        Dialog: "1 Garam hanya cukup untuk 1 Ikan Asin; kurang sepadan dibanding tawaran Yusuf di tengah badai."
+
+  (4) Lapak Tenun Darurat — Pedagang Kain Cadangan [ID: l12_alt_cloth]
+      - Sapaan Normal   : l12_alt_cloth_sapaan.mp3  (Key: pedagang/bab_12/l12_alt_cloth_sapaan)
+        Dialog: "Karena tidak membawa ikan, aku minta 2 Kayu Bakar + 1 Garam tambahan untuk 1 Kain Polos."
+      - Saat Terkunci   : l12_alt_cloth_terkunci.mp3 (Key: pedagang/bab_12/l12_alt_cloth_terkunci)
+        Dialog: "Aku hanya membuka lapak darurat jika kamu membeli Kayu Bakar dari Rahim lebih dulu."
+
+  (5) Yusuf · Nelayan — Nelayan Pesisir Berangin [ID: yusuf]
+      - Sapaan Normal   : yusuf_sapaan.mp3  (Key: pedagang/bab_12/yusuf_sapaan)
+        Dialog: "Badai menunda kapal garam! Biasanya 1 Ikan, hari ini kuberi 2 Ikan Segar untuk 1 Garam."
+
+--------------------------------------------------------------------------------
+
+### BAB / LEVEL 13: Jalur Rempah Antardaerah (Bab 4 · Bandar Rempah) ###
+Folder: assets/suara/dubbing/pedagang/bab_13/
+
+  (1) Penenun Antarbandar — Perajin Tenun Nusantara [ID: m13_weav]
+      - Sapaan Normal   : m13_weav_sapaan.mp3  (Key: pedagang/bab_13/m13_weav_sapaan)
+        Dialog: "Aku butuh 1 Tembikar penyimpanan dan 1 Beras—imbalannya 1 Kain Tenun terbaikku!"
+      - Saat Terkunci   : m13_weav_terkunci.mp3 (Key: pedagang/bab_13/m13_weav_terkunci)
+        Dialog: "Aku baru menukar Kain Tenun setelah giliran ke-2 dan kamu menukar Tembikar dari Kolektor Rempah."
+
+  (2) Calo Keramik — Pedagang Cengkih (Rugi) [ID: l13_trap_clove]
+      - Sapaan Normal   : l13_trap_clove_sapaan.mp3  (Key: pedagang/bab_13/l13_trap_clove_sapaan)
+        Dialog: "Tukar 1 Cengkih langsung dengan 1 Keramik! Tapi awas, tak ada yang mau membeli Keramik di bandar ini."
+
+  (3) Kolektor Rempah — Pengepul Bandar [ID: m13_coll]
+      - Sapaan Normal   : m13_coll_sapaan.mp3  (Key: pedagang/bab_13/m13_coll_sapaan)
+        Dialog: "Gabungkan 1 Cengkih dan 1 Lada, akan kuberi 1 Tembikar kerajinan!"
+
+  (4) Penawar Kain Murah — Pedagang Pala (Jebakan) [ID: l13_trap_nutmeg]
+      - Sapaan Normal   : l13_trap_nutmeg_sapaan.mp3  (Key: pedagang/bab_13/l13_trap_nutmeg_sapaan)
+        Dialog: "1 Pala kubayar 1 Kain Polos saja! Padahal di sisi kanan Saudagar Barat menghargainya jauh lebih tinggi."
+
+  (5) Saudagar Barat — Pedagang Lintas Pulau [ID: m13_west]
+      - Sapaan Normal   : m13_west_sapaan.mp3  (Key: pedagang/bab_13/m13_west_sapaan)
+        Dialog: "Pala sangat langka di pelabuhanku! Untuk 1 Pala, kuberi 1 Lada dan 1 Beras sekaligus."
+
+--------------------------------------------------------------------------------
+
+### BAB / LEVEL 14: Uji Rumor Pasar (Bab 4 · Pasar Rumor) ###
+Folder: assets/suara/dubbing/pedagang/bab_14/
+
+  (1) Empu Sulam — Perajin Karawo Bandar [ID: m14_empu]
+      - Sapaan Normal   : m14_empu_sapaan.mp3  (Key: pedagang/bab_14/m14_empu_sapaan)
+        Dialog: "Aku butuh 1 Kain Tenun dan 1 Hasil Hutan untuk menyulam 1 Kain Karawo!"
+      - Saat Terkunci   : m14_empu_terkunci.mp3 (Key: pedagang/bab_14/m14_empu_terkunci)
+        Dialog: "Aku baru menerima sulam Karawo setelah giliran ke-2 dan Kain Tenun selesai ditukar di Saudagar Tenun."
+
+  (2) Makelar Guci — Penawar Keramik (Palsu) [ID: l14_trap_cer]
+      - Sapaan Normal   : l14_trap_cer_sapaan.mp3  (Key: pedagang/bab_14/l14_trap_cer_sapaan)
+        Dialog: "1 Keramik kubayar 1 Guci + 1 Garam! Hati-hati, rumor tentang Guci di pelabuhan ini belum tentu benar."
+
+  (3) Peramu Pewarna — Pengumpul Hasil Hutan [ID: m14_dye]
+      - Sapaan Normal   : m14_dye_sapaan.mp3  (Key: pedagang/bab_14/m14_dye_sapaan)
+        Dialog: "Beri 1 Lada, akan kuserahkan 1 Hasil Hutan penghasil pewarna alam!"
+
+  (4) Pedagang Beras Asing — Penukar Lada (Jebakan) [ID: l14_trap_pep]
+      - Sapaan Normal   : l14_trap_pep_sapaan.mp3  (Key: pedagang/bab_14/l14_trap_pep_sapaan)
+        Dialog: "1 Lada dapat 2 karung Beras! Tapi apakah Empu Sulam membutuhkan beras?"
+
+  (5) Saudagar Tenun — Pedagang Tenun Pelabuhan [ID: m14_weav]
+      - Sapaan Normal   : m14_weav_sapaan.mp3  (Key: pedagang/bab_14/m14_weav_sapaan)
+        Dialog: "Banyak yang mengira aku punya Karawo—padahal lapakku menukar 1 Keramik menjadi 1 Kain Tenun!"
+
+--------------------------------------------------------------------------------
+
+### BAB / LEVEL 15: Dermaga Panas & Ikan Segar (Bab 5 · Bandar Internasional) ###
+Folder: assets/suara/dubbing/pedagang/bab_15/
+
+  (1) Peramu Rempah — Pengolah Cengkih [ID: spice_maker]
+      - Sapaan Normal   : spice_maker_sapaan.mp3  (Key: pedagang/bab_15/spice_maker_sapaan)
+        Dialog: "Aku butuh 1 Ikan Segar yang belum rusak dan 1 Kayu Bakar untuk asap pengeringan—kuberi 1 Bubuk Cengkih."
+      - Saat Terkunci   : spice_maker_terkunci.mp3 (Key: pedagang/bab_15/spice_maker_terkunci)
+        Dialog: "Tungku pengering baru siap setelah giliran ke-2 dan kamu menukar Kayu Bakar dari Penjual Kayu."
+
+  (2) Nelayan Pesisir — Pemasok Ikan Segar [ID: fisherman_hot]
+      - Sapaan Normal   : fisherman_hot_sapaan.mp3  (Key: pedagang/bab_15/fisherman_hot_sapaan)
+        Dialog: "Cuaca panas sekali! Jika ambil 1 Ikan Segar dariku, pastikan langsung ditukar pada giliran berikutnya ya."
+
+  (3) Pengasin Bandar — Pengawet Ikan (Jebakan) [ID: l15_trap_salter]
+      - Sapaan Normal   : l15_trap_salter_sapaan.mp3  (Key: pedagang/bab_15/l15_trap_salter_sapaan)
+        Dialog: "Takut ikanmu busuk? Ubah jadi Ikan Asin! Tapi ingat, Peramu Rempah hanya mau Ikan Segar."
+
+  (4) Penukar Tembikar — Lapak Gerabah (Jebakan) [ID: l15_trap_pot]
+      - Sapaan Normal   : l15_trap_pot_sapaan.mp3  (Key: pedagang/bab_15/l15_trap_pot_sapaan)
+        Dialog: "1 Kain Polos kuberi 2 Tembikar! Tapi hati-hati, kamu tak akan punya Kain untuk Kayu Bakar."
+
+  (5) Penjual Kayu — Penjual Kayu Tahan Lama [ID: wood_hot]
+      - Sapaan Normal   : wood_hot_sapaan.mp3  (Key: pedagang/bab_15/wood_hot_sapaan)
+        Dialog: "Kayu Bakar tidak akan membusuk terkena panas! Tukar 1 Kain Polosmu dengan 1 Kayu Bakar."
+
+--------------------------------------------------------------------------------
+
+### BAB / LEVEL 16: Seni Tawar-Menawar Bandar (Bab 5 · Bandar Internasional) ###
+Folder: assets/suara/dubbing/pedagang/bab_16/
+
+  (1) Saudagar Porselen — Pedagang Keramik Bandar [ID: m16_cer]
+      - Sapaan Normal   : m16_cer_sapaan.mp3  (Key: pedagang/bab_16/m16_cer_sapaan)
+        Dialog: "Harga normal 1 Keramik adalah 2 Kain Polos dan 1 Beras—atau ajukan negosiasi yang adil!"
+      - Saat Terkunci   : m16_cer_terkunci.mp3 (Key: pedagang/bab_16/m16_cer_terkunci)
+        Dialog: "Galeri porselenku baru buka setelah giliran ke-2 dan setelah kamu membeli kain dari Penenun Bandar."
+
+  (2) Makelar Guci Asing — Penawar Guci (Jebakan) [ID: l16_trap_jar]
+      - Sapaan Normal   : l16_trap_jar_sapaan.mp3  (Key: pedagang/bab_16/l16_trap_jar_sapaan)
+        Dialog: "2 Lada untuk 1 Guci Keramik! Awas: misimu meminta Keramik halus, bukan Guci."
+
+  (3) Penenun Bandar — Pemasok Kain Polos [ID: m16_weav]
+      - Sapaan Normal   : m16_weav_sapaan.mp3  (Key: pedagang/bab_16/m16_weav_sapaan)
+        Dialog: "Bawa 1 Lada untuk 1 Kain Polos! Mau coba menawar bonus kecil?"
+
+  (4) Penukar Garam Pelabuhan — Pemasok Garam (Pengalih) [ID: l16_alt_salt_dealer]
+      - Sapaan Normal   : l16_alt_salt_dealer_sapaan.mp3  (Key: pedagang/bab_16/l16_alt_salt_dealer_sapaan)
+        Dialog: "1 Beras untuk 2 Garam! Tapi kalau Berasmu ditukar di sini, kamu wajib menawar sukses di Saudagar Porselen."
+
+  (5) Nelayan Ekspor — Penjual Ikan Asin (Jebakan) [ID: l16_fisherman]
+      - Sapaan Normal   : l16_fisherman_sapaan.mp3  (Key: pedagang/bab_16/l16_fisherman_sapaan)
+        Dialog: "1 Lada + 1 Beras kuberi 2 Ikan Asin! Hati-hati, itu menghabiskan modal Kain-mu."
+
+--------------------------------------------------------------------------------
+
+### BAB / LEVEL 17: Pasar Hidup: Gelar Karya (Bab 5 · Bandar Internasional) ###
+Folder: assets/suara/dubbing/pedagang/bab_17/
+
+  (1) Amina · Kain — Pedagang Kain Gelar Karya [ID: amina]
+      - Sapaan Normal   : amina_sapaan.mp3  (Key: pedagang/bab_17/amina_sapaan)
+        Dialog: "Bawa 2 Ikan Segar kemari, akan kutukar dengan 1 gulung Kain Polos!"
+      - Saat Terkunci   : amina_terkunci.mp3 (Key: pedagang/bab_17/amina_terkunci)
+        Dialog: "Aku baru menukar Kain setelah kapal garam tiba dan kamu membawa ikan dari Ilham."
+
+  (2) Penebang Gelar Karya — Penjual Kayu (Jebakan) [ID: l17_trap_wood]
+      - Sapaan Normal   : l17_trap_wood_sapaan.mp3  (Key: pedagang/bab_17/l17_trap_wood_sapaan)
+        Dialog: "1 Garam dapat 2 Kayu Bakar! Tapi kalau garammu terpakai di sini, kamu tak akan cukup untuk 2 Kain."
+
+  (3) Suri · Panitia — Pengelola Gelar Karya [ID: suri]
+      - Sapaan Normal   : suri_sapaan.mp3  (Key: pedagang/bab_17/suri_sapaan)
+        Dialog: "Kapal sudah tiba! Tukarkan 1 Garam tersisa dengan Kain Polos cadanganku."
+      - Saat Terkunci   : suri_terkunci.mp3 (Key: pedagang/bab_17/suri_terkunci)
+        Dialog: "Tunggu kapal tiba setelah giliran ke-1; aku akan membuka kain cadangan untuk 1 Garam!"
+
+  (4) Perajin Festival — Penjual Tembikar (Pengalih) [ID: l17_potter]
+      - Sapaan Normal   : l17_potter_sapaan.mp3  (Key: pedagang/bab_17/l17_potter_sapaan)
+        Dialog: "1 Garam + 1 Beras untuk 2 Tembikar! Jangan tertipu jumlahnya jika tak bisa jadi Kain."
+
+  (5) Ilham · Nelayan — Nelayan Pasar Hidup [ID: ilham]
+      - Sapaan Normal   : ilham_sapaan.mp3  (Key: pedagang/bab_17/ilham_sapaan)
+        Dialog: "Kapal belum datang! Kalau tukar 1 Garam sekarang, aku beri 2 Ikan Segar."
+      - Setelah Event   : ilham_event.mp3 (Key: pedagang/bab_17/ilham_event · Kapal Pembawa Garam Berlabuh!)
+        Dialog: "Kapal sudah berlabuh! Garam kembali melimpah, jadi sekarang 1 Garam hanya kutukar 1 Ikan Segar."
+
+--------------------------------------------------------------------------------
+
+### BAB / LEVEL 18: Pusat Perdagangan 5 Langkah (Bab 6 · Kota Perdagangan) ###
+Folder: assets/suara/dubbing/pedagang/bab_18/
+
+  (1) Empu Kota — Maestro Karawo [ID: c18_karawo]
+      - Sapaan Normal   : c18_karawo_sapaan.mp3  (Key: pedagang/bab_18/c18_karawo_sapaan)
+        Dialog: "Bawakan 1 Kain Tenun dan 1 Pala aromatik untuk 1 Kain Karawo mahakarya!"
+      - Saat Terkunci   : c18_karawo_terkunci.mp3 (Key: pedagang/bab_18/c18_karawo_terkunci)
+        Dialog: "Aku baru membuka pesanan Karawo di giliran ke-5 setelah Kain Tenun dan Pala lengkap kamu peroleh!"
+
+  (2) Saudagar Maluku — Pedagang Pala [ID: c18_nutmeg]
+      - Sapaan Normal   : c18_nutmeg_sapaan.mp3  (Key: pedagang/bab_18/c18_nutmeg_sapaan)
+        Dialog: "Bekal kapalku butuh 1 Ikan Asin dan 1 Kayu Bakar. Imbalannya 1 Pala!"
+      - Saat Terkunci   : c18_nutmeg_terkunci.mp3 (Key: pedagang/bab_18/c18_nutmeg_terkunci)
+        Dialog: "Kapalku baru tiba setelah giliran ke-2. Siapkan 1 Ikan Asin dan 1 Kayu Bakar!"
+
+  (3) Saudagar Porselen — Penawar Keramik (Jebakan) [ID: c18_trap_cer]
+      - Sapaan Normal   : c18_trap_cer_sapaan.mp3  (Key: pedagang/bab_18/c18_trap_cer_sapaan)
+        Dialog: "2 Garam untuk 1 Keramik mewah! Tapi hati-hati, tak ada satu pun pengrajin Karawo yang mencari keramik di sini."
+
+  (4) Penebang Kota — Pemasok Kayu & Rotan [ID: c18_wood]
+      - Sapaan Normal   : c18_wood_sapaan.mp3  (Key: pedagang/bab_18/c18_wood_sapaan)
+        Dialog: "1 Garam sangat berharga! Kuberi 1 Kayu Bakar dan 1 Hasil Hutan sekaligus."
+
+  (5) Penenun Agung — Perajin Tenun Kota [ID: c18_woven]
+      - Sapaan Normal   : c18_woven_sapaan.mp3  (Key: pedagang/bab_18/c18_woven_sapaan)
+        Dialog: "Gabungkan 1 Beras ransum dan 1 Hasil Hutan menjadi 1 Kain Tenun!"
+
+  (6) Penggaram Kota — Pedagang Garam & Ikan [ID: c18_salter]
+      - Sapaan Normal   : c18_salter_sapaan.mp3  (Key: pedagang/bab_18/c18_salter_sapaan)
+        Dialog: "Tukar 1 Garam dengan 1 Ikan Asin awetan!"
+
+--------------------------------------------------------------------------------
+
+### BAB / LEVEL 19: Kapasitas, Waktu & Konsekuensi (Bab 6 · Persimpangan Kota) ###
+Folder: assets/suara/dubbing/pedagang/bab_19/
+
+  (1) Saudagar Porselen — Pedagang Keramik Kota [ID: c19_cer]
+      - Sapaan Normal   : c19_cer_sapaan.mp3  (Key: pedagang/bab_19/c19_cer_sapaan)
+        Dialog: "Bawakan 2 Ikan Segar yang belum rusak dan 1 Tembikar untuk ditukar 1 Keramik!"
+      - Saat Terkunci   : c19_cer_terkunci.mp3 (Key: pedagang/bab_19/c19_cer_terkunci)
+        Dialog: "Aku baru buka setelah giliran ke-2 dan kamu menyiapkan 1 Tembikar dari Perajin Gerabah."
+
+  (2) Pemasok Kain Borongan — Pedagang Kain (Pengalih) [ID: c19_trap_cloth]
+      - Sapaan Normal   : c19_trap_cloth_sapaan.mp3  (Key: pedagang/bab_19/c19_trap_cloth_sapaan)
+        Dialog: "1 Garam dan 1 Beras kubayar 2 Kain Polos! Tapi awas, tak ada waktu untuk menukarnya jadi keramik."
+
+  (3) Nelayan Dermaga — Pemasok Ikan Segar [ID: c19_fish]
+      - Sapaan Normal   : c19_fish_sapaan.mp3  (Key: pedagang/bab_19/c19_fish_sapaan)
+        Dialog: "1 Garam kutukar 2 Ikan Segar! Tapi ingat panas siang ini—tukar segera di giliran berikutnya!"
+
+  (4) Penebang Bundel — Penjual Kayu (Penuh Sesak) [ID: c19_trap_wood]
+      - Sapaan Normal   : c19_trap_wood_sapaan.mp3  (Key: pedagang/bab_19/c19_trap_wood_sapaan)
+        Dialog: "1 Beras untuk 3 Kayu Bakar sekaligus! Akan langsung memakan ruang tas dan menghentikan langkahmu."
+
+  (5) Perajin Gerabah — Pembuat Tembikar [ID: c19_pot]
+      - Sapaan Normal   : c19_pot_sapaan.mp3  (Key: pedagang/bab_19/c19_pot_sapaan)
+        Dialog: "Tembikar tahan panas! Beri 1 Garam dan 1 Beras untuk 1 Tembikar."
+
+--------------------------------------------------------------------------------
+
+### BAB / LEVEL 20: Bandar Dagang Otanaha (Bab 6 · Festival Benteng Otanaha) ###
+Folder: assets/suara/dubbing/pedagang/bab_20/
+
+  (1) Ina · Otanaha — Empu Karawo Otanaha [ID: ina_otanaha]
+      - Sapaan Normal   : ina_otanaha_sapaan.mp3  (Key: pedagang/bab_20/ina_otanaha_sapaan)
+        Dialog: "Aku butuh 1 Kain Polos untuk disulam dan 1 Guci Keramik penyimpan pewarna. Imbalannya 1 Kain Karawo!"
+      - Saat Terkunci   : ina_otanaha_terkunci.mp3 (Key: pedagang/bab_20/ina_otanaha_terkunci)
+        Dialog: "Aku baru menyulam di pendopo setelah giliran ke-3 dan setelah kamu membawa Guci dari Kapal Sani."
+
+  (2) Rahim · Kayu — Penjual Kayu Bukit (Jebakan) [ID: rahim_otanaha]
+      - Sapaan Normal   : rahim_otanaha_sapaan.mp3  (Key: pedagang/bab_20/rahim_otanaha_sapaan)
+        Dialog: "Kayu Bakar berkualitas tinggi, 2 ikat untuk 1 Lada! Tapi cek dulu apakah misimu butuh kayu."
+
+  (3) Sani · Kapal — Saudagar Kapal Niaga [ID: sani_otanaha]
+      - Sapaan Normal   : sani_otanaha_sapaan.mp3  (Key: pedagang/bab_20/sani_otanaha_sapaan)
+        Dialog: "Tepat waktu! Tukar 1 Kain Polos dan 2 Ikan Segar ini dengan 1 Guci Keramik pilihan."
+      - Saat Terkunci   : sani_otanaha_terkunci.mp3 (Key: pedagang/bab_20/sani_otanaha_terkunci)
+        Dialog: "Kapalku baru akan tiba setelah transaksi ke-2. Siapkan 1 Kain Polos dan 2 Ikan Segar!"
+
+  (4) Saudagar Cengkih Bukit — Pengepul Rempah (Jebakan) [ID: l20_trap_clove]
+      - Sapaan Normal   : l20_trap_clove_sapaan.mp3  (Key: pedagang/bab_20/l20_trap_clove_sapaan)
+        Dialog: "1 Lada dan 1 Garam untuk 1 Cengkih pilihan! Namun Cengkih tidak dipakai dalam sulaman Karawo Otanaha."
+
+  (5) Bela · Kain — Penenun Kaki Bukit [ID: bela_otanaha]
+      - Sapaan Normal   : bela_otanaha_sapaan.mp3  (Key: pedagang/bab_20/bela_otanaha_sapaan)
+        Dialog: "Lada selalu berharga di bandar ini. Aku punya 2 gulung Kain Polos—masing-masing untuk 1 Lada."
+
+  (6) Yusuf · Danau — Nelayan Tepi Danau [ID: yusuf_otanaha]
+      - Sapaan Normal   : yusuf_otanaha_sapaan.mp3  (Key: pedagang/bab_20/yusuf_otanaha_sapaan)
+        Dialog: "Garam sulit sampai ke perbukitan! Untuk 1 Garam, kuberi 2 Ikan Segar sekaligus."
+
+--------------------------------------------------------------------------------
+
+### BAB / LEVEL 21: Ekspedisi Jalur Rempah (Bab Bonus · Pelabuhan Tomini) ###
+Folder: assets/suara/dubbing/pedagang/bab_21/
+
+  (1) Nakhoda Ekspedisi — Kapal Niaga Tomini [ID: b21_ship]
+      - Sapaan Normal   : b21_ship_sapaan.mp3  (Key: pedagang/bab_21/b21_ship_sapaan)
+        Dialog: "Beri kami 1 Kain Tenun dan 1 Ikan Segar untuk bekal kru—bawalah 1 Guci Keramik ini!"
+      - Saat Terkunci   : b21_ship_terkunci.mp3 (Key: pedagang/bab_21/b21_ship_terkunci)
+        Dialog: "Kapal ekspedisi baru bersandar setelah giliran ke-2 dan setelah Kain Tenun dari Penenun siap!"
+
+  (2) Pengepul Cengkih Tomini — Pedagang Rempah (Jebakan) [ID: b21_trap_spice]
+      - Sapaan Normal   : b21_trap_spice_sapaan.mp3  (Key: pedagang/bab_21/b21_trap_spice_sapaan)
+        Dialog: "1 Pala kuberi 2 Bubuk Cengkih! Tapi ingat, Penenun Dermaga membutuhkan Pala untuk Kain Tenun."
+
+  (3) Nelayan Dermaga — Pemasok Ikan Segar [ID: b21_fish]
+      - Sapaan Normal   : b21_fish_sapaan.mp3  (Key: pedagang/bab_21/b21_fish_sapaan)
+        Dialog: "Ikan segar baru naik jaring! Tukar dengan 1 Garam—tapi segera serahkan pada giliran berikutnya!"
+
+  (4) Pembuat Tembikar Dermaga — Penukar Beras (Jebakan) [ID: b21_trap_pot]
+      - Sapaan Normal   : b21_trap_pot_sapaan.mp3  (Key: pedagang/bab_21/b21_trap_pot_sapaan)
+        Dialog: "1 Beras + 1 Garam kuberi 1 Tembikar! Jangan habiskan bekal kru yang dibutuhkan Penenun & Nelayan."
+
+  (5) Penenun Dermaga — Perajin Tenun Ekspor [ID: b21_weav]
+      - Sapaan Normal   : b21_weav_sapaan.mp3  (Key: pedagang/bab_21/b21_weav_sapaan)
+        Dialog: "Tukar 1 Pala dan 1 Berasmu dengan 1 Kain Tenun kualitas pelayaran!"
+
+--------------------------------------------------------------------------------
