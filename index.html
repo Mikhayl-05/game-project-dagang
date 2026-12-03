@@ -67,10 +67,53 @@
       --font-ui: "Trebuchet MS", "Segoe UI", Tahoma, sans-serif;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    input, textarea, select, [contenteditable="true"] {
+      -webkit-user-select: text;
+      user-select: text;
+      -webkit-touch-callout: default;
+      accent-color: var(--gold-dark);
+    }
+
+    ::selection {
+      background: transparent;
+      color: inherit;
+    }
+
+    ::-moz-selection {
+      background: transparent;
+      color: inherit;
+    }
+
+    input::selection,
+    textarea::selection {
+      background: var(--gold-bright);
+      color: var(--ink);
+    }
+
+    input::-moz-selection,
+    textarea::-moz-selection {
+      background: var(--gold-bright);
+      color: var(--ink);
+    }
+
+    img, canvas {
+      -webkit-user-drag: none;
+      user-drag: none;
+    }
 
     html {
       scroll-behavior: smooth;
+      accent-color: var(--gold-dark);
     }
 
     html, body {
@@ -143,6 +186,7 @@
     @media (prefers-reduced-motion: reduce) {
       html, .modal-body { scroll-behavior: auto; }
       .modal-backdrop, .modal-box { animation: none; }
+      .rumor-text[data-marquee="true"] { animation: none !important; transform: none !important; }
     }
 
     canvas {
@@ -166,8 +210,15 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    :focus:not(:focus-visible) {
+      outline: none;
+    }
+
     button:focus-visible,
     input:focus-visible,
+    textarea:focus-visible,
+    select:focus-visible,
+    a:focus-visible,
     [tabindex]:focus-visible {
       outline: 3px solid var(--gold-bright);
       outline-offset: 2px;
@@ -753,9 +804,26 @@
       color: var(--ink);
     }
 
-    .rumor-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .rumor-left { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; }
     .rumor-tag { font-family: var(--font-display); font-weight: 700; font-size: 11px; color: var(--wood-dark); text-transform: uppercase; flex-shrink: 0; }
+    .rumor-marquee-clip { flex: 1; min-width: 0; overflow: hidden; display: flex; align-items: center; }
     .rumor-text { font-weight: 600; color: var(--ink); }
+    .rumor-text[data-marquee="true"] {
+      display: inline-block;
+      width: max-content;
+      white-space: nowrap;
+      will-change: transform;
+      animation: rumorTicker var(--marquee-duration, 9s) linear infinite;
+    }
+    .market-rumor-bar:hover .rumor-text[data-marquee="true"],
+    .market-rumor-bar:focus-within .rumor-text[data-marquee="true"] {
+      animation-play-state: paused;
+    }
+    @keyframes rumorTicker {
+      0%, 14% { transform: translateX(0); }
+      68%, 84% { transform: translateX(var(--marquee-shift, 0px)); }
+      100% { transform: translateX(0); }
+    }
     .rumor-next-btn { font-size: 11px; font-weight: 700; padding: 3px 8px; border: 2px solid var(--ink); background-color: var(--parchment); flex-shrink: 0; }
     .rumor-next-btn:hover { background-color: #fff8e6; }
 
@@ -1078,6 +1146,147 @@
     .settings-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; background-color: var(--sand-bg); border: 2px solid var(--wood-dark); }
     .settings-label-title { font-weight: 700; font-size: 14px; }
     .settings-label-sub { font-size: 12px; color: var(--ink-soft); }
+
+    /* Custom 16-bit Nusantara wood-and-gold audio volume slider */
+    .pixel-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 170px;
+      height: 26px;
+      background: transparent;
+      cursor: pointer;
+      margin: 0;
+      flex-shrink: 0;
+    }
+    .pixel-range::-webkit-slider-runnable-track {
+      height: 12px;
+      background: linear-gradient(90deg, var(--gold-bright) 0%, var(--gold-mid) var(--vol-pct, 65%), var(--wood-dark) var(--vol-pct, 65%), #26180f 100%);
+      border: 2px solid var(--ink);
+      box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.35), 0 1px 0 rgba(255, 255, 255, 0.25);
+      border-radius: 2px;
+    }
+    .pixel-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 22px;
+      margin-top: -7px;
+      background: linear-gradient(180deg, #fff5cf 0%, var(--gold-bright) 42%, var(--gold-dark) 100%);
+      border: 3px solid var(--ink);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 2px 0 rgba(20, 12, 6, 0.55);
+      border-radius: 2px;
+      transition: transform 90ms ease;
+    }
+    .pixel-range:hover::-webkit-slider-thumb {
+      transform: scale(1.06);
+    }
+    .pixel-range::-moz-range-track {
+      height: 12px;
+      background: #26180f;
+      border: 2px solid var(--ink);
+      box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.35);
+      border-radius: 2px;
+    }
+    .pixel-range::-moz-range-progress {
+      height: 10px;
+      background: linear-gradient(90deg, var(--gold-bright), var(--gold-mid));
+      border-radius: 1px;
+    }
+    .pixel-range::-moz-range-thumb {
+      width: 16px;
+      height: 20px;
+      background: linear-gradient(180deg, #fff5cf 0%, var(--gold-bright) 42%, var(--gold-dark) 100%);
+      border: 3px solid var(--ink);
+      box-shadow: 0 2px 0 rgba(20, 12, 6, 0.55);
+      border-radius: 2px;
+    }
+
+    /* Secret Developer Tribute Modal */
+    .dev-tribute-banner {
+      padding: 10px 12px;
+      background: linear-gradient(135deg, #fff4d1 0%, var(--sand-bg) 100%);
+      border: 2px solid var(--wood-dark);
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+    .dev-credits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+    .dev-card {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 11px;
+      background-color: var(--sand-bg);
+      border: 2px solid var(--ink);
+      box-shadow: inset 0 -3px 0 0 var(--parchment-deep);
+    }
+    .dev-card-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .dev-photo-frame {
+      width: 58px;
+      height: 58px;
+      flex-shrink: 0;
+      border: 3px solid var(--ink);
+      background-color: var(--wood-dark);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 0 0 2px var(--gold-mid);
+    }
+    .dev-photo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .dev-photo-fallback {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 17px;
+      color: var(--gold-bright);
+      letter-spacing: 0.05em;
+    }
+    .dev-card-name {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 14px;
+      color: var(--ink);
+    }
+    .dev-card-role {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--wood-mid);
+    }
+    .dev-quote {
+      font-size: 12.5px;
+      line-height: 1.48;
+      color: var(--ink-soft);
+      padding: 8px 10px;
+      background-color: #fff9ea;
+      border-left: 3px solid var(--gold-dark);
+    }
+    .dev-thanks-box {
+      padding: 10px 12px;
+      background-color: var(--emerald-soft);
+      border: 2px solid var(--emerald-ink);
+      color: var(--emerald-ink);
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+    .dev-thanks-list {
+      margin: 5px 0 0 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
 
     .preview-after-list { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px; background-color: var(--sand-bg); border: 2px solid var(--wood-dark); }
     .preview-item-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; background-color: #fff9ea; border: 2px solid var(--ink); font-size: 13px; font-weight: 700; }
@@ -1561,8 +1770,21 @@
       .title-screen { min-height: 100dvh; }
       .title-plaque { padding: 18px 14px; }
       .title-actions .pixel-btn { width: 100%; min-height: 46px; }
-      .map-body { padding: 10px; padding-bottom: calc(18px + env(safe-area-inset-bottom)); }
-      .map-grid { grid-template-columns: 1fr; }
+      .map-body { padding: 8px; gap: 8px; padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
+      .map-hero { padding: 10px 12px; }
+      .map-hero h2 { font-size: 16px !important; }
+      .map-hero p { font-size: 11.5px !important; }
+      .chapter-tabs .pixel-btn { min-height: 32px; padding: 4px 9px; font-size: 11px; }
+      .map-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .map-thumb-wrap { aspect-ratio: 16 / 5; }
+      .map-card-body { padding: 8px; gap: 4px; }
+      .map-card-meta { font-size: 9.5px; line-height: 1.25; }
+      .map-card-title { font-size: 13px; line-height: 1.2; }
+      .map-card-status { font-size: 10.5px; line-height: 1.3; }
+      .map-card-footer { padding-top: 6px; gap: 5px; flex-wrap: wrap; }
+      .map-card-stars { gap: 2px; }
+      .map-card-stars canvas { width: 15px !important; height: 15px !important; }
+      .map-card-footer .pixel-btn { min-height: 34px; padding: 4px 8px; font-size: 11px; width: 100%; }
 
       /* Game Shell Android Bottom Tab Architecture */
       .game-shell {
@@ -1575,6 +1797,7 @@
       .market-condition-bar { padding: 7px 10px; font-size: 12px; }
       .market-rumor-bar { flex-wrap: wrap; padding: 7px 10px; font-size: 11.5px; gap: 6px; }
       .rumor-left { flex-wrap: wrap; flex: 1 1 100%; gap: 5px; }
+      .rumor-marquee-clip { flex: 1 1 100%; }
       .rumor-text { flex: 1 1 100%; line-height: 1.4; }
       .rumor-next-btn { min-height: 34px; padding: 4px 10px; margin-left: auto; }
       .market-canvas-wrap { min-height: 175px; aspect-ratio: 16 / 8; }
@@ -1747,6 +1970,8 @@
 
       /* Splash & Title zero-scroll */
       .splash-screen {
+        flex: 1 0 100%;
+        width: 100%;
         height: 100%;
         min-height: 0;
         padding: 8px 14px;
@@ -1847,15 +2072,24 @@
       .map-body {
         flex: 1;
         min-height: 0;
-        padding: 8px 12px;
-        gap: 8px;
+        padding: 6px 10px;
+        gap: 6px;
         overflow-y: auto;
       }
-      .map-hero { padding: 8px 12px; }
-      .map-hero h2 { font-size: 15px !important; }
-      .map-hero p { font-size: 11.5px !important; }
-      .map-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-      .chapter-tabs .pixel-btn { min-height: 30px; padding: 3px 8px; font-size: 11px; }
+      .map-hero { padding: 6px 10px; }
+      .map-hero h2 { font-size: 14px !important; }
+      .map-hero p { font-size: 10.5px !important; }
+      .map-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+      .map-thumb-wrap { aspect-ratio: 3 / 1; }
+      .map-card-body { padding: 7px 8px; gap: 3px; }
+      .map-card-meta { font-size: 9.5px; line-height: 1.2; }
+      .map-card-title { font-size: 12.5px; line-height: 1.2; }
+      .map-card-status { font-size: 10px; line-height: 1.25; }
+      .map-card-footer { padding-top: 5px; gap: 4px; }
+      .map-card-stars { gap: 2px; }
+      .map-card-stars canvas { width: 14px !important; height: 14px !important; }
+      .map-card-footer .pixel-btn { min-height: 28px; padding: 3px 8px; font-size: 10.5px; }
+      .chapter-tabs .pixel-btn { min-height: 28px; padding: 3px 8px; font-size: 10.5px; }
 
       /* Compact Single-Row Top HUD */
       .top-hud {
@@ -1909,7 +2143,7 @@
       }
 
       /* 2-Column Balanced Gameplay Grid */
-      .game-shell {
+      .game-shell.active {
         height: 100%;
         min-height: 0;
         padding-bottom: 0 !important;
@@ -1973,12 +2207,18 @@
       }
       .rumor-left canvas { width: 16px !important; height: 16px !important; }
       .rumor-tag { display: none; }
-      .rumor-text {
+      .rumor-marquee-clip {
         flex: 1;
         min-width: 0;
-        white-space: nowrap;
         overflow: hidden;
-        text-overflow: ellipsis;
+        display: flex;
+        align-items: center;
+      }
+      .rumor-text {
+        flex: none;
+        min-width: 0;
+        white-space: nowrap;
+        overflow: visible;
       }
       .rumor-next-btn {
         min-height: 22px;
@@ -2334,7 +2574,9 @@
                   <canvas data-sprite="scroll" data-scale="1.5" width="24" height="24" aria-hidden="true"></canvas>
                   <span class="rumor-tag">Rumor:</span>
                   <span id="rumor-reliability" class="rumor-reliability verified">Terkonfirmasi</span>
-                  <span id="rumor-text" class="rumor-text"></span>
+                  <div id="rumor-marquee-clip" class="rumor-marquee-clip">
+                    <span id="rumor-text" class="rumor-text"></span>
+                  </div>
                 </div>
                 <button id="btn-next-rumor" class="rumor-next-btn" type="button">Rumor Lain</button>
               </div>
@@ -2638,7 +2880,7 @@
             <div class="settings-label-title">Volume Audio (<span id="settings-volume-val" class="tabular">65%</span>)</div>
             <div class="settings-label-sub">Atur kenyaringan seluruh audio permainan</div>
           </div>
-          <input id="settings-volume" type="range" min="0" max="100" value="65" style="width: 130px;" aria-label="Volume Audio" />
+          <input id="settings-volume" class="pixel-range" type="range" min="0" max="100" value="65" aria-label="Volume Audio" />
         </div>
         <div class="settings-row">
           <div>
@@ -3028,6 +3270,24 @@
         <div id="feature-unlock-targets" class="score-breakdown-box"></div>
         <div class="modal-footer-actions" style="justify-content: center;">
           <button id="btn-feature-unlock-ok" class="pixel-btn pixel-btn-gold" type="button">Siap, Mengerti!</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL RAHASIA PENGEMBANG (EASTER EGG) -->
+  <div id="modal-dev-credits" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="dev-credits-title">
+    <div class="modal-box" style="max-width: 620px;">
+      <div class="modal-head">
+        <h2 id="dev-credits-title" class="modal-title">Ruang Rahasia Pengembang</h2>
+        <button class="modal-close" type="button" data-close-modal="modal-dev-credits" aria-label="Tutup">X</button>
+      </div>
+      <div class="modal-body">
+        <div id="dev-credits-banner" class="dev-tribute-banner"></div>
+        <div id="dev-credits-grid" class="dev-credits-grid"></div>
+        <div id="dev-credits-thanks" class="dev-thanks-box"></div>
+        <div class="modal-footer-actions">
+          <button class="pixel-btn pixel-btn-gold" type="button" data-close-modal="modal-dev-credits">Tutup Catatan</button>
         </div>
       </div>
     </div>
@@ -5042,6 +5302,37 @@
         }
       ];
 
+      /* =====================================================================
+         EASTER EGG PENGEMBANG — Ubah foto (URL), nama, peran, & pesan di sini!
+         Cukup isi properti photoUrl dengan tautan gambar (https://... atau assets/...)
+         ===================================================================== */
+      var DEVELOPER_TRIBUTE = {
+        bannerTitle: "Catatan Rahasia Dibalik Layar",
+        bannerText: "Terima kasih sudah menemukan ruang rahasia ini! Gim Ancient Merchant: Jejak Barter Nusantara diracik dengan sepenuh hati untuk mengenalkan konsep ekonomi barter, kelangkaan, dan biaya peluang melalui kearifan lokal Nusantara.",
+        members: [
+          {
+            name: "Mikhayl & Tim Kreator",
+            role: "Penggagas & Pengembang Utama",
+            initials: "MK",
+            photoUrl: "",
+            message: "Semoga perjalanan niaga Raka dari Teluk Tomini hingga Benteng Otanaha menginspirasi kamu untuk selalu cermat menimbang setiap pilihan dan biaya peluang!"
+          },
+          {
+            name: "Kolaborator Audio & Kisah",
+            role: "Pengisi Suara, Musik & Riset Budaya",
+            initials: "NB",
+            photoUrl: "",
+            message: "Setiap dialog pedagang, irama pasar 16-bit, dan nama komoditas Nusantara dirangkai agar belajar ekonomi terasa hangat dan dekat dengan kehidupan kita."
+          }
+        ],
+        thanksTitle: "Ucapan Terima Kasih Spesial",
+        thanksList: [
+          "Untuk semua pemain, pelajar, guru, dan orang tua yang telah mencoba dan membagikan gim ini.",
+          "Untuk keluarga dan sahabat yang terus memberi masukan, semangat, serta pengujian di berbagai perangkat.",
+          "Untuk seluruh pihak yang menjaga warisan sejarah maritim & niaga tradisional Nusantara."
+        ]
+      };
+
       global.AMData = {
         ITEMS: ITEMS,
         WEATHER_TYPES: WEATHER_TYPES,
@@ -5053,6 +5344,7 @@
         ACHIEVEMENTS: ACHIEVEMENTS,
         LEARNING_QUESTIONS: LEARNING_QUESTIONS,
         FEATURE_UNLOCKS: FEATURE_UNLOCKS,
+        DEVELOPER_TRIBUTE: DEVELOPER_TRIBUTE,
         I18N: I18N,
         LEVELS: LEVELS
       };
@@ -5079,6 +5371,7 @@
         var currentRegion = "coastal";
         var audioUnlocked = false;
         var isPaused = false;
+        var lastSfxAt = 0;
 
         var ASSET_BASE = "assets";
         var STATIC_AUDIO_MANIFEST = {
@@ -5979,6 +6272,7 @@
 
         function playSfx(key, synthFn) {
           if (!enabled) return;
+          lastSfxAt = Date.now();
           var customUrl = key && STATIC_AUDIO_MANIFEST.sfx && STATIC_AUDIO_MANIFEST.sfx[key];
           if (customUrl) {
             try {
@@ -6232,6 +6526,12 @@
           playVoiceBlip: playVoiceBlip,
           playSelect: playClickWood,
           playClickWood: playClickWood,
+          playFallbackClick: function () {
+            if (!enabled) return;
+            if (Date.now() - lastSfxAt > 65) {
+              playClickWood();
+            }
+          },
           playPaperOpen: playPaperOpen,
           playPaperClose: playPaperClose,
           playPageFlip: playPageFlip,
@@ -6790,10 +7090,23 @@
           return getMerchantAvailability(merchant, turnsUsed, tradedMerchantIds).status === "open";
         }
 
+        function getVisibleMerchants(merchants, turnsUsed, tradedMerchantIds) {
+          var list = Array.isArray(merchants) ? merchants : [];
+          var visible = [];
+          for (var i = 0; i < list.length; i++) {
+            var m = list[i];
+            if (m && m.stock > 0 && isMerchantOpen(m, turnsUsed, tradedMerchantIds)) {
+              visible.push(m);
+            }
+          }
+          return visible;
+        }
+
         return {
           getEffectiveOffer: getEffectiveOffer,
           getMerchantAvailability: getMerchantAvailability,
           isMerchantOpen: isMerchantOpen,
+          getVisibleMerchants: getVisibleMerchants,
           canTrade: function (merchant, turnsRemaining, turnsUsed, negotiatedOffer, tradedMerchantIds) {
             if (!merchant) {
               return { valid: false, reason: "Pilih kios pedagang terlebih dahulu." };
@@ -7080,13 +7393,14 @@
         }
 
         function computeBoothLayout(merchants) {
-          var n = merchants.length;
+          var n = merchants ? merchants.length : 0;
+          if (!n) return merchants || [];
           var canvasW = 480;
           var boothW = n >= 6 ? 74 : n === 5 ? 84 : n === 4 ? 104 : 118;
           var boothH = n >= 6 ? 90 : n === 5 ? 96 : 104;
           var totalW = n * boothW;
-          var gap = Math.floor((canvasW - 24 - totalW) / Math.max(1, n - 1));
-          var startX = Math.floor((canvasW - (totalW + gap * (n - 1))) / 2);
+          var gap = n === 1 ? 0 : Math.min(28, Math.floor((canvasW - 24 - totalW) / (n - 1)));
+          var startX = Math.floor((canvasW - (totalW + gap * Math.max(0, n - 1))) / 2);
           for (var i = 0; i < n; i++) {
             merchants[i].boothX = startX + i * (boothW + gap);
             merchants[i].boothY = n >= 6 ? 100 : n === 5 ? 96 : 90;
@@ -7570,6 +7884,7 @@
             return lvl;
           },
           applyScheduledEvents: EventManager.applyScheduledEvents,
+          computeBoothLayout: computeBoothLayout,
           verifyLevelSolvable: verifyLevelSolvable,
           generateDailyLevel: generateDailyLevel,
           validateCommunityLevel: validateCommunityLevel
@@ -9988,13 +10303,18 @@
             if (region !== "valley") drawSeagulls(marketTarget.dCtx, isRainy);
 
             var forgeLight = [0, 0, 0, 0.1];
-            for (var i = 0; i < state.merchants.length; i++) {
-              var m = state.merchants[i];
-              var isOpen = window.AMEngine && window.AMEngine.TradeManager
-                ? window.AMEngine.TradeManager.isMerchantOpen(m, state.turnsUsed, state.tradedMerchantIds || [])
-                : (state.turnsUsed >= (m.opensAtTurn || 0) && !(m.closesAfterTurn && state.turnsUsed >= m.closesAfterTurn));
-              drawMerchantBooth(marketTarget.dCtx, marketTarget.mCtx, m, m.id === state.selectedMerchantId, animTime, isOpen);
-              if (m.id === "blacksmith" && isOpen) {
+            var visibleMerchants = window.AMEngine && window.AMEngine.TradeManager && window.AMEngine.TradeManager.getVisibleMerchants
+              ? window.AMEngine.TradeManager.getVisibleMerchants(state.merchants, state.turnsUsed, state.tradedMerchantIds || [])
+              : state.merchants.filter(function (m) {
+                return m.stock > 0 && state.turnsUsed >= (m.opensAtTurn || 0) && !(m.closesAfterTurn && state.turnsUsed >= m.closesAfterTurn);
+              });
+            if (window.AMEngine && window.AMEngine.LevelManager && window.AMEngine.LevelManager.computeBoothLayout) {
+              window.AMEngine.LevelManager.computeBoothLayout(visibleMerchants);
+            }
+            for (var i = 0; i < visibleMerchants.length; i++) {
+              var m = visibleMerchants[i];
+              drawMerchantBooth(marketTarget.dCtx, marketTarget.mCtx, m, m.id === state.selectedMerchantId, animTime, true);
+              if (m.id === "blacksmith") {
                 forgeLight = [
                   (m.boothX + m.boothW - 25) / mw,
                   (m.boothY + 46) / mh,
@@ -10050,11 +10370,14 @@
               marketTarget.canvas.addEventListener("click", function (ev) {
                 var state = stateProvider ? stateProvider() : null;
                 if (!state || !state.merchants) return;
+                var visible = window.AMEngine && window.AMEngine.TradeManager && window.AMEngine.TradeManager.getVisibleMerchants
+                  ? window.AMEngine.TradeManager.getVisibleMerchants(state.merchants, state.turnsUsed, state.tradedMerchantIds || [])
+                  : state.merchants;
                 var rect = marketTarget.canvas.getBoundingClientRect();
                 var cx = (ev.clientX - rect.left) * (marketTarget.canvas.width / rect.width);
                 var cy = (ev.clientY - rect.top) * (marketTarget.canvas.height / rect.height);
-                for (var i = 0; i < state.merchants.length; i++) {
-                  var m = state.merchants[i];
+                for (var i = 0; i < visible.length; i++) {
+                  var m = visible[i];
                   if (cx >= m.boothX && cx <= m.boothX + m.boothW && cy >= m.boothY - 10 && cy <= m.boothY + m.boothH) {
                     if (typeof onBoothClick === "function") onBoothClick(m.id);
                     return;
@@ -10313,7 +10636,8 @@
           "modal-daily": true,
           "modal-community": true,
           "modal-negotiate": true,
-          "modal-feature-unlock": true
+          "modal-feature-unlock": true,
+          "modal-dev-credits": true
         };
 
         function openModal(id) {
@@ -10376,6 +10700,19 @@
           else if (screenName === "game-shell") setGameState("playing");
         }
 
+        function isWebOrigin() {
+          return !!(window.location && (window.location.protocol === "http:" || window.location.protocol === "https:"));
+        }
+
+        function applyShareVisibility() {
+          var show = isWebOrigin();
+          var ids = ["btn-title-share", "btn-victory-share"];
+          for (var i = 0; i < ids.length; i++) {
+            var btn = document.getElementById(ids[i]);
+            if (btn) btn.style.display = show ? "inline-flex" : "none";
+          }
+        }
+
         function renderTitleScreen(saveData) {
           var hasProgress = saveData.completedLevels.length > 0 || Object.keys(saveData.activeRuns || {}).length > 0;
           var contBtn = document.getElementById("btn-continue-game");
@@ -10383,6 +10720,7 @@
             contBtn.style.display = hasProgress ? "inline-flex" : "none";
           }
           applyFeatureVisibility(saveData);
+          applyShareVisibility();
         }
 
         function renderStoryScreen(kind, stepIndex, onTalkingChange, reducedMotion) {
@@ -10645,6 +10983,24 @@
           return list;
         }
 
+        function updateRumorMarquee() {
+          var textEl = document.getElementById("rumor-text");
+          var clipEl = document.getElementById("rumor-marquee-clip");
+          if (!textEl || !clipEl) return;
+          textEl.removeAttribute("data-marquee");
+          textEl.style.removeProperty("--marquee-shift");
+          textEl.style.removeProperty("--marquee-duration");
+          var clipW = clipEl.clientWidth || 0;
+          var textW = textEl.scrollWidth || 0;
+          if (clipW > 0 && textW > clipW + 6) {
+            var shift = -(textW - clipW + 10);
+            var durationSec = Math.max(5.5, Math.min(18, Math.round(((textW - clipW) / 28 + 3.2) * 10) / 10));
+            textEl.style.setProperty("--marquee-shift", shift + "px");
+            textEl.style.setProperty("--marquee-duration", durationSec + "s");
+            textEl.setAttribute("data-marquee", "true");
+          }
+        }
+
         function renderRumorBar(state, level, saveData) {
           var list = getActiveRumors(level, saveData);
           if (list.length === 0) return;
@@ -10659,6 +11015,8 @@
             badgeEl.textContent = rel === "verified" ? "Terkonfirmasi"
               : (rel === "partial" ? "Sebagian Benar" : "Belum Lengkap");
           }
+          updateRumorMarquee();
+          window.requestAnimationFrame(updateRumorMarquee);
         }
 
         function renderTopHud(state, level) {
@@ -10747,19 +11105,31 @@
         function renderBoothStrip(state) {
           var strip = document.getElementById("booth-strip");
           strip.innerHTML = "";
-          var cols = state.merchants.length >= 6 ? 3 : Math.min(state.merchants.length, 5);
+          var visibleMerchants = TradeManager.getVisibleMerchants(state.merchants, state.turnsUsed, state.tradedMerchantIds || []);
+          if (visibleMerchants.length === 0) {
+            strip.style.gridTemplateColumns = "1fr";
+            var emptyCard = document.createElement("div");
+            emptyCard.style.padding = "10px";
+            emptyCard.style.textAlign = "center";
+            emptyCard.style.background = "var(--parchment)";
+            emptyCard.style.border = "2px solid var(--ink)";
+            emptyCard.style.fontSize = "12px";
+            emptyCard.style.fontWeight = "700";
+            emptyCard.textContent = "Semua pedagang gelombang ini telah menyelesaikan niaga dan meninggalkan pasar.";
+            strip.appendChild(emptyCard);
+            return;
+          }
+
+          var cols = visibleMerchants.length >= 6 ? 3 : Math.min(visibleMerchants.length, 5);
           strip.style.gridTemplateColumns = "repeat(" + cols + ", minmax(0, 1fr))";
 
-          for (var i = 0; i < state.merchants.length; i++) {
+          for (var i = 0; i < visibleMerchants.length; i++) {
             (function (m) {
               var avail = TradeManager.getMerchantAvailability(m, state.turnsUsed, state.tradedMerchantIds || []);
-              var isOpen = avail.status === "open";
               var offer = TradeManager.getEffectiveOffer(m, null);
               var card = document.createElement("button");
               card.type = "button";
-              card.className = "booth-card" +
-                (m.id === state.selectedMerchantId ? " selected" : "") +
-                (!isOpen ? " locked-booth" : m.stock <= 0 ? " sold-out" : "");
+              card.className = "booth-card" + (m.id === state.selectedMerchantId ? " selected" : "");
               card.setAttribute("role", "option");
               card.setAttribute("aria-selected", m.id === state.selectedMerchantId ? "true" : "false");
 
@@ -10772,15 +11142,7 @@
 
               var stockEl = document.createElement("span");
               stockEl.className = "booth-stock tabular";
-              if (avail.status === "upcoming") {
-                stockEl.textContent = (state.turnsUsed < (avail.opensAtTurn || 0))
-                  ? ("Tiba Giliran " + ((m.opensAtTurn || 1) + 1))
-                  : "Butuh Barter Lain";
-              } else if (avail.status === "departed") {
-                stockEl.textContent = "Sudah Berangkat";
-              } else if (m.stock <= 0) {
-                stockEl.textContent = "Habis";
-              } else if (avail.turnsLeft !== null) {
+              if (avail.turnsLeft !== null) {
                 stockEl.textContent = "Stok " + m.stock + " · Sisa " + avail.turnsLeft + "g";
               } else {
                 stockEl.textContent = "Stok: " + m.stock;
@@ -10834,7 +11196,7 @@
                 GameManager.selectMerchant(m.id);
               });
               strip.appendChild(card);
-            })(state.merchants[i]);
+            })(visibleMerchants[i]);
           }
         }
 
@@ -11508,6 +11870,7 @@
 
           var volRange = document.getElementById("settings-volume");
           volRange.value = String(saveData.volume);
+          volRange.style.setProperty("--vol-pct", saveData.volume + "%");
           document.getElementById("settings-volume-val").textContent = saveData.volume + "%";
 
           var motionBtn = document.getElementById("btn-toggle-motion");
@@ -11852,6 +12215,7 @@
           var questBtn = document.getElementById("btn-victory-quest");
           questBtn.textContent = payload.questCompleted ? "Lihat Misi Sampingan" : "Jawab Misi Sampingan (+PKD)";
 
+          applyShareVisibility();
           setGameState("gameover");
           openModal("modal-victory");
         }
@@ -11862,10 +12226,98 @@
           openModal("modal-failure");
         }
 
+        function renderDevCreditsModal() {
+          var tribute = Data.DEVELOPER_TRIBUTE || {};
+          var bannerEl = document.getElementById("dev-credits-banner");
+          var gridEl = document.getElementById("dev-credits-grid");
+          var thanksEl = document.getElementById("dev-credits-thanks");
+
+          if (bannerEl) {
+            bannerEl.innerHTML =
+              "<strong style='font-family:var(--font-display);font-size:14px;color:var(--wood-dark);display:block;margin-bottom:4px;'>" +
+              escapeHtml(tribute.bannerTitle || "Catatan Pengembang") +
+              "</strong><span>" + escapeHtml(tribute.bannerText || "") + "</span>";
+          }
+
+          if (gridEl) {
+            gridEl.innerHTML = "";
+            var members = Array.isArray(tribute.members) ? tribute.members : [];
+            for (var i = 0; i < members.length; i++) {
+              (function (member) {
+                var card = document.createElement("article");
+                card.className = "dev-card";
+
+                var top = document.createElement("div");
+                top.className = "dev-card-top";
+
+                var frame = document.createElement("div");
+                frame.className = "dev-photo-frame";
+
+                var fallback = document.createElement("span");
+                fallback.className = "dev-photo-fallback";
+                fallback.textContent = member.initials || (member.name ? member.name.slice(0, 2).toUpperCase() : "AM");
+
+                var rawUrl = member.photoUrl ? String(member.photoUrl).trim() : "";
+                if (rawUrl && (/^https?:\/\//i.test(rawUrl) || /^assets\//i.test(rawUrl))) {
+                  var img = document.createElement("img");
+                  img.className = "dev-photo-img";
+                  img.alt = "Foto " + (member.name || "Pengembang");
+                  img.setAttribute("referrerpolicy", "no-referrer");
+                  img.src = rawUrl;
+                  img.addEventListener("error", function () {
+                    frame.innerHTML = "";
+                    frame.appendChild(fallback);
+                  });
+                  frame.appendChild(img);
+                } else {
+                  frame.appendChild(fallback);
+                }
+
+                var meta = document.createElement("div");
+                var nameEl = document.createElement("div");
+                nameEl.className = "dev-card-name";
+                nameEl.textContent = member.name || "Pengembang";
+                var roleEl = document.createElement("div");
+                roleEl.className = "dev-card-role";
+                roleEl.textContent = member.role || "Kreator";
+                meta.appendChild(nameEl);
+                meta.appendChild(roleEl);
+
+                top.appendChild(frame);
+                top.appendChild(meta);
+
+                var quote = document.createElement("div");
+                quote.className = "dev-quote";
+                quote.textContent = "“" + (member.message || "") + "”";
+
+                card.appendChild(top);
+                card.appendChild(quote);
+                gridEl.appendChild(card);
+              })(members[i]);
+            }
+          }
+
+          if (thanksEl) {
+            var list = Array.isArray(tribute.thanksList) ? tribute.thanksList : [];
+            var listHtml = "";
+            for (var t = 0; t < list.length; t++) {
+              listHtml += "<li>" + escapeHtml(list[t]) + "</li>";
+            }
+            thanksEl.innerHTML =
+              "<strong style='font-family:var(--font-display);font-size:13px;display:block;'>" +
+              escapeHtml(tribute.thanksTitle || "Terima Kasih") +
+              "</strong><ul class='dev-thanks-list'>" + listHtml + "</ul>";
+          }
+
+          openModal("modal-dev-credits");
+        }
+
         return {
           setGameState: setGameState,
           applyLanguage: applyLanguage,
           applyFeatureVisibility: applyFeatureVisibility,
+          applyShareVisibility: applyShareVisibility,
+          updateRumorMarquee: updateRumorMarquee,
           renderFeatureUnlockModal: renderFeatureUnlockModal,
           showTradeToast: showTradeToast,
           openModal: openModal,
@@ -11901,6 +12353,7 @@
           renderLearningModal: renderLearningModal,
           renderDailyModal: renderDailyModal,
           renderCommunityModal: renderCommunityModal,
+          renderDevCreditsModal: renderDevCreditsModal,
           showVictoryModal: showVictoryModal,
           showFailureModal: showFailureModal
         };
@@ -12009,8 +12462,25 @@
           return !!(gameShell && gameShell.classList.contains("active"));
         }
 
+        function syncVisibleBoothSelection() {
+          var visible = TradeManager.getVisibleMerchants(state.merchants, state.turnsUsed, state.tradedMerchantIds || []);
+          LevelManager.computeBoothLayout(visible);
+          var hasSelected = false;
+          for (var vi = 0; vi < visible.length; vi++) {
+            if (visible[vi].id === state.selectedMerchantId) {
+              hasSelected = true;
+              break;
+            }
+          }
+          if (!hasSelected) {
+            state.selectedMerchantId = visible.length > 0 ? visible[0].id : null;
+          }
+          return visible;
+        }
+
         function renderActiveScreen() {
           state.villageLevels = saveData.villageLevels;
+          syncVisibleBoothSelection();
           UIManager.applyFeatureVisibility(saveData);
           UIManager.renderTopHud(state, activeLevel);
           UIManager.renderMarketConditionBanner(state, activeLevel);
@@ -12128,6 +12598,7 @@
           state.feedbackType = "";
           state.outcome = "playing";
           state.villageLevels = saveData.villageLevels;
+          syncVisibleBoothSelection();
 
           UIManager.closeAllModals();
           UIManager.setMobileTab("market");
@@ -12989,6 +13460,7 @@
           });
           document.getElementById("settings-volume").addEventListener("input", function () {
             var val = Number(this.value);
+            this.style.setProperty("--vol-pct", val + "%");
             saveData.volume = val;
             AudioFX.setVolume(val);
             SaveManager.save(saveData);
@@ -13178,6 +13650,65 @@
                 pauseGame();
               }
             }
+          });
+
+          // Global delegated click SFX for every enabled button across all screens & modals
+          document.addEventListener("click", function (ev) {
+            var btn = ev.target && typeof ev.target.closest === "function" ? ev.target.closest("button") : null;
+            if (!btn || btn.disabled) return;
+            AudioFX.playFallbackClick();
+          });
+
+          // Secret Developer Tribute Easter Egg:
+          // Trigger 1: Tap logo/judul (.title-main, .title-kicker, .hud-logo-icon, .splash-logo-box) 5x within 3 seconds
+          // Trigger 2: Type secret keyword "mikhayl"
+          var secretTapCount = 0;
+          var secretTapTimer = null;
+          var secretKeyBuffer = "";
+
+          function triggerDevEasterEgg() {
+            secretTapCount = 0;
+            if (secretTapTimer) {
+              window.clearTimeout(secretTapTimer);
+              secretTapTimer = null;
+            }
+            AudioFX.playQuestCorrect();
+            UIManager.renderDevCreditsModal();
+          }
+
+          var secretTargets = document.querySelectorAll(".title-main, .title-kicker, .hud-logo-icon");
+          for (var si = 0; si < secretTargets.length; si++) {
+            secretTargets[si].style.cursor = "pointer";
+            secretTargets[si].addEventListener("click", function () {
+              secretTapCount += 1;
+              if (secretTapTimer) window.clearTimeout(secretTapTimer);
+              secretTapTimer = window.setTimeout(function () {
+                secretTapCount = 0;
+              }, 3000);
+              if (secretTapCount >= 3 && secretTapCount < 5) {
+                AudioFX.playStarPop(secretTapCount - 2);
+              } else if (secretTapCount >= 5) {
+                triggerDevEasterEgg();
+              }
+            });
+          }
+
+          window.addEventListener("keydown", function (ev) {
+            var splash = document.getElementById("splash-screen");
+            if (splash && splash.style.display !== "none") return;
+            var tag = ev.target && ev.target.tagName ? ev.target.tagName.toLowerCase() : "";
+            if (tag === "input" || tag === "textarea") return;
+            if (ev.key && ev.key.length === 1) {
+              secretKeyBuffer = (secretKeyBuffer + ev.key.toLowerCase()).slice(-12);
+              if (secretKeyBuffer.indexOf("mikhayl") !== -1) {
+                secretKeyBuffer = "";
+                triggerDevEasterEgg();
+              }
+            }
+          });
+
+          window.addEventListener("resize", function () {
+            UIManager.updateRumorMarquee();
           });
         }
 
@@ -13388,7 +13919,9 @@
               ProgressManager.getEffectiveCapacity(initLvl, saveData)
             );
             state.merchants = initLvl.merchants.map(function (m) { m.stock = m.maxStock; return m; });
-            state.selectedMerchantId = state.merchants[0].id;
+            var initVisible = TradeManager.getVisibleMerchants(state.merchants, state.turnsUsed, state.tradedMerchantIds || []);
+            LevelManager.computeBoothLayout(initVisible);
+            state.selectedMerchantId = initVisible.length > 0 ? initVisible[0].id : state.merchants[0].id;
 
             Renderer.MarketSceneRenderer.init(
               function () { return state; },
@@ -13649,6 +14182,10 @@
                 saveData.metrics = saveData.metrics || { attemptsByLevel: {}, hintsUsedCount: 0, totalTrades: 0 };
                 saveData.metrics.totalTrades = (saveData.metrics.totalTrades || 0) + 1;
 
+                var beforeVisibleIds = TradeManager.getVisibleMerchants(state.merchants, state.turnsUsed, state.tradedMerchantIds || []).map(function (m) {
+                  return m.id;
+                });
+
                 // End-of-turn sequence via TurnManager: (1) turns, (2) perishable decay, (3) scheduled events
                 var turnOutcome = TurnManager.advanceTurn(activeLevel, state);
                 spoiled = turnOutcome.spoiled || [];
@@ -13693,9 +14230,27 @@
                   state.tradedMerchantIds.push(tradedMerchant.id);
                 }
 
-                state.feedbackMessage = "Berhasil menukar " + reqText + " -> " + giveText + "!";
+                var afterVisible = syncVisibleBoothSelection();
+                var newlyArrived = [];
+                for (var ai = 0; ai < afterVisible.length; ai++) {
+                  if (beforeVisibleIds.indexOf(afterVisible[ai].id) === -1) {
+                    newlyArrived.push(afterVisible[ai].name);
+                  }
+                }
+
+                var waveMsg = "";
+                if (newlyArrived.length > 0) {
+                  waveMsg = (tradedMerchant.stock <= 0 ? " · Kios berganti! Tiba: " : " · Pedagang tiba: ") + newlyArrived.join(", ");
+                  if (!hasWonNow) {
+                    state.lastEventNotice = (state.lastEventNotice ? state.lastEventNotice + " | " : "") + "Kios baru hadir: " + newlyArrived.join(", ");
+                  }
+                } else if (tradedMerchant.stock <= 0 && !hasWonNow) {
+                  waveMsg = " · " + tradedMerchant.name + " mengemasi lapak & meninggalkan pasar.";
+                }
+
+                state.feedbackMessage = "Berhasil menukar " + reqText + " -> " + giveText + "!" + waveMsg;
                 state.feedbackType = "success";
-                UIManager.showTradeToast("Barter sukses: " + reqText + " -> " + giveText);
+                UIManager.showTradeToast("Barter sukses: " + reqText + " -> " + giveText + (newlyArrived.length > 0 ? (" · Tiba: " + newlyArrived.join(", ")) : ""));
                 Renderer.MarketSceneRenderer.spawnTradeBurst(tradedMerchant);
                 persistActiveRun();
                 renderActiveScreen();
