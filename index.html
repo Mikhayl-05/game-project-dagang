@@ -6754,40 +6754,42 @@
         members: [
           {
             name: "Muhammad Yusuf Lauma",
-            nickname: "[Placeholder Nama Panggilan — isi di DEVELOPER_TRIBUTE]",
+            nickname: "Ahmad",
             gender: "Laki-laki",
             initials: "MYL",
             photo: "assets/MUHAMMAD_YUSUF_LAUMA.webp",
             photoRotate: -90,
             photoPosition: "center center",
-            shortBio: "[Ringkasan singkat belum diisi — klik kartu untuk melihat detail profil & kontribusi.]",
-            bio: "[Placeholder biografi personal — silakan lengkapi deskripsi singkat Muhammad Yusuf Lauma melalui konfigurasi DEVELOPER_TRIBUTE.]",
-            role: "[Placeholder Peran Pengembangan]",
-            contribution: "[Placeholder penjelasan kontribusi & tanggung jawab dalam pengembangan gim — dapat diperbarui langsung di DEVELOPER_TRIBUTE.]",
-            quote: "[Placeholder kutipan atau pesan personal kreator — dapat diperbarui melalui DEVELOPER_TRIBUTE.]",
+            shortBio: "",
+            bio: "Aku adalah salah satu keturunan jauh Atlas, sang Titan yang ditakdirkan menopang langit. Sayangnya, aku tidak mewarisi kekuatan untuk memikul langit, melainkan kebiasaan memikul terlalu banyak rasa penasaran. Ohiya aku Nerd.. suka banget sama novel Tere Liye.",
+            role: "Sebagai penyusun kode dan desain game",
+            contribution: "",
+            quote: "Tidak ada yang lebih tulus dari perasaan seorang anak kecil yang belum memahami dunia orang dewasa. Namun, kini aku sudah tidak setulus dahulu..",
             contacts: {
               whatsapp: "",
               instagram: "",
               github: "",
               portfolio: "",
               website: "",
-              custom: []
+              custom: [
+                { label: "Card Medsos", url: "https://card.mikhayl.my.id/" }
+              ]
             }
           },
           {
             name: "Nabil Izzul Haq Salihi",
-            nickname: "[Placeholder Nama Panggilan — isi di DEVELOPER_TRIBUTE]",
+            nickname: "Nabil",
             gender: "Laki-laki",
             initials: "NIHS",
             photo: "assets/NABIL_IZZUL_HAQ_SALIHI.webp",
             photoPosition: "center 20%",
-            shortBio: "[Ringkasan singkat belum diisi — klik kartu untuk melihat detail profil & kontribusi.]",
-            bio: "[Placeholder biografi personal — silakan lengkapi deskripsi singkat Nabil Izzul Haq Salihi melalui konfigurasi DEVELOPER_TRIBUTE.]",
-            role: "[Placeholder Peran Pengembangan]",
-            contribution: "[Placeholder penjelasan kontribusi & tanggung jawab dalam pengembangan gim — dapat diperbarui langsung di DEVELOPER_TRIBUTE.]",
-            quote: "[Placeholder kutipan atau pesan personal kreator — dapat diperbarui melalui DEVELOPER_TRIBUTE.]",
+            shortBio: "",
+            bio: "Aku adalah anak yang suka bermain dengan komputer, editing, dan game game logika lainnya seperti catur.. MAU TANDING!?",
+            role: "Sebagai perancang struktur kode dan teknis serta ide logika dan gameplay",
+            contribution: "",
+            quote: "Pada dasarnya, semua manusia hanyalah alat.",
             contacts: {
-              whatsapp: "",
+              whatsapp: "085342852587",
               instagram: "",
               github: "",
               portfolio: "",
@@ -6797,19 +6799,19 @@
           },
           {
             name: "Ain Tahir",
-            nickname: "[Placeholder Nama Panggilan — isi di DEVELOPER_TRIBUTE]",
+            nickname: "Ain",
             gender: "Perempuan",
             initials: "AT",
             photo: "assets/AIN_TAHIR.webp",
             photoPosition: "center center",
-            shortBio: "[Ringkasan singkat belum diisi — klik kartu untuk melihat detail profil & kontribusi.]",
-            bio: "[Placeholder biografi personal — silakan lengkapi deskripsi singkat Ain Tahir melalui konfigurasi DEVELOPER_TRIBUTE.]",
-            role: "[Placeholder Peran Pengembangan]",
-            contribution: "[Placeholder penjelasan kontribusi & tanggung jawab dalam pengembangan gim — dapat diperbarui langsung di DEVELOPER_TRIBUTE.]",
-            quote: "[Placeholder kutipan atau pesan personal kreator — dapat diperbarui melalui DEVELOPER_TRIBUTE.]",
+            shortBio: "",
+            bio: "Aku seseorang yang suka menulis tentang apa yang kurasakan.",
+            role: "Sebagai tester untuk pengujian game dan perancang ide",
+            contribution: "",
+            quote: "Trust the process, enjoy the journey.",
             contacts: {
               whatsapp: "",
-              instagram: "",
+              instagram: "@ai.nthr",
               github: "",
               portfolio: "",
               website: "",
@@ -14272,9 +14274,9 @@
             contribPanel.innerHTML =
               "<div class='maker-detail-panel-head'>" +
                 "<h2 class='maker-detail-panel-title'>Peran &amp; Kontribusi Pengembangan</h2>" +
-                "<span class='maker-detail-meta-pill'>" + escapeHtml(member.role || "Peran") + "</span>" +
+                "<span class='maker-detail-meta-pill'>Peran Tim</span>" +
               "</div>";
-            var contribVal = member.contribution || "[Placeholder penjelasan kontribusi & tanggung jawab dalam pengembangan gim — dapat diperbarui langsung di DEVELOPER_TRIBUTE.]";
+            var contribVal = member.contribution || member.role || "[Placeholder penjelasan kontribusi & tanggung jawab dalam pengembangan gim — dapat diperbarui langsung di DEVELOPER_TRIBUTE.]";
             var contribText = document.createElement("p");
             contribText.className = "maker-detail-text" + (isPlaceholderValue(contribVal) ? " is-placeholder" : "");
             contribText.textContent = contribVal;
