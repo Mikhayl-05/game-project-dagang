@@ -2418,6 +2418,1135 @@
       .modal-title { font-size: 14px; }
       .modal-body { padding: 10px 12px; gap: 8px; }
     }
+
+    /* =====================================================================
+       THE MAKERS — A JOURNEY BEHIND THE CREATION (FULL-SCREEN PAGE)
+       ===================================================================== */
+    .makers-screen {
+      display: none;
+      flex-direction: column;
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(211, 154, 43, 0.14) 0%, transparent 48%),
+        linear-gradient(180deg, #2b190f 0%, #1d120b 48%, #150d08 100%);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    .makers-screen.active {
+      display: flex;
+      height: calc(100vh - 20px);
+      height: calc(100dvh - 20px);
+      max-height: calc(100dvh - 20px);
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    html:fullscreen .makers-screen.active,
+    html:-webkit-full-screen .makers-screen.active {
+      height: 100dvh;
+      max-height: 100dvh;
+    }
+
+    .makers-hud {
+      position: relative;
+      z-index: 30;
+      flex-shrink: 0;
+      padding: max(8px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) 8px max(14px, env(safe-area-inset-left));
+      gap: 8px 12px;
+    }
+
+    .makers-nav-strip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .makers-nav-btn {
+      min-height: 32px;
+      padding: 5px 10px;
+      font-size: 11.5px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      color: var(--parchment);
+      background-color: rgba(35, 23, 16, 0.58);
+      border: 2px solid var(--wood-trim);
+      border-radius: 2px;
+      white-space: nowrap;
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease, transform 110ms ease;
+    }
+
+    .makers-nav-btn:hover {
+      background-color: var(--wood-mid);
+      border-color: var(--gold-bright);
+      color: var(--gold-bright);
+      transform: translateY(-1px);
+    }
+
+    .makers-nav-btn.active {
+      background-color: var(--gold-mid);
+      color: #1f1308;
+      border-color: var(--ink);
+      box-shadow: inset 0 2px 0 0 var(--gold-bright);
+    }
+
+    .makers-scroll-area {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .makers-container {
+      width: min(1220px, 100%);
+      margin: 0 auto;
+      padding: clamp(14px, 2.4vw, 28px) clamp(12px, 2.5vw, 24px) clamp(32px, 5vw, 56px);
+      display: flex;
+      flex-direction: column;
+      gap: clamp(22px, 3.2vw, 36px);
+    }
+
+    /* Section 1: Hero */
+    .makers-hero-frame {
+      position: relative;
+      width: 100%;
+      min-height: clamp(270px, 34vw, 360px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(18px, 3vw, 34px) clamp(14px, 3vw, 28px);
+      background-color: var(--ocean-deep);
+      border: 4px solid var(--ink);
+      box-shadow:
+        inset 0 0 0 3px var(--gold-mid),
+        inset 0 0 0 6px var(--wood-dark),
+        0 8px 0 rgba(16, 10, 6, 0.72);
+      overflow: hidden;
+    }
+
+    .makers-bg-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+
+    .makers-hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(18, 12, 8, 0.42) 0%, rgba(18, 12, 8, 0.25) 45%, rgba(18, 12, 8, 0.74) 100%);
+      pointer-events: none;
+    }
+
+    .makers-hero-plaque {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 820px;
+      padding: clamp(18px, 2.8vw, 28px) clamp(16px, 3vw, 30px);
+      background-color: rgba(247, 237, 212, 0.95);
+      border: 4px solid var(--ink);
+      box-shadow:
+        inset 0 0 0 3px var(--gold-mid),
+        inset 0 0 0 6px var(--wood-dark),
+        0 8px 0 rgba(20, 12, 6, 0.65);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .makers-hero-kicker {
+      font-family: var(--font-display);
+      font-size: clamp(11px, 1.3vw, 13px);
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--wood-mid);
+      padding: 3px 12px;
+      background-color: var(--sand-bg);
+      border: 2px solid var(--wood-dark);
+    }
+
+    .makers-hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 4.2vw, 46px);
+      line-height: 1.05;
+      font-weight: 900;
+      color: var(--ink);
+      letter-spacing: 0.05em;
+      text-shadow: 2px 2px 0 var(--gold-bright);
+    }
+
+    .makers-hero-subtitle {
+      font-family: var(--font-display);
+      font-size: clamp(13px, 1.8vw, 18px);
+      font-weight: 700;
+      color: var(--ocean-deep);
+    }
+
+    .makers-hero-desc {
+      max-width: 68ch;
+      font-size: clamp(13px, 1.4vw, 14.5px);
+      line-height: 1.58;
+      color: var(--ink-soft);
+    }
+
+    .makers-hero-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .makers-metric-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      background-color: var(--wood-dark);
+      color: var(--gold-bright);
+      border: 2px solid var(--ink);
+      box-shadow: inset 0 1px 0 var(--wood-trim);
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* Common Section Shell */
+    .makers-section {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      scroll-margin-top: 78px;
+    }
+
+    .makers-section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      padding: 12px 16px;
+      background: linear-gradient(90deg, rgba(74, 44, 24, 0.96) 0%, rgba(107, 66, 38, 0.92) 100%);
+      border: 3px solid var(--ink);
+      box-shadow:
+        inset 0 2px 0 0 var(--wood-trim),
+        inset 0 -3px 0 0 rgba(20, 12, 6, 0.45),
+        0 4px 0 rgba(16, 10, 6, 0.55);
+      color: var(--parchment);
+    }
+
+    .makers-section-title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .makers-section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 36px;
+      height: 36px;
+      padding: 0 6px;
+      background-color: var(--gold-mid);
+      color: #1f1308;
+      border: 2px solid var(--ink);
+      box-shadow: inset 0 2px 0 var(--gold-bright);
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .makers-section-title {
+      font-family: var(--font-display);
+      font-size: clamp(16px, 2.2vw, 22px);
+      font-weight: 900;
+      color: var(--gold-bright);
+      letter-spacing: 0.03em;
+      line-height: 1.15;
+    }
+
+    .makers-section-sub {
+      font-size: 12.5px;
+      color: var(--sand-bg);
+      margin-top: 2px;
+    }
+
+    /* Section 2: Meet the Creators */
+    .makers-creators-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(12px, 1.8vw, 20px);
+      align-items: stretch;
+    }
+
+    .maker-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: clamp(14px, 2vw, 20px);
+      background-color: var(--parchment);
+      border: 3px solid var(--ink);
+      box-shadow:
+        inset 0 0 0 3px var(--wood-trim),
+        inset 0 0 0 5px var(--wood-dark),
+        0 6px 0 rgba(16, 10, 6, 0.6);
+      transition: transform 160ms ease, box-shadow 160ms ease;
+    }
+
+    .maker-card:hover {
+      transform: translateY(-3px);
+      box-shadow:
+        inset 0 0 0 3px var(--gold-bright),
+        inset 0 0 0 5px var(--wood-dark),
+        0 9px 0 rgba(16, 10, 6, 0.65);
+    }
+
+    .maker-card-top {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 2px dashed rgba(74, 44, 24, 0.28);
+    }
+
+    .maker-portrait-frame {
+      position: relative;
+      width: clamp(104px, 11vw, 134px);
+      aspect-ratio: 1 / 1;
+      flex-shrink: 0;
+      background: linear-gradient(160deg, var(--ocean-deep) 0%, var(--wood-dark) 100%);
+      border: 4px solid var(--ink);
+      box-shadow:
+        inset 0 0 0 3px var(--gold-mid),
+        0 4px 0 rgba(35, 23, 16, 0.35);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .maker-portrait-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      display: block;
+    }
+
+    .maker-portrait-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 6px;
+      background: radial-gradient(circle at 50% 35%, #5b3a22 0%, #311d11 100%);
+      color: var(--gold-bright);
+    }
+
+    .maker-portrait-fallback svg {
+      width: 56%;
+      height: 56%;
+      display: block;
+    }
+
+    .maker-fallback-initials {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      color: var(--parchment);
+      background-color: rgba(35, 23, 16, 0.72);
+      padding: 1px 7px;
+      border: 1px solid var(--gold-mid);
+    }
+
+    .maker-identity {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+      width: 100%;
+    }
+
+    .maker-name {
+      font-family: var(--font-display);
+      font-size: clamp(15px, 1.6vw, 18px);
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1.25;
+      word-break: break-word;
+    }
+
+    .maker-badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .maker-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 2px solid var(--ink);
+      background-color: var(--sand-bg);
+      color: var(--wood-dark);
+      line-height: 1.25;
+    }
+
+    .maker-tag-gender {
+      background-color: #fff6dc;
+      color: var(--ocean-deep);
+      border-color: var(--ocean-deep);
+    }
+
+    .maker-role-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      background-color: var(--wood-dark);
+      color: var(--gold-bright);
+      border: 2px solid var(--ink);
+      font-family: var(--font-display);
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.3;
+      max-width: 100%;
+    }
+
+    .maker-field-block {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 9px 11px;
+      background-color: var(--sand-bg);
+      border: 2px solid var(--wood-dark);
+    }
+
+    .maker-field-label {
+      font-family: var(--font-display);
+      font-size: 10.5px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--wood-mid);
+    }
+
+    .maker-field-text {
+      font-size: 13px;
+      line-height: 1.52;
+      color: var(--ink);
+    }
+
+    .maker-field-text.is-placeholder {
+      color: var(--ink-soft);
+      font-style: italic;
+    }
+
+    .maker-quote-box {
+      padding: 10px 12px;
+      background-color: #fff9ea;
+      border: 2px solid var(--wood-trim);
+      border-left: 4px solid var(--gold-dark);
+      font-size: 12.8px;
+      line-height: 1.52;
+      color: var(--ink-soft);
+      margin-top: auto;
+    }
+
+    .maker-quote-box.is-placeholder {
+      font-style: italic;
+    }
+
+    .maker-contacts-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      padding-top: 6px;
+      border-top: 2px dashed rgba(74, 44, 24, 0.22);
+    }
+
+    .maker-contact-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      color: var(--ink);
+      background-color: #fff7e2;
+      border: 2px solid var(--ink);
+      box-shadow: inset 0 -2px 0 var(--parchment-deep), 0 2px 0 var(--ink);
+      transition: transform 110ms ease, background-color 140ms ease;
+    }
+
+    .maker-contact-btn:hover {
+      background-color: var(--gold-bright);
+      transform: translateY(-1px);
+    }
+
+    .maker-contact-btn:active {
+      transform: translateY(1px);
+      box-shadow: inset 0 1px 0 var(--parchment-deep);
+    }
+
+    .maker-contact-btn svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    /* Section 3: Our Contributions */
+    .makers-contrib-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(12px, 1.8vw, 18px);
+    }
+
+    .maker-contrib-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 16px;
+      background-color: var(--parchment);
+      border: 3px solid var(--ink);
+      box-shadow:
+        inset 0 0 0 2px var(--wood-trim),
+        inset 0 -3px 0 0 var(--parchment-deep),
+        0 4px 0 rgba(16, 10, 6, 0.52);
+    }
+
+    .maker-contrib-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .maker-mini-badge {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--wood-dark);
+      color: var(--gold-bright);
+      border: 2px solid var(--ink);
+      box-shadow: inset 0 0 0 2px var(--gold-mid);
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 13px;
+    }
+
+    .maker-contrib-name {
+      font-family: var(--font-display);
+      font-size: 14.5px;
+      font-weight: 900;
+      color: var(--ink);
+    }
+
+    .maker-contrib-role {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--wood-mid);
+      margin-top: 2px;
+    }
+
+    .maker-contrib-body {
+      padding: 10px 12px;
+      background-color: var(--sand-bg);
+      border: 2px solid var(--wood-dark);
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ink);
+      flex: 1;
+    }
+
+    .maker-contrib-body.is-placeholder {
+      color: var(--ink-soft);
+      font-style: italic;
+    }
+
+    /* Section 4: Behind the Creation Timeline */
+    .makers-timeline {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .makers-timeline-item {
+      display: flex;
+      gap: 12px;
+      padding: 14px 16px;
+      background-color: var(--parchment);
+      border: 3px solid var(--ink);
+      box-shadow:
+        inset 0 0 0 2px var(--wood-trim),
+        0 4px 0 rgba(16, 10, 6, 0.5);
+      transition: transform 140ms ease;
+    }
+
+    .makers-timeline-item:hover {
+      transform: translateY(-2px);
+    }
+
+    .makers-phase-marker {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-width: 64px;
+      height: 54px;
+      padding: 4px 8px;
+      flex-shrink: 0;
+      background-color: var(--ocean-deep);
+      color: var(--gold-bright);
+      border: 3px solid var(--ink);
+      box-shadow: inset 0 0 0 2px var(--ocean-light);
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 900;
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    .makers-timeline-content {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .makers-timeline-title {
+      font-family: var(--font-display);
+      font-size: 14.5px;
+      font-weight: 900;
+      color: var(--ink);
+    }
+
+    .makers-timeline-desc {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--ink-soft);
+    }
+
+    /* Section 5: Technology */
+    .makers-tech-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .makers-tech-card {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 14px;
+      background-color: var(--parchment);
+      border: 3px solid var(--ink);
+      box-shadow:
+        inset 0 0 0 2px var(--wood-trim),
+        inset 0 -3px 0 0 var(--parchment-deep),
+        0 4px 0 rgba(16, 10, 6, 0.5);
+      transition: transform 140ms ease;
+    }
+
+    .makers-tech-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .makers-tech-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .makers-tech-icon {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--wood-dark);
+      color: var(--gold-bright);
+      border: 2px solid var(--ink);
+      box-shadow: inset 0 0 0 2px var(--gold-mid);
+    }
+
+    .makers-tech-icon svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .makers-tech-name {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .makers-tech-tag {
+      display: inline-block;
+      margin-top: 2px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--ocean-deep);
+    }
+
+    .makers-tech-desc {
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--ink-soft);
+    }
+
+    /* Section 6: Get in Touch */
+    .makers-contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .makers-contact-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 15px;
+      background-color: var(--parchment);
+      border: 3px solid var(--ink);
+      box-shadow:
+        inset 0 0 0 2px var(--wood-trim),
+        0 4px 0 rgba(16, 10, 6, 0.5);
+    }
+
+    .makers-contact-empty {
+      padding: 10px;
+      background-color: var(--sand-bg);
+      border: 2px dashed rgba(74, 44, 24, 0.38);
+      font-size: 12px;
+      color: var(--ink-soft);
+      font-style: italic;
+      line-height: 1.45;
+    }
+
+    .makers-thanks-panel {
+      padding: 14px 16px;
+      background-color: var(--emerald-soft);
+      border: 3px solid var(--ink);
+      box-shadow: inset 0 0 0 2px var(--emerald-ink), 0 4px 0 rgba(16, 10, 6, 0.45);
+      color: var(--emerald-ink);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .makers-thanks-panel ul {
+      margin: 6px 0 0 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    /* Section 7: Closing */
+    .makers-closing-plaque {
+      padding: clamp(18px, 3vw, 28px);
+      background: linear-gradient(180deg, #fbf3de 0%, var(--sand-bg) 100%);
+      border: 4px solid var(--ink);
+      box-shadow:
+        inset 0 0 0 3px var(--gold-mid),
+        inset 0 0 0 6px var(--wood-dark),
+        0 7px 0 rgba(16, 10, 6, 0.65);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .makers-closing-seal {
+      width: 52px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--wood-dark);
+      border: 3px solid var(--ink);
+      box-shadow: inset 0 0 0 2px var(--gold-bright);
+    }
+
+    .makers-closing-title {
+      font-family: var(--font-display);
+      font-size: clamp(18px, 2.4vw, 25px);
+      font-weight: 900;
+      color: var(--ink);
+    }
+
+    .makers-closing-text {
+      max-width: 64ch;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--ink-soft);
+    }
+
+    .makers-closing-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    /* Tablet & Medium Screens (768px - 1024px) */
+    @media (max-width: 980px) {
+      .makers-creators-grid,
+      .makers-contrib-grid,
+      .makers-contact-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .makers-tech-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .makers-hud .hud-actions {
+        width: auto;
+      }
+    }
+
+    @media (min-width: 681px) and (max-width: 980px) {
+      .makers-creators-grid > .maker-card:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: 140px minmax(0, 1fr);
+        gap: 10px 18px;
+        align-items: start;
+      }
+      .makers-creators-grid > .maker-card:last-child:nth-child(odd) .maker-card-top {
+        display: contents;
+      }
+      .makers-creators-grid > .maker-card:last-child:nth-child(odd) .maker-portrait-frame {
+        grid-column: 1;
+        grid-row: 1 / span 2;
+        width: 140px;
+      }
+      .makers-creators-grid > .maker-card:last-child:nth-child(odd) .maker-identity {
+        grid-column: 2;
+        align-items: flex-start;
+        text-align: left;
+      }
+      .makers-creators-grid > .maker-card:last-child:nth-child(odd) .maker-badge-row {
+        justify-content: flex-start;
+      }
+      .makers-creators-grid > .maker-card:last-child:nth-child(odd) .maker-field-block {
+        grid-column: 2;
+      }
+      .makers-creators-grid > .maker-card:last-child:nth-child(odd) .maker-quote-box,
+      .makers-creators-grid > .maker-card:last-child:nth-child(odd) .maker-contacts-row {
+        grid-column: 1 / -1;
+      }
+      .makers-contrib-grid > .maker-contrib-card:last-child:nth-child(odd),
+      .makers-contact-grid > .makers-contact-card:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .makers-screen.active {
+        height: 100vh;
+        height: 100dvh;
+        max-height: 100dvh;
+      }
+    }
+
+    /* Mobile Portrait (<= 680px) */
+    @media (max-width: 680px) {
+      .makers-hud {
+        padding: max(8px, env(safe-area-inset-top)) 10px 8px;
+        gap: 8px;
+      }
+      .makers-hud .hud-brand {
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+      .makers-hud .hud-actions {
+        width: auto;
+        flex-shrink: 0;
+      }
+      .makers-hud .hud-actions .pixel-btn {
+        min-height: 38px;
+        padding: 6px 10px;
+        font-size: 11.5px;
+      }
+      .makers-nav-strip {
+        order: 3;
+        width: 100%;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        padding-bottom: 2px;
+        -webkit-overflow-scrolling: touch;
+      }
+      .makers-nav-btn {
+        min-height: 36px;
+        padding: 6px 11px;
+        font-size: 11.5px;
+        flex-shrink: 0;
+      }
+      .makers-container {
+        padding: 12px 10px calc(26px + env(safe-area-inset-bottom));
+        gap: 18px;
+      }
+      .makers-hero-frame {
+        min-height: 220px;
+        padding: 14px 10px;
+      }
+      .makers-hero-plaque {
+        padding: 14px 12px;
+        gap: 8px;
+      }
+      .makers-creators-grid,
+      .makers-contrib-grid,
+      .makers-timeline,
+      .makers-tech-grid,
+      .makers-contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .makers-section {
+        scroll-margin-top: 108px;
+      }
+      .makers-section-head {
+        padding: 10px 12px;
+      }
+      .maker-card {
+        padding: 14px 12px;
+      }
+      .maker-contact-btn {
+        min-height: 44px;
+        padding: 8px 12px;
+        flex: 1 1 auto;
+      }
+      .makers-closing-actions .pixel-btn {
+        width: 100%;
+        min-height: 46px;
+      }
+    }
+
+    /* Mobile Landscape (Purpose-built horizontal composition, NOT rotated portrait) */
+    @media (orientation: landscape) and (max-height: 580px) and (max-width: 1024px) {
+      .makers-screen.active {
+        height: 100%;
+        min-height: 0;
+        overflow: hidden;
+      }
+      .makers-hud {
+        position: static;
+        flex-wrap: nowrap;
+        padding: 4px max(10px, env(safe-area-inset-right)) 4px max(10px, env(safe-area-inset-left));
+        min-height: 40px;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+      .makers-hud .hud-subtitle {
+        display: none;
+      }
+      .makers-nav-strip {
+        order: 0;
+        width: auto;
+        flex: 1 1 auto;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        gap: 4px;
+      }
+      .makers-nav-btn {
+        min-height: 28px;
+        padding: 3px 8px;
+        font-size: 10.5px;
+        flex-shrink: 0;
+      }
+      .makers-hud .hud-actions {
+        width: auto;
+        flex-shrink: 0;
+      }
+      .makers-hud .hud-actions .pixel-btn {
+        min-height: 28px;
+        padding: 3px 9px;
+        font-size: 10.5px;
+      }
+      .makers-scroll-area {
+        flex: 1 1 0;
+        min-height: 0;
+        overflow-y: auto;
+        padding: 8px max(12px, env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+      }
+      .makers-container {
+        padding: 0;
+        gap: 14px;
+      }
+      .makers-hero-frame {
+        min-height: 158px;
+        padding: 10px 14px;
+        justify-content: flex-start;
+      }
+      .makers-hero-plaque {
+        max-width: 100%;
+        padding: 10px 14px;
+        text-align: left;
+        align-items: flex-start;
+        gap: 5px;
+      }
+      .makers-hero-title {
+        font-size: 22px;
+      }
+      .makers-hero-subtitle {
+        font-size: 12.5px;
+      }
+      .makers-hero-desc {
+        font-size: 11.5px;
+        line-height: 1.4;
+      }
+      .makers-hero-metrics {
+        justify-content: flex-start;
+        gap: 6px;
+      }
+      .makers-metric-chip {
+        padding: 3px 8px;
+        font-size: 10.5px;
+      }
+      .makers-section {
+        gap: 9px;
+        scroll-margin-top: 8px;
+      }
+      .makers-section-head {
+        padding: 7px 11px;
+      }
+      .makers-section-num {
+        min-width: 28px;
+        height: 28px;
+        font-size: 12px;
+      }
+      .makers-section-title {
+        font-size: 15px;
+      }
+      .makers-section-sub {
+        font-size: 11px;
+      }
+      /* Horizontal creator cards: photo beside info */
+      .makers-creators-grid {
+        grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+        gap: 10px;
+      }
+      .maker-card {
+        display: grid;
+        grid-template-columns: 104px minmax(0, 1fr);
+        gap: 8px 12px;
+        padding: 10px 12px;
+        align-items: start;
+      }
+      .maker-card-top {
+        display: contents;
+      }
+      .maker-portrait-frame {
+        grid-column: 1;
+        grid-row: 1 / span 2;
+        width: 104px;
+        height: 104px;
+      }
+      .maker-identity {
+        grid-column: 2;
+        align-items: flex-start;
+        text-align: left;
+        gap: 4px;
+      }
+      .maker-badge-row {
+        justify-content: flex-start;
+      }
+      .maker-field-block {
+        grid-column: 2;
+        padding: 6px 8px;
+      }
+      .maker-field-text {
+        font-size: 11.5px;
+        line-height: 1.4;
+      }
+      .maker-quote-box {
+        grid-column: 1 / -1;
+        padding: 7px 10px;
+        font-size: 11.5px;
+      }
+      .maker-contacts-row {
+        grid-column: 1 / -1;
+        padding-top: 5px;
+      }
+      .maker-contact-btn {
+        min-height: 32px;
+        padding: 4px 9px;
+        font-size: 11px;
+      }
+      .makers-contrib-grid,
+      .makers-timeline,
+      .makers-tech-grid,
+      .makers-contact-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+      }
+      .makers-closing-plaque {
+        padding: 14px 16px;
+        gap: 8px;
+      }
+      .makers-closing-actions .pixel-btn {
+        width: auto;
+        min-height: 36px;
+        padding: 5px 14px;
+        font-size: 12px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .makers-scroll-area { scroll-behavior: auto; }
+      .makers-nav-btn,
+      .maker-card,
+      .maker-contact-btn,
+      .makers-timeline-item,
+      .makers-tech-card {
+        transition: none !important;
+      }
+      .makers-nav-btn:hover,
+      .maker-card:hover,
+      .maker-contact-btn:hover,
+      .makers-timeline-item:hover,
+      .makers-tech-card:hover {
+        transform: none !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -2466,6 +3595,7 @@
               <button id="btn-title-learning" class="pixel-btn pixel-btn-wood title-btn-lg" type="button" data-i18n="btn_learning">Evaluasi Belajar</button>
               <button id="btn-title-tutorial" class="pixel-btn pixel-btn-wood title-btn-lg" type="button" data-i18n="btn_howto">Cara Bermain</button>
               <button id="btn-title-settings" class="pixel-btn pixel-btn-wood title-btn-lg" type="button" data-i18n="btn_settings">Pengaturan</button>
+              <button id="btn-title-makers" class="pixel-btn pixel-btn-wood title-btn-lg" type="button" data-i18n="btn_makers">Tentang Kreator</button>
               <button id="btn-title-share" class="pixel-btn title-btn-lg" type="button" data-i18n="btn_share">Bagikan Gim</button>
             </div>
             <div id="title-share-feedback" class="share-feedback" aria-live="polite"></div>
@@ -2554,6 +3684,138 @@
           <div id="map-chapter-tabs" class="chapter-tabs" role="tablist" aria-label="Pilih Bab Tematik"></div>
           <div id="map-chapter-banner" class="chapter-banner"></div>
           <div id="map-grid" class="map-grid"></div>
+        </div>
+      </section>
+
+      <!-- 3B. HALAMAN KHUSUS PENGEMBANG: THE MAKERS -->
+      <section id="makers-screen" class="makers-screen" aria-label="The Makers — A Journey Behind the Creation" style="display: none;">
+        <header class="top-hud makers-hud">
+          <div class="hud-brand">
+            <div class="hud-logo-icon" aria-hidden="true">
+              <canvas data-sprite="scroll" data-scale="2" width="32" height="32"></canvas>
+            </div>
+            <div class="hud-title-wrap">
+              <span class="hud-title">THE MAKERS</span>
+              <span class="hud-subtitle" data-makers-i18n="hud_sub">A Journey Behind the Creation</span>
+            </div>
+          </div>
+          <nav class="makers-nav-strip" aria-label="Navigasi Bagian The Makers">
+            <button class="makers-nav-btn active" type="button" data-makers-jump="makers-hero">The Makers</button>
+            <button class="makers-nav-btn" type="button" data-makers-jump="makers-creators">Kreator</button>
+            <button class="makers-nav-btn" type="button" data-makers-jump="makers-contributions">Kontribusi</button>
+            <button class="makers-nav-btn" type="button" data-makers-jump="makers-timeline">Perjalanan</button>
+            <button class="makers-nav-btn" type="button" data-makers-jump="makers-tech">Teknologi</button>
+            <button class="makers-nav-btn" type="button" data-makers-jump="makers-contact">Kontak</button>
+            <button class="makers-nav-btn" type="button" data-makers-jump="makers-closing">Penutup</button>
+          </nav>
+          <div class="hud-actions">
+            <button id="btn-makers-back-context" class="pixel-btn pixel-btn-green" type="button" style="display: none;">Kembali ke Permainan</button>
+            <button id="btn-makers-back-title" class="pixel-btn pixel-btn-gold" type="button">Menu Utama</button>
+          </div>
+        </header>
+
+        <div id="makers-scroll-area" class="makers-scroll-area">
+          <div class="makers-container">
+            <!-- 1. THE MAKERS (OPENING) -->
+            <section id="makers-hero" class="makers-hero-frame" aria-labelledby="makers-hero-title">
+              <canvas id="makers-bg-canvas" class="makers-bg-canvas" width="480" height="210"></canvas>
+              <div class="makers-hero-scrim" aria-hidden="true"></div>
+              <div class="makers-hero-plaque">
+                <div id="makers-hero-kicker" class="makers-hero-kicker">Ancient Merchant: Jejak Barter Nusantara</div>
+                <h1 id="makers-hero-title" class="makers-hero-title">THE MAKERS</h1>
+                <div id="makers-hero-subtitle" class="makers-hero-subtitle">A Journey Behind the Creation</div>
+                <p id="makers-hero-desc" class="makers-hero-desc"></p>
+                <div id="makers-hero-metrics" class="makers-hero-metrics"></div>
+              </div>
+            </section>
+
+            <!-- 2. MEET THE CREATORS -->
+            <section id="makers-creators" class="makers-section" aria-labelledby="makers-sec-creators-title">
+              <div class="makers-section-head">
+                <div class="makers-section-title-group">
+                  <span class="makers-section-num" aria-hidden="true">02</span>
+                  <div>
+                    <h2 id="makers-sec-creators-title" class="makers-section-title">Meet the Creators</h2>
+                    <div class="makers-section-sub">Tiga kreator di balik kelahiran dunia niaga Nusantara</div>
+                  </div>
+                </div>
+              </div>
+              <div id="makers-creators-grid" class="makers-creators-grid"></div>
+            </section>
+
+            <!-- 3. OUR CONTRIBUTIONS -->
+            <section id="makers-contributions" class="makers-section" aria-labelledby="makers-sec-contrib-title">
+              <div class="makers-section-head">
+                <div class="makers-section-title-group">
+                  <span class="makers-section-num" aria-hidden="true">03</span>
+                  <div>
+                    <h2 id="makers-sec-contrib-title" class="makers-section-title">Our Contributions</h2>
+                    <div class="makers-section-sub">Peran, tanggung jawab, dan kontribusi masing-masing anggota tim</div>
+                  </div>
+                </div>
+              </div>
+              <div id="makers-contrib-grid" class="makers-contrib-grid"></div>
+            </section>
+
+            <!-- 4. BEHIND THE CREATION -->
+            <section id="makers-timeline" class="makers-section" aria-labelledby="makers-sec-timeline-title">
+              <div class="makers-section-head">
+                <div class="makers-section-title-group">
+                  <span class="makers-section-num" aria-hidden="true">04</span>
+                  <div>
+                    <h2 id="makers-sec-timeline-title" class="makers-section-title">Behind the Creation</h2>
+                    <div class="makers-section-sub">Linimasa perjalanan pengembangan dari konsep hingga rilis</div>
+                  </div>
+                </div>
+              </div>
+              <div id="makers-timeline-list" class="makers-timeline"></div>
+            </section>
+
+            <!-- 5. TECHNOLOGY -->
+            <section id="makers-tech" class="makers-section" aria-labelledby="makers-sec-tech-title">
+              <div class="makers-section-head">
+                <div class="makers-section-title-group">
+                  <span class="makers-section-num" aria-hidden="true">05</span>
+                  <div>
+                    <h2 id="makers-sec-tech-title" class="makers-section-title">Technology</h2>
+                    <div class="makers-section-sub">Fondasi teknis 16-bit HD-2D, audio prosedural, &amp; arsitektur berkas tunggal</div>
+                  </div>
+                </div>
+              </div>
+              <div id="makers-tech-grid" class="makers-tech-grid"></div>
+            </section>
+
+            <!-- 6. GET IN TOUCH -->
+            <section id="makers-contact" class="makers-section" aria-labelledby="makers-sec-contact-title">
+              <div class="makers-section-head">
+                <div class="makers-section-title-group">
+                  <span class="makers-section-num" aria-hidden="true">06</span>
+                  <div>
+                    <h2 id="makers-sec-contact-title" class="makers-section-title">Get in Touch</h2>
+                    <div class="makers-section-sub">Kontak resmi, portofolio, &amp; kanal tautan para kreator</div>
+                  </div>
+                </div>
+              </div>
+              <div id="makers-contact-grid" class="makers-contact-grid"></div>
+              <div id="makers-thanks-box" class="makers-thanks-panel"></div>
+            </section>
+
+            <!-- 7. CLOSING -->
+            <section id="makers-closing" class="makers-section" aria-labelledby="makers-closing-title">
+              <div class="makers-closing-plaque">
+                <div class="makers-closing-seal" aria-hidden="true">
+                  <canvas data-sprite="sword" data-scale="2" width="32" height="32"></canvas>
+                </div>
+                <h2 id="makers-closing-title" class="makers-closing-title">Terima Kasih Telah Berlayar Bersama Kami</h2>
+                <p id="makers-closing-text" class="makers-closing-text"></p>
+                <div class="makers-closing-actions">
+                  <button id="btn-makers-closing-context" class="pixel-btn pixel-btn-green title-btn-lg" type="button" style="display: none;">Lanjutkan Permainan</button>
+                  <button id="btn-makers-closing-map" class="pixel-btn pixel-btn-wood title-btn-lg" type="button">Buka Peta Perjalanan</button>
+                  <button id="btn-makers-closing-title" class="pixel-btn pixel-btn-gold title-btn-lg" type="button">Kembali ke Menu Utama</button>
+                </div>
+              </div>
+            </section>
+          </div>
         </div>
       </section>
 
@@ -3949,6 +5211,7 @@
           btn_learning: "Evaluasi Belajar",
           btn_howto: "Cara Bermain",
           btn_settings: "Pengaturan",
+          btn_makers: "Tentang Kreator",
           btn_share: "Bagikan Gim",
           title_hint: "6 Bab · 20 Level + Bonus · Barter Berantai · Cuaca & Rumor · Negosiasi Opsional · Enter/Spasi Mulai",
           hud_map: "Peta",
@@ -3974,6 +5237,7 @@
           btn_learning: "Learning Eval",
           btn_howto: "How to Play",
           btn_settings: "Settings",
+          btn_makers: "About the Makers",
           btn_share: "Share Game",
           title_hint: "6 Chapters · 20 Levels + Bonus · Chain Barter · Weather & Rumors · Optional Bargaining · Enter/Space Start",
           hud_map: "Map",
@@ -5353,28 +6617,153 @@
       ];
 
       /* =====================================================================
-         EASTER EGG PENGEMBANG — Ubah foto (URL), nama, peran, & pesan di sini!
-         Cukup isi properti photoUrl dengan tautan gambar (https://... atau assets/...)
+         KONFIGURASI TERPUSAT KREATOR: THE MAKERS (DEVELOPER_TRIBUTE)
+         ---------------------------------------------------------------------
+         Ubah data identitas, foto, peran, kontribusi, kutipan, & kontak di sini:
+         - photo: Isi URL gambar (https://...), jalur aset lokal (assets/...),
+                  Data URI base64 (data:image/...), atau "#id-img-html" untuk
+                  gambar lokal yang di-embed langsung di HTML.
+                  Kosongkan ("") untuk menampilkan avatar piksel fallback.
+         - contacts: Isi whatsapp, instagram, github, portfolio, website, atau
+                     custom: [{ label: "LinkedIn", url: "https://..." }].
+                     Tombol kontak hanya tampil untuk tautan yang sudah diisi.
          ===================================================================== */
       var DEVELOPER_TRIBUTE = {
-        bannerTitle: "Catatan Rahasia Dibalik Layar",
-        bannerText: "Terima kasih sudah menemukan ruang rahasia ini! Gim Ancient Merchant: Jejak Barter Nusantara diracik dengan sepenuh hati untuk mengenalkan konsep ekonomi barter, kelangkaan, dan biaya peluang melalui kearifan lokal Nusantara.",
+        pageKicker: "Ancient Merchant: Jejak Barter Nusantara",
+        pageTitle: "THE MAKERS",
+        pageSubtitle: "A Journey Behind the Creation",
+        bannerTitle: "Para Peracik Dunia Niaga Nusantara",
+        bannerText: "Ancient Merchant: Jejak Barter Nusantara dirancang untuk mengenalkan konsep ekonomi barter, kelangkaan, dan biaya peluang melalui estetika 16-bit HD-2D serta kearifan lokal pesisir Nusantara.",
+        heroMetrics: [
+          "3 Kreator Nusantara",
+          "6 Bab · 20+1 Level",
+          "16-Bit HD-2D WebGL2"
+        ],
         members: [
           {
-            name: "Mikhayl & Tim Kreator",
-            role: "Penggagas & Pengembang Utama",
-            initials: "MK",
-            photoUrl: "",
-            message: "Semoga perjalanan niaga Raka dari Teluk Tomini hingga Benteng Otanaha menginspirasi kamu untuk selalu cermat menimbang setiap pilihan dan biaya peluang!"
+            name: "Muhammad Yusuf Lauma",
+            nickname: "[Placeholder Nama Panggilan — isi di DEVELOPER_TRIBUTE]",
+            gender: "Laki-laki",
+            initials: "MYL",
+            photo: "assets/MUHAMMAD_YUSUF_LAUMA.webp",
+            photoRotate: -90,
+            photoPosition: "center center",
+            bio: "[Placeholder biografi personal — silakan lengkapi deskripsi singkat Muhammad Yusuf Lauma melalui konfigurasi DEVELOPER_TRIBUTE.]",
+            role: "[Placeholder Peran Pengembangan]",
+            contribution: "[Placeholder penjelasan kontribusi & tanggung jawab dalam pengembangan gim — dapat diperbarui langsung di DEVELOPER_TRIBUTE.]",
+            quote: "[Placeholder kutipan atau pesan personal kreator — dapat diperbarui melalui DEVELOPER_TRIBUTE.]",
+            contacts: {
+              whatsapp: "",
+              instagram: "",
+              github: "",
+              portfolio: "",
+              website: "",
+              custom: []
+            }
           },
           {
-            name: "Kolaborator Audio & Kisah",
-            role: "Pengisi Suara, Musik & Riset Budaya",
-            initials: "NB",
-            photoUrl: "",
-            message: "Setiap dialog pedagang, irama pasar 16-bit, dan nama komoditas Nusantara dirangkai agar belajar ekonomi terasa hangat dan dekat dengan kehidupan kita."
+            name: "Nabil Izzul Haq Salihi",
+            nickname: "[Placeholder Nama Panggilan — isi di DEVELOPER_TRIBUTE]",
+            gender: "Laki-laki",
+            initials: "NIHS",
+            photo: "assets/NABIL_IZZUL_HAQ_SALIHI.webp",
+            photoPosition: "center 20%",
+            bio: "[Placeholder biografi personal — silakan lengkapi deskripsi singkat Nabil Izzul Haq Salihi melalui konfigurasi DEVELOPER_TRIBUTE.]",
+            role: "[Placeholder Peran Pengembangan]",
+            contribution: "[Placeholder penjelasan kontribusi & tanggung jawab dalam pengembangan gim — dapat diperbarui langsung di DEVELOPER_TRIBUTE.]",
+            quote: "[Placeholder kutipan atau pesan personal kreator — dapat diperbarui melalui DEVELOPER_TRIBUTE.]",
+            contacts: {
+              whatsapp: "",
+              instagram: "",
+              github: "",
+              portfolio: "",
+              website: "",
+              custom: []
+            }
+          },
+          {
+            name: "Ain Tahir",
+            nickname: "[Placeholder Nama Panggilan — isi di DEVELOPER_TRIBUTE]",
+            gender: "Perempuan",
+            initials: "AT",
+            photo: "assets/AIN_TAHIR.webp",
+            photoPosition: "center center",
+            bio: "[Placeholder biografi personal — silakan lengkapi deskripsi singkat Ain Tahir melalui konfigurasi DEVELOPER_TRIBUTE.]",
+            role: "[Placeholder Peran Pengembangan]",
+            contribution: "[Placeholder penjelasan kontribusi & tanggung jawab dalam pengembangan gim — dapat diperbarui langsung di DEVELOPER_TRIBUTE.]",
+            quote: "[Placeholder kutipan atau pesan personal kreator — dapat diperbarui melalui DEVELOPER_TRIBUTE.]",
+            contacts: {
+              whatsapp: "",
+              instagram: "",
+              github: "",
+              portfolio: "",
+              website: "",
+              custom: []
+            }
           }
         ],
+        timeline: [
+          {
+            phase: "Tahap 01",
+            title: "Perancangan Ekonomi Barter & Kurikulum Lokal",
+            summary: "Merumuskan 6 bab perjalanan dari Desa Pesisir Teluk Tomini hingga Benteng Otanaha dengan mekanik kelangkaan, biaya peluang, rumor pasar, dan komoditas mudah rusak."
+          },
+          {
+            phase: "Tahap 02",
+            title: "Estetika 16-Bit HD-2D & Identitas Visual Nusantara",
+            summary: "Membangun bingkai kayu ukir, panel perkamen, ornamen emas, serta pipeline shader WebGL2 + Canvas 2D dengan efek cahaya fajar, pantulan air Teluk Tomini, dan cuaca dinamis."
+          },
+          {
+            phase: "Tahap 03",
+            title: "Mesin Audio 16-Bit, Narasi & Dubbing Interaktif",
+            summary: "Menggabungkan komposisi musik latar, efek suara prosedural Web Audio API, dan sistem manifest dubbing dialog karakter Raka, Ka'ani, serta para pedagang."
+          },
+          {
+            phase: "Tahap 04",
+            title: "Optimasi Multi-Perangkat & Ketahanan Offline",
+            summary: "Menyempurnakan tata letak responsif untuk desktop, tablet, dan smartphone (portrait maupun landscape) serta penyimpanan progres lokal dalam satu berkas HTML mandiri."
+          }
+        ],
+        technologies: [
+          {
+            icon: "webgl",
+            name: "WebGL2 & Canvas 2D HD-2D",
+            tag: "Grafis & Shader",
+            desc: "Rendering dual-buffer pixel art 16-bit dengan pencahayaan dinamis, pantulan air, partikel hujan, dan siluet pesisir Nusantara."
+          },
+          {
+            icon: "audio",
+            name: "Web Audio API & Dubbing",
+            tag: "Audio Prosedural",
+            desc: "Mesin suara chiptune 16-bit terpadu dengan pemutar musik latar dan manifest audio dialog berbasis kategori."
+          },
+          {
+            icon: "js",
+            name: "Modular Vanilla JavaScript",
+            tag: "Arsitektur Gim",
+            desc: "Pemisahan modul AMData, AMAudio, AMEngine, AMRenderer, dan AMGame tanpa ketergantungan framework berat."
+          },
+          {
+            icon: "html",
+            name: "Single-File HTML5 & CSS3",
+            tag: "Portabilitas Penuh",
+            desc: "Seluruh antarmuka, gaya responsif, dan logika permainan terbungkus dalam satu berkas index.html yang ringkas dan cepat."
+          },
+          {
+            icon: "storage",
+            name: "LocalStorage & PWA Offline",
+            tag: "Persistensi Progres",
+            desc: "Menyimpan progres bab, bintang, desa PKD, tantangan harian, dan level komunitas secara aman di perangkat pengguna."
+          },
+          {
+            icon: "server",
+            name: "Node.js & Express 4",
+            tag: "Peladen Aset",
+            desc: "Menyajikan aplikasi statis, aset multimedia, dan pemindaian manifest audio dubbing melalui server.js pada port 3000."
+          }
+        ],
+        closingTitle: "Terima Kasih Telah Menjelajahi Jejak Barter Nusantara",
+        closingMessage: "Halaman ini dapat diperbarui sewaktu-waktu melalui objek DEVELOPER_TRIBUTE untuk melengkapi foto, biografi, kontribusi, kutipan, dan kontak para kreator. Semoga petualangan niaga bersama Raka dan Ka'ani terus memberi manfaat.",
         thanksTitle: "Ucapan Terima Kasih Spesial",
         thanksList: [
           "Untuk semua pemain, pelajar, guru, dan orang tua yang telah mencoba dan membagikan gim ini.",
@@ -9324,6 +10713,7 @@
       var MarketSceneRenderer = (function () {
         var marketTarget = null;
         var titleTarget = null;
+        var makersTarget = null;
         var storyTarget = null;
         var animTime = 0;
         var lastTs = 0;
@@ -10314,6 +11704,29 @@
             });
           }
 
+          var makersScreen = document.getElementById("makers-screen");
+          if (makersTarget && makersScreen && makersScreen.style.display !== "none") {
+            makersTarget.dCtx.imageSmoothingEnabled = false;
+            drawBackdropScene(makersTarget.dCtx, makersTarget.mCtx, makersTarget.diffuse.width, makersTarget.diffuse.height, animTime, false, "otanaha", true, "golden", null, { weather: "sunny", villageLevels: state ? state.villageLevels : {} });
+            drawSeagulls(makersTarget.dCtx, false);
+            makersTarget.present({
+              time: animTime,
+              hd2d: hd2d,
+              isRainy: false,
+              isValley: false,
+              isDawn: true,
+              sunX: 426 / makersTarget.diffuse.width,
+              sunY: 20 / makersTarget.diffuse.height,
+              waterTop: 64 / makersTarget.diffuse.height,
+              waterBot: 92 / makersTarget.diffuse.height,
+              lights: [
+                [144 / 480, 79 / 210, 0.55, 0.22],
+                [288 / 480, 79 / 210, 0.55, 0.22],
+                [0, 0, 0, 0.1]
+              ]
+            });
+          }
+
           var storyScreen = document.getElementById("story-screen");
           if (storyTarget && storyScreen && storyScreen.style.display !== "none") {
             storyTarget.dCtx.imageSmoothingEnabled = false;
@@ -10414,6 +11827,7 @@
             storyInfoProvider = getStoryInfoFn || null;
             marketTarget = createHD2DTarget(document.getElementById("market-canvas"));
             titleTarget = createHD2DTarget(document.getElementById("title-bg-canvas"));
+            makersTarget = createHD2DTarget(document.getElementById("makers-bg-canvas"));
             storyTarget = createHD2DTarget(document.getElementById("story-scene-canvas"));
 
             if (marketTarget && marketTarget.canvas) {
@@ -10732,7 +12146,7 @@
           if (splash && screenName !== "splash-screen") {
             splash.style.display = "none";
           }
-          var screens = ["title-screen", "story-screen", "map-screen", "game-shell"];
+          var screens = ["title-screen", "story-screen", "map-screen", "makers-screen", "game-shell"];
           for (var i = 0; i < screens.length; i++) {
             var el = document.getElementById(screens[i]);
             if (!el) continue;
@@ -10747,6 +12161,7 @@
           if (screenName === "title-screen") setGameState("title");
           else if (screenName === "story-screen") setGameState("story");
           else if (screenName === "map-screen") setGameState("map");
+          else if (screenName === "makers-screen") setGameState("makers");
           else if (screenName === "game-shell") setGameState("playing");
         }
 
@@ -12276,6 +13691,457 @@
           openModal("modal-failure");
         }
 
+        function computeInitials(name, explicitInitials) {
+          if (explicitInitials && String(explicitInitials).trim()) {
+            return String(explicitInitials).trim().slice(0, 4).toUpperCase();
+          }
+          var parts = String(name || "AM").trim().split(/\s+/);
+          var out = "";
+          for (var i = 0; i < parts.length && out.length < 3; i++) {
+            if (parts[i]) out += parts[i].charAt(0).toUpperCase();
+          }
+          return out || "AM";
+        }
+
+        function resolveCreatorPhotoSrc(rawPhoto) {
+          var src = rawPhoto ? String(rawPhoto).trim() : "";
+          if (!src) return "";
+          if (src.charAt(0) === "#") {
+            var embeddedEl = document.getElementById(src.slice(1));
+            if (embeddedEl && embeddedEl.tagName && embeddedEl.tagName.toLowerCase() === "img" && embeddedEl.getAttribute("src")) {
+              return embeddedEl.getAttribute("src");
+            }
+            return "";
+          }
+          if (
+            /^https?:\/\//i.test(src) ||
+            /^data:image\/(png|jpe?g|webp|gif|svg\+xml|avif);/i.test(src) ||
+            /^(?:\.?\/)?assets\//i.test(src)
+          ) {
+            return src;
+          }
+          return "";
+        }
+
+        function buildCreatorFallbackEl(member) {
+          var wrap = document.createElement("div");
+          wrap.className = "maker-portrait-fallback";
+          var isFemale = String(member.gender || "").toLowerCase().indexOf("perempuan") !== -1;
+          var svgHtml = isFemale
+            ? "<svg viewBox='0 0 32 32' aria-hidden='true'><rect x='9' y='5' width='14' height='13' fill='#2a1a12'/><rect x='11' y='7' width='10' height='10' fill='#e8b88a'/><rect x='8' y='11' width='3' height='10' fill='#2a1a12'/><rect x='21' y='11' width='3' height='10' fill='#2a1a12'/><rect x='13' y='11' width='2' height='2' fill='#231710'/><rect x='17' y='11' width='2' height='2' fill='#231710'/><rect x='10' y='4' width='12' height='3' fill='#d39a2b'/><rect x='8' y='19' width='16' height='10' fill='#2a7b9b'/><rect x='13' y='19' width='6' height='10' fill='#f2cb57'/></svg>"
+            : "<svg viewBox='0 0 32 32' aria-hidden='true'><rect x='10' y='5' width='12' height='5' fill='#231710'/><rect x='11' y='8' width='10' height='9' fill='#e8b88a'/><rect x='13' y='11' width='2' height='2' fill='#231710'/><rect x='17' y='11' width='2' height='2' fill='#231710'/><rect x='9' y='4' width='14' height='2' fill='#b9824f'/><rect x='8' y='19' width='16' height='10' fill='#4a2c18'/><rect x='13' y='19' width='6' height='10' fill='#d39a2b'/></svg>";
+          var init = computeInitials(member.name, member.initials);
+          wrap.innerHTML = svgHtml + "<span class='maker-fallback-initials'>" + escapeHtml(init) + "</span>";
+          return wrap;
+        }
+
+        function createCreatorPhotoFrame(member, frameClass, imgClass) {
+          var frame = document.createElement("div");
+          frame.className = frameClass;
+          var resolvedSrc = resolveCreatorPhotoSrc(member.photo || member.photoUrl);
+          if (resolvedSrc) {
+            var img = document.createElement("img");
+            img.className = imgClass;
+            img.alt = "Foto profil " + (member.name || "Kreator");
+            img.loading = "lazy";
+            img.setAttribute("referrerpolicy", "no-referrer");
+            if (member.photoPosition) {
+              img.style.objectPosition = String(member.photoPosition);
+            }
+            if (typeof member.photoRotate === "number" && member.photoRotate !== 0) {
+              img.style.transform = "rotate(" + member.photoRotate + "deg)";
+            }
+            img.src = resolvedSrc;
+            img.addEventListener("error", function () {
+              frame.innerHTML = "";
+              frame.appendChild(buildCreatorFallbackEl(member));
+            });
+            frame.appendChild(img);
+          } else {
+            frame.appendChild(buildCreatorFallbackEl(member));
+          }
+          return frame;
+        }
+
+        function normalizeContactHref(platform, rawVal) {
+          var val = rawVal ? String(rawVal).trim() : "";
+          if (!val) return "";
+          if (/^https?:\/\//i.test(val)) return val;
+          if (platform === "whatsapp") {
+            var digits = val.replace(/[^0-9]/g, "");
+            if (digits.length >= 7) {
+              if (digits.charAt(0) === "0") digits = "62" + digits.slice(1);
+              return "https://wa.me/" + digits;
+            }
+            return "";
+          }
+          if (platform === "instagram") {
+            var igHandle = val.replace(/^@/, "").replace(/^\/+|\/+$/g, "");
+            return igHandle ? "https://instagram.com/" + encodeURIComponent(igHandle) : "";
+          }
+          if (platform === "github") {
+            var ghHandle = val.replace(/^@/, "").replace(/^\/+|\/+$/g, "");
+            return ghHandle ? "https://github.com/" + encodeURIComponent(ghHandle) : "";
+          }
+          if (/^[a-z0-9.-]+\.[a-z]{2,}(\/.*)?$/i.test(val)) {
+            return "https://" + val;
+          }
+          return "";
+        }
+
+        function getPlatformSvg(platform) {
+          if (platform === "whatsapp") {
+            return "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z'/></svg>";
+          }
+          if (platform === "instagram") {
+            return "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect x='2' y='2' width='20' height='20' rx='5' ry='5'/><path d='M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z'/><line x1='17.5' y1='6.5' x2='17.51' y2='6.5'/></svg>";
+          }
+          if (platform === "github") {
+            return "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22'/></svg>";
+          }
+          if (platform === "portfolio") {
+            return "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect x='2' y='7' width='20' height='14' rx='2' ry='2'/><path d='M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16'/></svg>";
+          }
+          return "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='12' r='10'/><line x1='2' y1='12' x2='22' y2='12'/><path d='M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z'/></svg>";
+        }
+
+        function buildCreatorContactItems(member) {
+          var c = member && member.contacts ? member.contacts : {};
+          var items = [];
+          var std = [
+            { key: "whatsapp", label: "WhatsApp" },
+            { key: "instagram", label: "Instagram" },
+            { key: "github", label: "GitHub" },
+            { key: "portfolio", label: "Portofolio" },
+            { key: "website", label: "Website" }
+          ];
+          for (var i = 0; i < std.length; i++) {
+            var href = normalizeContactHref(std[i].key, c[std[i].key]);
+            if (href) {
+              items.push({ platform: std[i].key, label: std[i].label, href: href });
+            }
+          }
+          if (Array.isArray(c.custom)) {
+            for (var k = 0; k < c.custom.length; k++) {
+              var cu = c.custom[k];
+              if (cu && cu.url) {
+                var cHref = normalizeContactHref("custom", cu.url);
+                if (cHref) {
+                  items.push({ platform: "custom", label: String(cu.label || "Tautan").trim(), href: cHref });
+                }
+              }
+            }
+          } else {
+            var known = { whatsapp: 1, instagram: 1, github: 1, portfolio: 1, website: 1, custom: 1 };
+            var keys = Object.keys(c);
+            for (var j = 0; j < keys.length; j++) {
+              var kName = keys[j];
+              if (known[kName]) continue;
+              var extraHref = normalizeContactHref("custom", c[kName]);
+              if (extraHref) {
+                items.push({ platform: "custom", label: kName, href: extraHref });
+              }
+            }
+          }
+          return items;
+        }
+
+        function createContactButtonsRow(items) {
+          if (!items || !items.length) return null;
+          var row = document.createElement("div");
+          row.className = "maker-contacts-row";
+          for (var i = 0; i < items.length; i++) {
+            var item = items[i];
+            var a = document.createElement("a");
+            a.className = "maker-contact-btn";
+            a.href = item.href;
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+            a.innerHTML = getPlatformSvg(item.platform) + "<span>" + escapeHtml(item.label) + "</span>";
+            row.appendChild(a);
+          }
+          return row;
+        }
+
+        function isPlaceholderValue(val) {
+          var s = val ? String(val).trim() : "";
+          return !s || s.indexOf("[Placeholder") === 0 || s.indexOf("[Isi") === 0;
+        }
+
+        function getTechSvg(iconKey) {
+          if (iconKey === "webgl") {
+            return "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>";
+          }
+          if (iconKey === "audio") {
+            return "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M9 18V5l12-2v13'/><circle cx='6' cy='18' r='3'/><circle cx='18' cy='16' r='3'/></svg>";
+          }
+          if (iconKey === "js") {
+            return "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><polyline points='16 18 22 12 16 6'/><polyline points='8 6 2 12 8 18'/></svg>";
+          }
+          if (iconKey === "html") {
+            return "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/><polyline points='14 2 14 8 20 8'/></svg>";
+          }
+          if (iconKey === "storage") {
+            return "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><ellipse cx='12' cy='5' rx='9' ry='3'/><path d='M21 12c0 1.66-4 3-9 3s-9-1.34-9-3'/><path d='M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5'/></svg>";
+          }
+          return "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><rect x='2' y='2' width='20' height='8' rx='2'/><rect x='2' y='14' width='20' height='8' rx='2'/><line x1='6' y1='6' x2='6.01' y2='6'/><line x1='6' y1='18' x2='6.01' y2='18'/></svg>";
+        }
+
+        function renderMakersPage(returnScreen) {
+          var tribute = Data.DEVELOPER_TRIBUTE || {};
+          var members = Array.isArray(tribute.members) ? tribute.members : [];
+
+          var kickerEl = document.getElementById("makers-hero-kicker");
+          var titleEl = document.getElementById("makers-hero-title");
+          var subEl = document.getElementById("makers-hero-subtitle");
+          var descEl = document.getElementById("makers-hero-desc");
+          var metricsEl = document.getElementById("makers-hero-metrics");
+          if (kickerEl) kickerEl.textContent = tribute.pageKicker || "Ancient Merchant: Jejak Barter Nusantara";
+          if (titleEl) titleEl.textContent = tribute.pageTitle || "THE MAKERS";
+          if (subEl) subEl.textContent = tribute.pageSubtitle || "A Journey Behind the Creation";
+          if (descEl) descEl.textContent = tribute.bannerText || "";
+          if (metricsEl) {
+            metricsEl.innerHTML = "";
+            var metrics = Array.isArray(tribute.heroMetrics) ? tribute.heroMetrics : [];
+            for (var mIdx = 0; mIdx < metrics.length; mIdx++) {
+              var chip = document.createElement("span");
+              chip.className = "makers-metric-chip";
+              chip.textContent = metrics[mIdx];
+              metricsEl.appendChild(chip);
+            }
+          }
+
+          var creatorsGrid = document.getElementById("makers-creators-grid");
+          if (creatorsGrid) {
+            creatorsGrid.innerHTML = "";
+            for (var i = 0; i < members.length; i++) {
+              (function (member) {
+                var card = document.createElement("article");
+                card.className = "maker-card";
+
+                var top = document.createElement("div");
+                top.className = "maker-card-top";
+                top.appendChild(createCreatorPhotoFrame(member, "maker-portrait-frame", "maker-portrait-img"));
+
+                var identity = document.createElement("div");
+                identity.className = "maker-identity";
+
+                var nameEl = document.createElement("h3");
+                nameEl.className = "maker-name";
+                nameEl.textContent = member.name || "Kreator";
+                identity.appendChild(nameEl);
+
+                var badges = document.createElement("div");
+                badges.className = "maker-badge-row";
+
+                var nickTag = document.createElement("span");
+                nickTag.className = "maker-tag";
+                nickTag.textContent = "Panggilan: " + (member.nickname || "[Belum diisi]");
+                badges.appendChild(nickTag);
+
+                var genderTag = document.createElement("span");
+                genderTag.className = "maker-tag maker-tag-gender";
+                genderTag.textContent = member.gender || "—";
+                badges.appendChild(genderTag);
+                identity.appendChild(badges);
+
+                var roleEl = document.createElement("div");
+                roleEl.className = "maker-role-badge";
+                roleEl.textContent = member.role || "[Placeholder Peran Pengembangan]";
+                identity.appendChild(roleEl);
+
+                top.appendChild(identity);
+                card.appendChild(top);
+
+                var bioBlock = document.createElement("div");
+                bioBlock.className = "maker-field-block";
+                var bioLabel = document.createElement("div");
+                bioLabel.className = "maker-field-label";
+                bioLabel.textContent = "Biografi Singkat";
+                var bioText = document.createElement("p");
+                var bioVal = member.bio || "[Placeholder biografi personal — silakan lengkapi di DEVELOPER_TRIBUTE.]";
+                bioText.className = "maker-field-text" + (isPlaceholderValue(bioVal) ? " is-placeholder" : "");
+                bioText.textContent = bioVal;
+                bioBlock.appendChild(bioLabel);
+                bioBlock.appendChild(bioText);
+                card.appendChild(bioBlock);
+
+                var quoteBox = document.createElement("blockquote");
+                var quoteVal = member.quote || member.message || "[Placeholder kutipan atau pesan personal kreator.]";
+                quoteBox.className = "maker-quote-box" + (isPlaceholderValue(quoteVal) ? " is-placeholder" : "");
+                quoteBox.textContent = "“" + quoteVal + "”";
+                card.appendChild(quoteBox);
+
+                var contactItems = buildCreatorContactItems(member);
+                var contactRow = createContactButtonsRow(contactItems);
+                if (contactRow) {
+                  card.appendChild(contactRow);
+                }
+
+                creatorsGrid.appendChild(card);
+              })(members[i]);
+            }
+          }
+
+          var contribGrid = document.getElementById("makers-contrib-grid");
+          if (contribGrid) {
+            contribGrid.innerHTML = "";
+            for (var cIdx = 0; cIdx < members.length; cIdx++) {
+              (function (member) {
+                var cCard = document.createElement("article");
+                cCard.className = "maker-contrib-card";
+
+                var head = document.createElement("div");
+                head.className = "maker-contrib-head";
+
+                var badge = document.createElement("div");
+                badge.className = "maker-mini-badge";
+                badge.textContent = computeInitials(member.name, member.initials);
+                head.appendChild(badge);
+
+                var meta = document.createElement("div");
+                var cName = document.createElement("div");
+                cName.className = "maker-contrib-name";
+                cName.textContent = member.name || "Kreator";
+                var cRole = document.createElement("div");
+                cRole.className = "maker-contrib-role";
+                cRole.textContent = (member.role || "[Placeholder Peran]") + " · " + (member.gender || "");
+                meta.appendChild(cName);
+                meta.appendChild(cRole);
+                head.appendChild(meta);
+                cCard.appendChild(head);
+
+                var body = document.createElement("div");
+                var contribVal = member.contribution || "[Placeholder kontribusi & tanggung jawab kreator — silakan lengkapi di DEVELOPER_TRIBUTE.]";
+                body.className = "maker-contrib-body" + (isPlaceholderValue(contribVal) ? " is-placeholder" : "");
+                body.textContent = contribVal;
+                cCard.appendChild(body);
+
+                contribGrid.appendChild(cCard);
+              })(members[cIdx]);
+            }
+          }
+
+          var timelineEl = document.getElementById("makers-timeline-list");
+          if (timelineEl) {
+            timelineEl.innerHTML = "";
+            var timeline = Array.isArray(tribute.timeline) ? tribute.timeline : [];
+            for (var tIdx = 0; tIdx < timeline.length; tIdx++) {
+              var step = timeline[tIdx];
+              var item = document.createElement("article");
+              item.className = "makers-timeline-item";
+              item.innerHTML =
+                "<div class='makers-phase-marker'>" + escapeHtml(step.phase || ("Tahap " + (tIdx + 1))) + "</div>" +
+                "<div class='makers-timeline-content'>" +
+                  "<h3 class='makers-timeline-title'>" + escapeHtml(step.title || "") + "</h3>" +
+                  "<p class='makers-timeline-desc'>" + escapeHtml(step.summary || "") + "</p>" +
+                "</div>";
+              timelineEl.appendChild(item);
+            }
+          }
+
+          var techGrid = document.getElementById("makers-tech-grid");
+          if (techGrid) {
+            techGrid.innerHTML = "";
+            var techs = Array.isArray(tribute.technologies) ? tribute.technologies : [];
+            for (var kIdx = 0; kIdx < techs.length; kIdx++) {
+              var tech = techs[kIdx];
+              var tCard = document.createElement("article");
+              tCard.className = "makers-tech-card";
+              tCard.innerHTML =
+                "<div class='makers-tech-head'>" +
+                  "<div class='makers-tech-icon'>" + getTechSvg(tech.icon) + "</div>" +
+                  "<div>" +
+                    "<h3 class='makers-tech-name'>" + escapeHtml(tech.name || "") + "</h3>" +
+                    "<div class='makers-tech-tag'>" + escapeHtml(tech.tag || "") + "</div>" +
+                  "</div>" +
+                "</div>" +
+                "<p class='makers-tech-desc'>" + escapeHtml(tech.desc || "") + "</p>";
+              techGrid.appendChild(tCard);
+            }
+          }
+
+          var contactGrid = document.getElementById("makers-contact-grid");
+          if (contactGrid) {
+            contactGrid.innerHTML = "";
+            for (var pIdx = 0; pIdx < members.length; pIdx++) {
+              (function (member) {
+                var pCard = document.createElement("article");
+                pCard.className = "makers-contact-card";
+
+                var head = document.createElement("div");
+                head.className = "maker-contrib-head";
+                var badge = document.createElement("div");
+                badge.className = "maker-mini-badge";
+                badge.textContent = computeInitials(member.name, member.initials);
+                head.appendChild(badge);
+
+                var meta = document.createElement("div");
+                var pName = document.createElement("div");
+                pName.className = "maker-contrib-name";
+                pName.textContent = member.name || "Kreator";
+                var pSub = document.createElement("div");
+                pSub.className = "maker-contrib-role";
+                pSub.textContent = member.role || "[Placeholder Peran]";
+                meta.appendChild(pName);
+                meta.appendChild(pSub);
+                head.appendChild(meta);
+                pCard.appendChild(head);
+
+                var items = buildCreatorContactItems(member);
+                var row = createContactButtonsRow(items);
+                if (row) {
+                  pCard.appendChild(row);
+                } else {
+                  var emptyMsg = document.createElement("div");
+                  emptyMsg.className = "makers-contact-empty";
+                  emptyMsg.textContent = "Tautan kontak belum ditambahkan (dapat diisi pada properti contacts di DEVELOPER_TRIBUTE).";
+                  pCard.appendChild(emptyMsg);
+                }
+                contactGrid.appendChild(pCard);
+              })(members[pIdx]);
+            }
+          }
+
+          var thanksEl = document.getElementById("makers-thanks-box");
+          if (thanksEl) {
+            var list = Array.isArray(tribute.thanksList) ? tribute.thanksList : [];
+            var listHtml = "";
+            for (var tx = 0; tx < list.length; tx++) {
+              listHtml += "<li>" + escapeHtml(list[tx]) + "</li>";
+            }
+            thanksEl.innerHTML =
+              "<strong style='font-family:var(--font-display);font-size:13.5px;display:block;'>" +
+              escapeHtml(tribute.thanksTitle || "Ucapan Terima Kasih") +
+              "</strong><ul>" + listHtml + "</ul>";
+          }
+
+          var closingTitleEl = document.getElementById("makers-closing-title");
+          var closingTextEl = document.getElementById("makers-closing-text");
+          if (closingTitleEl) closingTitleEl.textContent = tribute.closingTitle || "Terima Kasih";
+          if (closingTextEl) closingTextEl.textContent = tribute.closingMessage || "";
+
+          var showContextBack = returnScreen === "game-shell" || returnScreen === "map-screen" || returnScreen === "story-screen";
+          var contextBtnLabel = returnScreen === "game-shell"
+            ? "Kembali ke Permainan"
+            : (returnScreen === "map-screen" ? "Kembali ke Peta" : "Kembali ke Cerita");
+          var hudCtxBtn = document.getElementById("btn-makers-back-context");
+          var closeCtxBtn = document.getElementById("btn-makers-closing-context");
+          if (hudCtxBtn) {
+            hudCtxBtn.style.display = showContextBack ? "inline-flex" : "none";
+            hudCtxBtn.textContent = contextBtnLabel;
+          }
+          if (closeCtxBtn) {
+            closeCtxBtn.style.display = showContextBack ? "inline-flex" : "none";
+            closeCtxBtn.textContent = contextBtnLabel;
+          }
+
+          var navBtns = document.querySelectorAll(".makers-nav-btn");
+          for (var nb = 0; nb < navBtns.length; nb++) {
+            navBtns[nb].classList.toggle("active", nb === 0);
+          }
+        }
+
         function renderDevCreditsModal() {
           var tribute = Data.DEVELOPER_TRIBUTE || {};
           var bannerEl = document.getElementById("dev-credits-banner");
@@ -12300,28 +14166,7 @@
                 var top = document.createElement("div");
                 top.className = "dev-card-top";
 
-                var frame = document.createElement("div");
-                frame.className = "dev-photo-frame";
-
-                var fallback = document.createElement("span");
-                fallback.className = "dev-photo-fallback";
-                fallback.textContent = member.initials || (member.name ? member.name.slice(0, 2).toUpperCase() : "AM");
-
-                var rawUrl = member.photoUrl ? String(member.photoUrl).trim() : "";
-                if (rawUrl && (/^https?:\/\//i.test(rawUrl) || /^assets\//i.test(rawUrl))) {
-                  var img = document.createElement("img");
-                  img.className = "dev-photo-img";
-                  img.alt = "Foto " + (member.name || "Pengembang");
-                  img.setAttribute("referrerpolicy", "no-referrer");
-                  img.src = rawUrl;
-                  img.addEventListener("error", function () {
-                    frame.innerHTML = "";
-                    frame.appendChild(fallback);
-                  });
-                  frame.appendChild(img);
-                } else {
-                  frame.appendChild(fallback);
-                }
+                var frame = createCreatorPhotoFrame(member, "dev-photo-frame", "dev-photo-img");
 
                 var meta = document.createElement("div");
                 var nameEl = document.createElement("div");
@@ -12329,7 +14174,7 @@
                 nameEl.textContent = member.name || "Pengembang";
                 var roleEl = document.createElement("div");
                 roleEl.className = "dev-card-role";
-                roleEl.textContent = member.role || "Kreator";
+                roleEl.textContent = (member.role || "Kreator") + (member.gender ? " · " + member.gender : "");
                 meta.appendChild(nameEl);
                 meta.appendChild(roleEl);
 
@@ -12338,7 +14183,7 @@
 
                 var quote = document.createElement("div");
                 quote.className = "dev-quote";
-                quote.textContent = "“" + (member.message || "") + "”";
+                quote.textContent = "“" + (member.quote || member.message || "") + "”";
 
                 card.appendChild(top);
                 card.appendChild(quote);
@@ -12385,6 +14230,7 @@
           renderTitleScreen: renderTitleScreen,
           renderStoryScreen: renderStoryScreen,
           renderMapScreen: renderMapScreen,
+          renderMakersPage: renderMakersPage,
           renderTopHud: renderTopHud,
           renderMarketConditionBanner: renderMarketConditionBanner,
           renderBoothStrip: renderBoothStrip,
@@ -12423,6 +14269,7 @@
         var negState = { active: false, pos: 50, dir: 1, rafId: null, resolved: false, lastTickBucket: -1 };
         var pendingUnlockQueue = [];
         var afterFeatureUnlockCallback = null;
+        var makersReturnScreen = "title-screen";
 
         var state = {
           levelId: 1,
@@ -12993,6 +14840,48 @@
           AudioFX.updateContext("map", "sunny", "coastal", false);
         }
 
+        function detectCurrentScreenId() {
+          var ids = ["game-shell", "map-screen", "story-screen", "title-screen"];
+          for (var i = 0; i < ids.length; i++) {
+            var el = document.getElementById(ids[i]);
+            if (el && (el.classList.contains("active") || el.style.display === "flex")) {
+              return ids[i];
+            }
+          }
+          return "title-screen";
+        }
+
+        function openMakersPage(explicitReturnScreen) {
+          var current = detectCurrentScreenId();
+          makersReturnScreen = explicitReturnScreen || current || "title-screen";
+          UIManager.closeAllModals();
+          UIManager.renderMakersPage(makersReturnScreen);
+          UIManager.showScreen("makers-screen");
+          var scrollArea = document.getElementById("makers-scroll-area");
+          if (scrollArea) scrollArea.scrollTop = 0;
+          try { window.scrollTo(0, 0); } catch (e) {}
+          AudioFX.updateContext("makers", "sunny", "otanaha", true);
+        }
+
+        function returnFromMakersPage(forceTitle) {
+          var target = forceTitle ? "title-screen" : (makersReturnScreen || "title-screen");
+          UIManager.closeAllModals();
+          if (target === "game-shell" && activeLevel) {
+            UIManager.showScreen("game-shell");
+            renderActiveScreen();
+            AudioFX.updateContext("playing", state.weather, state.region, false);
+          } else if (target === "map-screen") {
+            openJourneyMap();
+          } else if (target === "story-screen") {
+            UIManager.showScreen("story-screen");
+            AudioFX.updateContext("story", "sunny", "coastal", false);
+          } else {
+            UIManager.renderTitleScreen(saveData);
+            UIManager.showScreen("title-screen");
+            AudioFX.updateContext("title", "sunny", "coastal", false);
+          }
+        }
+
         function toggleWeather() {
           if (state.outcome !== "playing" || !activeLevel.allowWeatherToggle) return;
           state.weather = state.weather === "sunny" ? "rainy" : "sunny";
@@ -13112,10 +15001,71 @@
             UIManager.openModal("modal-settings");
           });
 
+          document.getElementById("btn-title-makers").addEventListener("click", function () {
+            AudioFX.playSelect();
+            openMakersPage("title-screen");
+          });
+
           document.getElementById("btn-title-share").addEventListener("click", function () {
             AudioFX.playSelect();
             openShareInstallModal();
           });
+
+          // THE MAKERS page controls
+          document.getElementById("btn-makers-back-title").addEventListener("click", function () {
+            AudioFX.playClickWood();
+            returnFromMakersPage(true);
+          });
+          document.getElementById("btn-makers-back-context").addEventListener("click", function () {
+            AudioFX.playClickWood();
+            returnFromMakersPage(false);
+          });
+          document.getElementById("btn-makers-closing-title").addEventListener("click", function () {
+            AudioFX.playClickWood();
+            returnFromMakersPage(true);
+          });
+          document.getElementById("btn-makers-closing-context").addEventListener("click", function () {
+            AudioFX.playClickWood();
+            returnFromMakersPage(false);
+          });
+          document.getElementById("btn-makers-closing-map").addEventListener("click", function () {
+            AudioFX.playSelect();
+            openJourneyMap();
+          });
+
+          var makersNavBtns = document.querySelectorAll(".makers-nav-btn");
+          for (var mn = 0; mn < makersNavBtns.length; mn++) {
+            makersNavBtns[mn].addEventListener("click", function () {
+              var targetId = this.getAttribute("data-makers-jump");
+              var targetEl = targetId ? document.getElementById(targetId) : null;
+              for (var nb = 0; nb < makersNavBtns.length; nb++) {
+                makersNavBtns[nb].classList.toggle("active", makersNavBtns[nb] === this);
+              }
+              AudioFX.playPageFlip();
+              if (targetEl) {
+                targetEl.scrollIntoView({ behavior: state.reducedMotion ? "auto" : "smooth", block: "start" });
+              }
+            });
+          }
+
+          var makersScrollArea = document.getElementById("makers-scroll-area");
+          if (makersScrollArea) {
+            makersScrollArea.addEventListener("scroll", function () {
+              var sectionIds = ["makers-hero", "makers-creators", "makers-contributions", "makers-timeline", "makers-tech", "makers-contact", "makers-closing"];
+              var areaTop = makersScrollArea.getBoundingClientRect().top;
+              var activeId = sectionIds[0];
+              for (var sIdx = 0; sIdx < sectionIds.length; sIdx++) {
+                var sec = document.getElementById(sectionIds[sIdx]);
+                if (!sec) continue;
+                if (sec.getBoundingClientRect().top - areaTop <= 140) {
+                  activeId = sectionIds[sIdx];
+                }
+              }
+              for (var nb = 0; nb < makersNavBtns.length; nb++) {
+                makersNavBtns[nb].classList.toggle("active", makersNavBtns[nb].getAttribute("data-makers-jump") === activeId);
+              }
+            }, { passive: true });
+          }
 
           // Story controls
           document.getElementById("btn-story-skip").addEventListener("click", function () {
@@ -13696,6 +15646,8 @@
                     UIManager.openModal("modal-failure");
                   }
                 }
+              } else if (document.getElementById("makers-screen") && document.getElementById("makers-screen").classList.contains("active")) {
+                returnFromMakersPage(false);
               } else if (isInGameScreen()) {
                 pauseGame();
               }
@@ -13723,7 +15675,7 @@
               secretTapTimer = null;
             }
             AudioFX.playQuestCorrect();
-            UIManager.renderDevCreditsModal();
+            openMakersPage();
           }
 
           var secretTargets = document.querySelectorAll(".title-main, .title-kicker, .hud-logo-icon");
