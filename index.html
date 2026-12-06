@@ -6965,6 +6965,8 @@
         var preloadedMusicCache = {};
         var preloadedAudioObjectUrls = {};
         var preloadedImages = {};
+        var preloadedImageObjectUrls = {};
+        var dubbingRegistryPromise = null;
         var assetsPreloaded = false;
         var preloadPromise = null;
 
@@ -7005,7 +7007,7 @@
         }
 
         function isMusicScreenActive() {
-          return currentScreen === "playing" || currentScreen === "story" || currentScreen === "map" || currentScreen === "title";
+          return currentScreen === "playing" || currentScreen === "story" || currentScreen === "map" || currentScreen === "title" || currentScreen === "makers";
         }
 
         function wireMusicAudioElement(audio, url) {
@@ -7041,10 +7043,24 @@
           });
         }
 
+        function getPreloadedImageSrc(url) {
+          if (!url) return "";
+          return preloadedImageObjectUrls[url] || url;
+        }
+
+        function getPreloadedImage(url) {
+          if (!url) return null;
+          return preloadedImages[url] || null;
+        }
+
         function preloadImageAsset(url, timeoutMs) {
           return new Promise(function (resolve) {
             if (!url) { resolve(false); return; }
-            if (preloadedImages[url]) { resolve(true); return; }
+            var cached = preloadedImages[url];
+            if (cached && cached.complete && cached.naturalWidth > 0) {
+              resolve(true);
+              return;
+            }
             var done = false;
             var timer = null;
             function finish(ok) {
@@ -7053,17 +7069,59 @@
               if (timer) window.clearTimeout(timer);
               resolve(ok);
             }
-            timer = window.setTimeout(function () { finish(false); }, timeoutMs || 2500);
-            try {
-              var img = new window.Image();
-              img.onload = function () {
-                preloadedImages[url] = img;
-                finish(true);
-              };
-              img.onerror = function () { finish(false); };
-              img.src = url;
-            } catch (e) {
-              finish(false);
+            timer = window.setTimeout(function () { finish(false); }, timeoutMs || 4500);
+
+            function loadImageFromSrc(srcForElement, allowOriginalFallback) {
+              try {
+                var img = new window.Image();
+                img.decoding = "sync";
+                img.onload = function () {
+                  preloadedImages[url] = img;
+                  if (typeof img.decode === "function") {
+                    img.decode().then(function () {
+                      finish(true);
+                    }).catch(function () {
+                      finish(true);
+                    });
+                  } else {
+                    finish(true);
+                  }
+                };
+                img.onerror = function () {
+                  if (allowOriginalFallback && srcForElement !== url) {
+                    loadImageFromSrc(url, false);
+                    return;
+                  }
+                  finish(false);
+                };
+                img.src = srcForElement;
+              } catch (e) {
+                finish(false);
+              }
+            }
+
+            var canFetch = typeof window.fetch === "function" &&
+              window.location &&
+              (window.location.protocol === "http:" || window.location.protocol === "https:") &&
+              !/^data:image\//i.test(url);
+
+            if (canFetch) {
+              window.fetch(url, { cache: "force-cache" }).then(function (resp) {
+                if (!resp || !resp.ok) throw new Error("fetch_failed");
+                return resp.blob();
+              }).then(function (blob) {
+                var objUrl = (window.URL && typeof window.URL.createObjectURL === "function")
+                  ? window.URL.createObjectURL(blob)
+                  : url;
+                if (objUrl && objUrl !== url) {
+                  preloadedImageObjectUrls[url] = objUrl;
+                }
+                loadImageFromSrc(objUrl, true);
+              }).catch(function () {
+                loadImageFromSrc(url, false);
+              });
+            } else {
+              loadImageFromSrc(url, false);
             }
           });
         }
@@ -7139,7 +7197,7 @@
         }
 
         function collectPreloadManifest() {
-          var images = [ASSET_BASE + "/ikon.png", ASSET_BASE + "/preview.jpg"];
+          var images = [];
           var musicUrls = [];
           var otherAudioUrls = [];
           var seen = {};
@@ -7148,6 +7206,39 @@
             if (!u || seen[u]) return;
             seen[u] = true;
             list.push(u);
+          }
+
+          function resolveActivePhotoUrl(rawPhoto) {
+            var src = rawPhoto ? String(rawPhoto).trim() : "";
+            if (!src) return "";
+            if (src.charAt(0) === "#") {
+              var embeddedEl = document.getElementById(src.slice(1));
+              if (embeddedEl && embeddedEl.tagName && embeddedEl.tagName.toLowerCase() === "img" && embeddedEl.getAttribute("src")) {
+                return embeddedEl.getAttribute("src");
+              }
+              return "";
+            }
+            if (
+              /^https?:\/\//i.test(src) ||
+              /^data:image\/(png|jpe?g|webp|gif|svg\+xml|avif);/i.test(src) ||
+              /^(?:\.?\/)?assets\//i.test(src)
+            ) {
+              return src;
+            }
+            return "";
+          }
+
+          addUnique(images, ASSET_BASE + "/ikon.png");
+          addUnique(images, ASSET_BASE + "/preview.jpg");
+
+          var devTribute = global.AMData && global.AMData.DEVELOPER_TRIBUTE;
+          if (devTribute && Array.isArray(devTribute.members)) {
+            for (var mIdx = 0; mIdx < devTribute.members.length; mIdx++) {
+              var member = devTribute.members[mIdx];
+              if (!member) continue;
+              var photoUrl = resolveActivePhotoUrl(member.photo || member.photoUrl);
+              if (photoUrl) addUnique(images, photoUrl);
+            }
           }
 
           for (var i = 0; i < musicBgList.length; i++) {
@@ -7159,6 +7250,11 @@
           if (STATIC_AUDIO_MANIFEST.dubbing && STATIC_AUDIO_MANIFEST.dubbing.files) {
             Object.keys(STATIC_AUDIO_MANIFEST.dubbing.files).forEach(function (k) {
               addUnique(otherAudioUrls, STATIC_AUDIO_MANIFEST.dubbing.files[k]);
+            });
+          }
+          if (dubbingFiles) {
+            Object.keys(dubbingFiles).forEach(function (k) {
+              addUnique(otherAudioUrls, dubbingFiles[k]);
             });
           }
           if (STATIC_AUDIO_MANIFEST.sfx) {
@@ -7176,29 +7272,38 @@
           }
           if (preloadPromise) return preloadPromise;
 
-          var manifest = collectPreloadManifest();
-          var tasks = [];
-          manifest.images.forEach(function (u) {
-            tasks.push({ type: "image", url: u, run: function () { return preloadImageAsset(u, 2500); } });
-          });
-          manifest.musicUrls.forEach(function (u) {
-            tasks.push({ type: "music", url: u, run: function () { return preloadAudioAsset(u, true, 3500); } });
-          });
-          manifest.otherAudioUrls.forEach(function (u) {
-            tasks.push({ type: "audio", url: u, run: function () { return preloadAudioAsset(u, false, 2500); } });
-          });
+          var registryWait = dubbingRegistryPromise
+            ? Promise.race([
+                dubbingRegistryPromise.catch(function () {}),
+                new Promise(function (resolve) { window.setTimeout(resolve, 600); })
+              ])
+            : Promise.resolve();
 
-          var total = Math.max(1, tasks.length);
-          var done = 0;
-
-          preloadPromise = Promise.all(tasks.map(function (t) {
-            return t.run().then(function () {
-              done += 1;
-              if (typeof onProgress === "function") {
-                onProgress(done, total, t.type, t.url);
-              }
+          preloadPromise = registryWait.then(function () {
+            var manifest = collectPreloadManifest();
+            var tasks = [];
+            manifest.images.forEach(function (u) {
+              tasks.push({ type: "image", url: u, run: function () { return preloadImageAsset(u, 4500); } });
             });
-          })).then(function () {
+            manifest.musicUrls.forEach(function (u) {
+              tasks.push({ type: "music", url: u, run: function () { return preloadAudioAsset(u, true, 5500); } });
+            });
+            manifest.otherAudioUrls.forEach(function (u) {
+              tasks.push({ type: "audio", url: u, run: function () { return preloadAudioAsset(u, false, 3500); } });
+            });
+
+            var total = Math.max(1, tasks.length);
+            var done = 0;
+
+            return Promise.all(tasks.map(function (t) {
+              return t.run().then(function () {
+                done += 1;
+                if (typeof onProgress === "function") {
+                  onProgress(done, total, t.type, t.url);
+                }
+              });
+            }));
+          }).then(function () {
             assetsPreloaded = true;
             return true;
           }).catch(function () {
@@ -7699,9 +7804,12 @@
           var canFetch = typeof window.fetch === "function" &&
             window.location &&
             (window.location.protocol === "http:" || window.location.protocol === "https:");
-          if (!canFetch) return Promise.resolve(dubbingFiles);
+          if (!canFetch) {
+            dubbingRegistryPromise = Promise.resolve(dubbingFiles);
+            return dubbingRegistryPromise;
+          }
 
-          return window.fetch("/api/dubbing-manifest", { cache: "no-store" })
+          dubbingRegistryPromise = window.fetch("/api/dubbing-manifest", { cache: "no-store" })
             .then(function (resp) { return resp && resp.ok ? resp.json() : null; })
             .then(function (data) {
               if (data && data.files && typeof data.files === "object") {
@@ -7716,6 +7824,7 @@
             .catch(function () {
               return dubbingFiles;
             });
+          return dubbingRegistryPromise;
         }
 
         function hasDubbing(key) {
@@ -7994,6 +8103,8 @@
         return {
           preloadAllAssets: preloadAllAssets,
           areAssetsPreloaded: function () { return assetsPreloaded; },
+          getPreloadedImageSrc: getPreloadedImageSrc,
+          getPreloadedImage: getPreloadedImage,
           tryStartMusicImmediately: tryStartMusicImmediately,
           loadDubbingRegistry: loadDubbingRegistry,
           hasDubbing: hasDubbing,
@@ -13857,10 +13968,14 @@
           frame.className = frameClass;
           var resolvedSrc = resolveCreatorPhotoSrc(member.photo || member.photoUrl);
           if (resolvedSrc) {
+            var cachedSrc = (AudioFX && typeof AudioFX.getPreloadedImageSrc === "function")
+              ? AudioFX.getPreloadedImageSrc(resolvedSrc)
+              : resolvedSrc;
             var img = document.createElement("img");
             img.className = imgClass;
             img.alt = "Foto profil " + (member.name || "Kreator");
-            img.loading = "lazy";
+            img.loading = "eager";
+            img.decoding = "sync";
             img.setAttribute("referrerpolicy", "no-referrer");
             if (member.photoPosition) {
               img.style.objectPosition = String(member.photoPosition);
@@ -13868,11 +13983,17 @@
             if (typeof member.photoRotate === "number" && member.photoRotate !== 0) {
               img.style.transform = "rotate(" + member.photoRotate + "deg)";
             }
-            img.src = resolvedSrc;
+            var triedOriginal = !cachedSrc || cachedSrc === resolvedSrc;
             img.addEventListener("error", function () {
+              if (!triedOriginal) {
+                triedOriginal = true;
+                img.src = resolvedSrc;
+                return;
+              }
               frame.innerHTML = "";
               frame.appendChild(buildCreatorFallbackEl(member));
             });
+            img.src = cachedSrc || resolvedSrc;
             frame.appendChild(img);
           } else {
             frame.appendChild(buildCreatorFallbackEl(member));
@@ -16412,7 +16533,7 @@
                 }
               });
 
-              var safetyCap = waitMs(4800);
+              var safetyCap = waitMs(6500);
               Promise.race([
                 Promise.all([preloadTask, stageSequence]),
                 safetyCap
