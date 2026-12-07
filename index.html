@@ -10503,7 +10503,16 @@
             list: [ASSET_BASE + "/suara/music-bg.mp3"]
           },
           dubbing: {
-            files: {}
+            files: {
+              "prolog/01_narator_fajar": ASSET_BASE + "/suara/dubbing/prolog/01_narator_fajar.mp3",
+              "prolog/02_raka_garam": ASSET_BASE + "/suara/dubbing/prolog/02_raka_garam.mp3",
+              "prolog/03_kaani_nilai": ASSET_BASE + "/suara/dubbing/prolog/03_kaani_nilai.mp3",
+              "prolog/04_raka_kapal": ASSET_BASE + "/suara/dubbing/prolog/04_raka_kapal.mp3",
+              "prolog/05_narator_langkah": ASSET_BASE + "/suara/dubbing/prolog/05_narator_langkah.mp3",
+              "epilog/01_narator_otanaha": ASSET_BASE + "/suara/dubbing/epilog/01_narator_otanaha.mp3",
+              "epilog/02_kaani_gelar_karya": ASSET_BASE + "/suara/dubbing/epilog/02_kaani_gelar_karya.mp3",
+              "epilog/03_raka_nusantara": ASSET_BASE + "/suara/dubbing/epilog/03_raka_nusantara.mp3"
+            }
           },
           sfx: {}
         };
@@ -10528,6 +10537,7 @@
         var usingMusicBgFile = false;
         var resolvedLocalMusicUrl = ASSET_BASE + "/suara/music-bg.mp3";
         var preloadedMusicCache = {};
+        var preloadedDubAudioCache = {};
         var preloadedAudioObjectUrls = {};
         var preloadedImages = {};
         var preloadedImageObjectUrls = {};
@@ -10698,6 +10708,10 @@
               resolve(true);
               return;
             }
+            if (!isMusicLoop && preloadedDubAudioCache[url] && preloadedDubAudioCache[url].ready) {
+              resolve(true);
+              return;
+            }
             var settled = false;
             var timer = null;
             function finish(ok) {
@@ -10725,6 +10739,8 @@
                       activeMusicBgAudio = audio;
                       activeMusicBgUrl = url;
                     }
+                  } else {
+                    preloadedDubAudioCache[url] = { url: url, src: srcForElement, audio: audio, ready: true };
                   }
                   finish(true);
                 };
@@ -10854,7 +10870,7 @@
               tasks.push({ type: "music", url: u, run: function () { return preloadAudioAsset(u, true, 5500); } });
             });
             manifest.otherAudioUrls.forEach(function (u) {
-              tasks.push({ type: "audio", url: u, run: function () { return preloadAudioAsset(u, false, 3500); } });
+              tasks.push({ type: "audio", url: u, run: function () { return preloadAudioAsset(u, false, 5500); } });
             });
 
             var total = Math.max(1, tasks.length);
@@ -11349,6 +11365,9 @@
         function stopDubbing() {
           if (activeDubAudio) {
             try {
+              activeDubAudio.onplay = null;
+              activeDubAudio.onended = null;
+              activeDubAudio.onerror = null;
               activeDubAudio.pause();
               activeDubAudio.currentTime = 0;
             } catch (e) {}
@@ -11402,23 +11421,33 @@
           var srcUrl = dubbingFiles[key];
           if (!srcUrl) return false;
           try {
-            var audio = new window.Audio(preloadedAudioObjectUrls[srcUrl] || srcUrl);
+            var cachedDub = preloadedDubAudioCache[srcUrl];
+            var audio = (cachedDub && cachedDub.audio)
+              ? cachedDub.audio
+              : new window.Audio(preloadedAudioObjectUrls[srcUrl] || srcUrl);
+            try {
+              if (audio.readyState >= 1) audio.currentTime = 0;
+            } catch (seekErr) {}
             audio.volume = Math.max(0, Math.min(1, volume));
             activeDubAudio = audio;
             var endedCalled = false;
             function finish() {
               if (endedCalled) return;
               endedCalled = true;
+              audio.onplay = null;
+              audio.onended = null;
+              audio.onerror = null;
               if (activeDubAudio === audio) activeDubAudio = null;
               syncLevels();
               if (callbacks && typeof callbacks.onEnd === "function") callbacks.onEnd();
             }
-            audio.addEventListener("play", function () {
+            audio.onplay = function () {
+              if (activeDubAudio !== audio) return;
               syncLevels();
               if (callbacks && typeof callbacks.onStart === "function") callbacks.onStart();
-            });
-            audio.addEventListener("ended", finish);
-            audio.addEventListener("error", finish);
+            };
+            audio.onended = finish;
+            audio.onerror = finish;
             var p = audio.play();
             if (p && typeof p.catch === "function") {
               p.catch(function () { finish(); });
@@ -20522,7 +20551,7 @@
                 }
               });
 
-              var safetyCap = waitMs(6500);
+              var safetyCap = waitMs(8500);
               Promise.race([
                 Promise.all([preloadTask, stageSequence]),
                 safetyCap
