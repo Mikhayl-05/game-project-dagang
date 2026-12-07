@@ -2407,16 +2407,288 @@
       .companion-body { padding: 8px; gap: 6px; }
       .dialogue-box { min-height: 54px; padding: 7px; font-size: 11px; }
 
-      /* Modals centered cleanly inside landscape frame */
-      .modal-backdrop { padding: 8px; align-items: center; }
+      /* Modals centered cleanly & proportionally sized per tier inside mobile landscape */
+      .modal-backdrop {
+        padding: max(8px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+        align-items: center;
+      }
       .modal-box {
-        max-width: min(640px, 94vw) !important;
-        max-height: 92dvh;
+        width: 100%;
+        max-width: min(560px, 88vw) !important;
+        max-height: 88dvh;
+        border-width: 3px;
         border-radius: 2px;
       }
-      .modal-head { padding: 7px 12px; }
-      .modal-title { font-size: 14px; }
-      .modal-body { padding: 10px 12px; gap: 8px; }
+      .modal-box.modal-compact {
+        max-width: min(410px, 82vw) !important;
+        max-height: 84dvh;
+      }
+      .modal-box.modal-medium {
+        max-width: min(580px, 90vw) !important;
+        max-height: 88dvh;
+      }
+      .modal-box.modal-wide {
+        max-width: min(670px, 92vw) !important;
+        max-height: 90dvh;
+      }
+      .modal-head { padding: 6px 12px; }
+      .modal-title { font-size: 13.5px; line-height: 1.25; }
+      .modal-close { min-width: 32px; min-height: 32px; padding: 2px 8px; font-size: 13px; }
+      .modal-body { padding: 8px 11px; gap: 7px; font-size: 12px; }
+      .modal-footer-actions { gap: 6px; padding-top: 2px; }
+      .modal-footer-actions .pixel-btn {
+        min-height: 34px;
+        padding: 4px 11px;
+        font-size: 11.5px;
+      }
+
+      /* Tier 1: Compact Action Modals (Pause, Share, Failure, Feature Unlock, Trade Preview) */
+      #modal-pause .share-compact-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+      }
+      #modal-pause .share-compact-actions .pixel-btn {
+        min-height: 36px;
+        padding: 4px 8px;
+        font-size: 11.5px;
+      }
+      #btn-pause-resume { grid-column: 1 / -1; }
+      #modal-share-install .modal-box.modal-compact { max-width: min(390px, 80vw) !important; }
+      #modal-share-install .share-compact-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+      }
+      #modal-share-install .share-compact-btn {
+        min-height: 44px;
+        padding: 6px 8px;
+      }
+      #modal-share-install .share-compact-title { font-size: 12px; }
+      #modal-share-install .share-compact-sub { font-size: 10px; }
+      #modal-failure .outcome-banner,
+      #modal-feature-unlock .outcome-banner {
+        gap: 4px;
+        padding: 2px;
+      }
+      #modal-failure .inv-icon-box { width: 44px !important; height: 44px !important; }
+      #modal-failure #failure-reason,
+      #modal-feature-unlock #feature-unlock-desc {
+        font-size: 12px !important;
+        line-height: 1.38 !important;
+      }
+      #modal-feature-unlock #feature-unlock-icon { font-size: 24px !important; }
+      #modal-feature-unlock #feature-unlock-name { font-size: 14.5px !important; }
+      #modal-trade-preview #preview-merchant-name { font-size: 13.5px !important; }
+      #modal-trade-preview #preview-exchange-text { font-size: 12.5px !important; line-height: 1.38 !important; }
+      .preview-after-list { padding: 6px 8px; gap: 5px; }
+      .preview-item-chip { padding: 3px 6px; font-size: 11.5px; }
+      .preview-warn { padding: 6px 8px; font-size: 11.5px; }
+
+      /* Tier 2: Medium Structured Modals (2-column grids for dense content) */
+      #modal-tutorial .tutorial-steps,
+      #modal-hints #hints-container,
+      #modal-history #history-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+      }
+      #modal-hints #hints-container > p,
+      #modal-history #history-list > p {
+        grid-column: 1 / -1;
+      }
+      .tutorial-step { padding: 7px 9px; gap: 7px; font-size: 11.5px; }
+      .tutorial-step p { font-size: 11px !important; line-height: 1.35; }
+      .tutorial-num { width: 22px; height: 22px; font-size: 11px; }
+      #modal-hints .tutorial-step .pixel-btn {
+        min-height: 30px;
+        padding: 3px 8px;
+        font-size: 11px;
+      }
+
+      /* Settings 2-column grid + compact dual sliders */
+      #modal-settings .modal-body {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+        align-items: stretch;
+      }
+      #modal-settings .settings-row {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 6px 8px;
+        gap: 8px;
+      }
+      #modal-settings .settings-row > button { width: auto !important; min-height: 30px; padding: 3px 8px; font-size: 10.5px; flex-shrink: 0; }
+      #modal-settings .settings-row.settings-row-slider {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 5px;
+      }
+      #modal-settings .settings-row.settings-row-slider > input { width: 100% !important; height: 22px; }
+      #modal-settings .settings-row.settings-row-wide,
+      #modal-settings .modal-footer-actions {
+        grid-column: 1 / -1;
+      }
+      .settings-label-title { font-size: 11.5px; line-height: 1.25; }
+      .settings-label-sub { font-size: 10px; line-height: 1.25; }
+
+      /* Briefing 2-column split */
+      #modal-briefing .modal-body {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 6px 9px;
+        align-items: start;
+      }
+      #modal-briefing #briefing-meta { grid-column: 1 / -1; font-size: 11px !important; }
+      #modal-briefing #briefing-story { grid-column: 1; font-size: 12px !important; line-height: 1.4 !important; }
+      #modal-briefing #briefing-details { grid-column: 2; padding: 7px 9px; font-size: 11px; }
+      #modal-briefing #briefing-challenge { grid-column: 1 / -1; padding: 6px 9px; font-size: 11.5px; }
+      #modal-briefing .modal-footer-actions { grid-column: 1 / -1; }
+
+      /* Victory 2-column summary */
+      #modal-victory .modal-body {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+        gap: 6px 9px;
+        align-items: start;
+      }
+      #modal-victory .outcome-banner { grid-column: 1; grid-row: 1; gap: 4px; padding: 2px; }
+      #modal-victory .inv-icon-box { width: 42px !important; height: 42px !important; }
+      #modal-victory #victory-item-title { font-size: 14px !important; }
+      #modal-victory #victory-summary-desc { font-size: 11.5px !important; line-height: 1.35 !important; }
+      #modal-victory .outcome-stars { gap: 6px; margin: 2px 0; }
+      #modal-victory .outcome-stars canvas { width: 22px !important; height: 22px !important; }
+      #modal-victory .outcome-stats { grid-column: 2; grid-row: 1; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+      #modal-victory .outcome-stat-box { padding: 5px 4px; }
+      #modal-victory .outcome-stat-num { font-size: 13.5px; }
+      #modal-victory .outcome-stat-lbl { font-size: 10px; }
+      #modal-victory #victory-lesson { grid-column: 1; grid-row: 2; padding: 6px 8px; font-size: 11px; line-height: 1.35; }
+      #modal-victory #victory-score-breakdown { grid-column: 2; grid-row: 2; padding: 6px 8px; font-size: 11px; }
+      #modal-victory .victory-history-box { grid-column: 1 / -1; padding: 6px 8px; font-size: 11px; }
+      #modal-victory .victory-history-box ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 16px; }
+      #modal-victory .modal-footer-actions,
+      #modal-victory #victory-share-feedback { grid-column: 1 / -1; }
+
+      /* Quest & Negotiate 2-column choice grids */
+      #modal-quest #quest-prompt { font-size: 13px !important; line-height: 1.38 !important; }
+      #modal-quest .quest-choices,
+      #modal-negotiate #negotiate-strategy-choices {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+      }
+      .quest-choice-btn { min-height: 36px; padding: 6px 9px; font-size: 11.5px; line-height: 1.3; }
+      #modal-quest #quest-feedback,
+      #modal-negotiate #negotiate-result-box { padding: 6px 9px; font-size: 11.5px; }
+      #modal-negotiate .negotiate-track-wrap { padding: 7px 9px; gap: 5px; }
+      #modal-negotiate .negotiate-bar { height: 22px; }
+
+      /* Tier 3: Wide Catalog & Workspace Modals */
+      .filter-tabs { gap: 5px; }
+      .filter-tabs .pixel-btn { min-height: 30px; padding: 3px 8px; font-size: 11px; }
+      .encyclopedia-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+      .ency-card { padding: 7px 9px; gap: 5px; }
+      .ency-sprite-wrap { width: 34px; height: 34px; }
+      .ency-item-title { font-size: 12.5px; }
+      .ency-item-sub { font-size: 10px; }
+      .ency-desc { font-size: 11px; line-height: 1.38; }
+
+      #modal-village .settings-row { flex-direction: row; align-items: center; padding: 6px 9px; }
+      #modal-village #village-buildings-grid .pixel-btn { min-height: 32px; padding: 3px 8px; font-size: 11px; }
+      #modal-village #achievements-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+      #modal-village #achievements-list > p { grid-column: 1 / -1; }
+
+      #modal-learning #learning-content .tutorial-steps {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+      }
+      #modal-learning #learning-content .score-breakdown-box {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 4px 12px;
+        padding: 7px 9px;
+        font-size: 11.5px;
+      }
+      #modal-learning #learning-content label { font-size: 11px !important; line-height: 1.3; }
+      #modal-learning #learning-content .pixel-btn { min-height: 34px; padding: 4px 10px; font-size: 11.5px; }
+
+      #modal-daily #daily-challenge-card { padding: 7px 9px; gap: 5px; }
+      #modal-daily #daily-challenge-card .pixel-btn { min-height: 32px; padding: 4px 10px; font-size: 11.5px; }
+      #modal-daily .settings-row { flex-direction: row; align-items: center; padding: 6px 9px; }
+      #modal-daily .settings-row > div:last-child { width: auto !important; }
+      #modal-daily #input-player-name { width: 120px !important; padding: 4px 7px; font-size: 11.5px; }
+      #modal-daily #btn-save-player-name { min-height: 30px; padding: 3px 9px; font-size: 11px; }
+      #modal-daily #leaderboard-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 5px;
+      }
+      #modal-daily #leaderboard-list > p { grid-column: 1 / -1; }
+      .leaderboard-row { font-size: 11px; padding: 5px 7px; }
+
+      #modal-community .modal-body {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+        gap: 6px 9px;
+        align-items: start;
+      }
+      #modal-community .modal-body > p,
+      #modal-community .modal-body > div:nth-child(2) {
+        grid-column: 1 / -1;
+      }
+      #modal-community .modal-body > div:nth-child(2) .pixel-btn {
+        min-height: 30px;
+        padding: 3px 8px;
+        font-size: 11px;
+      }
+      #modal-community #community-json-input {
+        grid-column: 1;
+        grid-row: 3 / 5;
+        min-height: 92px;
+        font-size: 11px;
+        padding: 6px;
+      }
+      #modal-community [data-i18n="comm_list_heading"] {
+        grid-column: 2;
+        grid-row: 3;
+        font-size: 12.5px !important;
+      }
+      #modal-community #community-levels-list {
+        grid-column: 2;
+        grid-row: 4;
+        gap: 5px;
+      }
+      #modal-community #community-levels-list .tutorial-step {
+        padding: 6px 8px;
+        gap: 6px;
+      }
+      #modal-community #community-levels-list .pixel-btn {
+        min-height: 28px;
+        padding: 2px 7px;
+        font-size: 10.5px;
+      }
+      #modal-community #community-feedback {
+        grid-column: 1 / -1;
+        grid-row: 5;
+        padding: 6px 8px;
+        font-size: 11.5px;
+      }
+      #modal-community .modal-footer-actions {
+        grid-column: 1 / -1;
+        grid-row: 6;
+      }
+
+      #modal-dev-credits .dev-tribute-banner { padding: 7px 9px; font-size: 11.5px; line-height: 1.38; }
+      #modal-dev-credits .dev-credits-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+      #modal-dev-credits .dev-card { padding: 7px 8px; gap: 5px; }
+      #modal-dev-credits .dev-photo-frame { width: 42px; height: 42px; border-width: 2px; }
+      #modal-dev-credits .dev-card-name { font-size: 12px; }
+      #modal-dev-credits .dev-card-role { font-size: 10px; }
+      #modal-dev-credits .dev-quote { padding: 5px 7px; font-size: 10.5px; line-height: 1.35; }
+      #modal-dev-credits .dev-thanks-box { padding: 7px 9px; font-size: 11px; line-height: 1.38; }
     }
 
     /* =====================================================================
@@ -4146,7 +4418,7 @@
 
   <!-- MODAL KONFIRMASI PRATINJAU BARTER -->
   <div id="modal-trade-preview" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="preview-modal-title">
-    <div class="modal-box" style="max-width: 500px;">
+    <div class="modal-box modal-compact" style="max-width: 500px;">
       <div class="modal-head">
         <h2 id="preview-modal-title" class="modal-title" data-i18n="modal_preview_title">Konfirmasi Barter</h2>
         <button class="modal-close" type="button" data-close-modal="modal-trade-preview" aria-label="Tutup">X</button>
@@ -4169,7 +4441,7 @@
 
   <!-- MODAL PETUNJUK BERTINGKAT -->
   <div id="modal-hints" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="hints-modal-title">
-    <div class="modal-box" style="max-width: 560px;">
+    <div class="modal-box modal-medium" style="max-width: 560px;">
       <div class="modal-head">
         <h2 id="hints-modal-title" class="modal-title" data-i18n="modal_hints_title">Petunjuk Bertingkat</h2>
         <button class="modal-close" type="button" data-close-modal="modal-hints" aria-label="Tutup">X</button>
@@ -4186,7 +4458,7 @@
 
   <!-- MODAL RIWAYAT TRANSAKSI -->
   <div id="modal-history" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="history-modal-title">
-    <div class="modal-box" style="max-width: 520px;">
+    <div class="modal-box modal-medium" style="max-width: 520px;">
       <div class="modal-head">
         <h2 id="history-modal-title" class="modal-title" data-i18n="modal_history_title">Riwayat Transaksi</h2>
         <button class="modal-close" type="button" data-close-modal="modal-history" aria-label="Tutup">X</button>
@@ -4202,7 +4474,7 @@
 
   <!-- MODAL MISI SAMPINGAN -->
   <div id="modal-quest" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="quest-modal-title">
-    <div class="modal-box" style="max-width: 560px;">
+    <div class="modal-box modal-medium" style="max-width: 560px;">
       <div class="modal-head">
         <h2 id="quest-modal-title" class="modal-title" data-i18n="btn_side_quest">Misi Sampingan</h2>
         <button class="modal-close" type="button" data-close-modal="modal-quest" aria-label="Tutup">X</button>
@@ -4222,7 +4494,7 @@
 
   <!-- MODAL ENSIKLOPEDIA & JURNAL -->
   <div id="modal-encyclopedia" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="ency-modal-title">
-    <div class="modal-box">
+    <div class="modal-box modal-wide">
       <div class="modal-head">
         <h2 id="ency-modal-title" class="modal-title" data-i18n="modal_ency_title">Jurnal &amp; Ensiklopedia Nusantara</h2>
         <button class="modal-close" type="button" data-close-modal="modal-encyclopedia" aria-label="Tutup">X</button>
@@ -4247,7 +4519,7 @@
 
   <!-- MODAL BANGUN DESA & PENCAPAIAN -->
   <div id="modal-village" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="village-modal-title">
-    <div class="modal-box">
+    <div class="modal-box modal-wide">
       <div class="modal-head">
         <h2 id="village-modal-title" class="modal-title" data-i18n="modal_village_title">Kemajuan Desa &amp; Pencapaian</h2>
         <button class="modal-close" type="button" data-close-modal="modal-village" aria-label="Tutup">X</button>
@@ -4272,7 +4544,7 @@
 
   <!-- MODAL PENGATURAN -->
   <div id="modal-settings" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
-    <div class="modal-box" style="max-width: 520px;">
+    <div class="modal-box modal-medium" style="max-width: 540px;">
       <div class="modal-head">
         <h2 id="settings-modal-title" class="modal-title" data-i18n="hud_settings">Pengaturan</h2>
         <button class="modal-close" type="button" data-close-modal="modal-settings" aria-label="Tutup">X</button>
@@ -4299,12 +4571,19 @@
           </div>
           <button id="btn-toggle-ambience" class="pixel-btn pixel-btn-green" type="button">Aktif</button>
         </div>
-        <div class="settings-row">
+        <div class="settings-row settings-row-slider">
           <div>
-            <div class="settings-label-title"><span data-i18n="set_vol_title">Volume Audio</span> (<span id="settings-volume-val" class="tabular">65%</span>)</div>
-            <div class="settings-label-sub" data-i18n="set_vol_sub">Atur kenyaringan seluruh audio permainan</div>
+            <div class="settings-label-title"><span data-i18n="set_vol_game_title">Volume Game</span> (<span id="settings-volume-val" class="tabular">65%</span>)</div>
+            <div class="settings-label-sub" data-i18n="set_vol_game_sub">Efek suara, dubbing, suara bicara 16-bit, dan latar pasar</div>
           </div>
-          <input id="settings-volume" class="pixel-range" type="range" min="0" max="100" value="65" aria-label="Volume Audio" />
+          <input id="settings-volume" class="pixel-range" type="range" min="0" max="100" value="65" aria-label="Volume Game" />
+        </div>
+        <div class="settings-row settings-row-slider">
+          <div>
+            <div class="settings-label-title"><span data-i18n="set_vol_music_title">Volume Musik</span> (<span id="settings-music-volume-val" class="tabular">65%</span>)</div>
+            <div class="settings-label-sub" data-i18n="set_vol_music_sub">Musik latar wilayah dan melodi pentatonis</div>
+          </div>
+          <input id="settings-music-volume" class="pixel-range" type="range" min="0" max="100" value="65" aria-label="Volume Musik" />
         </div>
         <div class="settings-row">
           <div>
@@ -4348,7 +4627,7 @@
           </div>
           <button id="btn-toggle-weather-settings" class="pixel-btn" type="button">Cerah</button>
         </div>
-        <div class="settings-row">
+        <div class="settings-row settings-row-wide">
           <div>
             <div class="settings-label-title" data-i18n="set_reset_title">Panduan &amp; Reset</div>
             <div class="settings-label-sub" data-i18n="set_reset_sub">Buka panduan, ulangi bab ini, atau hapus seluruh progres</div>
@@ -4369,7 +4648,7 @@
 
   <!-- MODAL PANDUAN -->
   <div id="modal-tutorial" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="tutorial-modal-title">
-    <div class="modal-box" style="max-width: 560px;">
+    <div class="modal-box modal-medium" style="max-width: 560px;">
       <div class="modal-head">
         <h2 id="tutorial-modal-title" class="modal-title" data-i18n="modal_tut_title">Cara Bermain Barter</h2>
         <button class="modal-close" type="button" data-close-modal="modal-tutorial" aria-label="Tutup">X</button>
@@ -4422,7 +4701,7 @@
 
   <!-- MODAL KEMENANGAN -->
   <div id="modal-victory" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="victory-modal-title">
-    <div class="modal-box" style="max-width: 560px;">
+    <div class="modal-box modal-medium" style="max-width: 560px;">
       <div class="modal-head">
         <h2 id="victory-modal-title" class="modal-title" data-i18n="modal_victory_title">Misi Bab Selesai!</h2>
       </div>
@@ -4477,7 +4756,7 @@
 
   <!-- MODAL KEGAGALAN -->
   <div id="modal-failure" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="failure-modal-title">
-    <div class="modal-box" style="max-width: 480px;">
+    <div class="modal-box modal-compact" style="max-width: 480px;">
       <div class="modal-head" style="background-color: #6b221c;">
         <h2 id="failure-modal-title" class="modal-title" style="color: #ffe7c2;" data-i18n="modal_failure_title">Pasar Ditutup</h2>
       </div>
@@ -4499,7 +4778,7 @@
 
   <!-- MODAL RINGKAS: INSTAL PWA & SALIN LINK -->
   <div id="modal-share-install" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="share-install-title">
-    <div class="modal-box" style="max-width: 380px;">
+    <div class="modal-box modal-compact" style="max-width: 380px;">
       <div class="modal-head">
         <h2 id="share-install-title" class="modal-title" data-i18n="btn_share">Bagikan Gim</h2>
         <button class="modal-close" type="button" data-close-modal="modal-share-install" aria-label="Tutup">X</button>
@@ -4528,7 +4807,7 @@
 
   <!-- MODAL JEDA PERMAINAN (PAUSE SCREEN) -->
   <div id="modal-pause" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pause-modal-title">
-    <div class="modal-box" style="max-width: 420px;">
+    <div class="modal-box modal-compact" style="max-width: 420px;">
       <div class="modal-head">
         <h2 id="pause-modal-title" class="modal-title" data-i18n="modal_pause_title">Permainan Dijeda</h2>
       </div>
@@ -4547,7 +4826,7 @@
 
   <!-- MODAL BRIEFING LEVEL -->
   <div id="modal-briefing" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="briefing-modal-title">
-    <div class="modal-box" style="max-width: 560px;">
+    <div class="modal-box modal-medium" style="max-width: 560px;">
       <div class="modal-head">
         <h2 id="briefing-modal-title" class="modal-title" data-i18n="modal_briefing_title">Briefing Level</h2>
         <button class="modal-close" type="button" data-close-modal="modal-briefing" aria-label="Tutup">X</button>
@@ -4567,7 +4846,7 @@
 
   <!-- MODAL TAWAR-MENAWAR OPSIONAL -->
   <div id="modal-negotiate" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="negotiate-modal-title">
-    <div class="modal-box" style="max-width: 520px;">
+    <div class="modal-box modal-medium" style="max-width: 520px;">
       <div class="modal-head">
         <h2 id="negotiate-modal-title" class="modal-title" data-i18n="modal_neg_title">Tawar-Menawar (Opsional)</h2>
         <button class="modal-close" type="button" data-close-modal="modal-negotiate" aria-label="Tutup">X</button>
@@ -4603,7 +4882,7 @@
 
   <!-- MODAL EVALUASI PEMBELAJARAN & STATISTIK -->
   <div id="modal-learning" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="learning-modal-title">
-    <div class="modal-box" style="max-width: 680px;">
+    <div class="modal-box modal-wide" style="max-width: 680px;">
       <div class="modal-head">
         <h2 id="learning-modal-title" class="modal-title" data-i18n="modal_learn_title">Evaluasi &amp; Statistik Belajar</h2>
         <button class="modal-close" type="button" data-close-modal="modal-learning" aria-label="Tutup">X</button>
@@ -4624,7 +4903,7 @@
 
   <!-- MODAL TANTANGAN HARIAN & PAPAN PERINGKAT LOKAL -->
   <div id="modal-daily" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="daily-modal-title">
-    <div class="modal-box" style="max-width: 640px;">
+    <div class="modal-box modal-wide" style="max-width: 640px;">
       <div class="modal-head">
         <h2 id="daily-modal-title" class="modal-title" data-i18n="modal_daily_title">Tantangan Harian &amp; Papan Peringkat Lokal</h2>
         <button class="modal-close" type="button" data-close-modal="modal-daily" aria-label="Tutup">X</button>
@@ -4652,7 +4931,7 @@
 
   <!-- MODAL LEVEL KOMUNITAS (IMPOR / EKSPOR LOKAL) -->
   <div id="modal-community" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="community-modal-title">
-    <div class="modal-box" style="max-width: 660px;">
+    <div class="modal-box modal-wide" style="max-width: 660px;">
       <div class="modal-head">
         <h2 id="community-modal-title" class="modal-title" data-i18n="modal_comm_title">Level Komunitas (Impor / Ekspor Offline)</h2>
         <button class="modal-close" type="button" data-close-modal="modal-community" aria-label="Tutup">X</button>
@@ -4679,7 +4958,7 @@
 
   <!-- MODAL PEMBUKAAN FITUR BARU -->
   <div id="modal-feature-unlock" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="feature-unlock-title">
-    <div class="modal-box" style="max-width: 480px;">
+    <div class="modal-box modal-compact" style="max-width: 480px;">
       <div class="modal-head">
         <h2 id="feature-unlock-title" class="modal-title" data-i18n="modal_unlock_title">Fitur Baru Terbuka!</h2>
         <button class="modal-close" type="button" data-close-modal="modal-feature-unlock" aria-label="Tutup">X</button>
@@ -4701,7 +4980,7 @@
 
   <!-- MODAL RAHASIA PENGEMBANG (EASTER EGG) -->
   <div id="modal-dev-credits" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="dev-credits-title">
-    <div class="modal-box" style="max-width: 620px;">
+    <div class="modal-box modal-wide" style="max-width: 620px;">
       <div class="modal-head">
         <h2 id="dev-credits-title" class="modal-title" data-i18n="modal_dev_title">Ruang Rahasia Pengembang</h2>
         <button class="modal-close" type="button" data-close-modal="modal-dev-credits" aria-label="Tutup">X</button>
@@ -5572,8 +5851,12 @@
           set_music_sub: "Melodi pentatonis 16-bit menyesuaikan wilayah",
           set_amb_title: "Suara Latar Pasar",
           set_amb_sub: "Ombak Teluk Tomini, angin, dan suasana pasar",
-          set_vol_title: "Volume Audio",
-          set_vol_sub: "Atur kenyaringan seluruh audio permainan",
+          set_vol_title: "Volume Game",
+          set_vol_sub: "Efek suara, dubbing, suara bicara 16-bit, dan latar pasar",
+          set_vol_game_title: "Volume Game",
+          set_vol_game_sub: "Efek suara, dubbing, suara bicara 16-bit, dan latar pasar",
+          set_vol_music_title: "Volume Musik",
+          set_vol_music_sub: "Musik latar wilayah dan melodi pentatonis",
           set_voice_title: "Suara Bicara 16-Bit",
           set_voice_sub: "Efek suara bicara khas Raka, Ka'ani, dan Narator",
           set_gfx_title: "Kualitas Grafis Shader",
@@ -6104,8 +6387,12 @@
           set_music_sub: "16-bit pentatonic soundtrack matched to each region",
           set_amb_title: "Market Ambience",
           set_amb_sub: "Tomini Bay waves, breeze, and bustling market audio",
-          set_vol_title: "Audio Volume",
-          set_vol_sub: "Adjust overall loudness across all game audio",
+          set_vol_title: "Game Volume",
+          set_vol_sub: "Sound effects, dubbing, 16-bit voice blips, and market ambience",
+          set_vol_game_title: "Game Volume",
+          set_vol_game_sub: "Sound effects, dubbing, 16-bit voice blips, and market ambience",
+          set_vol_music_title: "Music Volume",
+          set_vol_music_sub: "Regional background music and pentatonic soundtrack",
           set_voice_title: "16-Bit Voice Blips",
           set_voice_sub: "Signature speech blips for Raka, Ka'ani, and Narrator",
           set_gfx_title: "Shader Graphics",
@@ -10486,7 +10773,8 @@
         var musicEnabled = true;
         var ambienceEnabled = true;
         var voiceBlipEnabled = true;
-        var volume = 0.65;
+        var gameVolume = 0.65;
+        var musicVolume = 0.65;
         var currentScreen = "title";
         var currentWeather = "sunny";
         var currentRegion = "coastal";
@@ -10568,12 +10856,12 @@
           if (!ctx) return null;
           if (!masterGain && typeof ctx.createGain === "function") {
             masterGain = ctx.createGain();
-            masterGain.gain.setValueAtTime(enabled && !isPaused ? volume : 0.0001, ctx.currentTime);
+            masterGain.gain.setValueAtTime(enabled && !isPaused ? gameVolume : 0.0001, ctx.currentTime);
             masterGain.connect(ctx.destination);
 
             musicGain = ctx.createGain();
-            musicGain.gain.setValueAtTime(musicEnabled ? 0.28 : 0.0001, ctx.currentTime);
-            musicGain.connect(masterGain);
+            musicGain.gain.setValueAtTime(musicEnabled ? musicVolume * 0.28 : 0.0001, ctx.currentTime);
+            musicGain.connect(ctx.destination);
           }
           if (ctx.state === "suspended" && !isPaused && typeof ctx.resume === "function") {
             ctx.resume().catch(function () {});
@@ -10730,7 +11018,7 @@
                   audio.loop = true;
                   audio.setAttribute("loop", "");
                 }
-                audio.volume = Math.max(0, Math.min(1, volume * 0.55));
+                audio.volume = Math.max(0, Math.min(1, (isMusicLoop ? musicVolume * 0.55 : gameVolume)));
                 var onReady = function () {
                   if (isMusicLoop) {
                     wireMusicAudioElement(audio, url);
@@ -10904,7 +11192,7 @@
             return;
           }
           var dubActive = !!(activeDubAudio && !activeDubAudio.paused && !activeDubAudio.ended);
-          var bgVol = Math.max(0, Math.min(1, volume * 0.55 * (dubActive ? 0.28 : 1)));
+          var bgVol = Math.max(0, Math.min(1, musicVolume * 0.55 * (dubActive ? 0.28 : 1)));
           if (activeMusicBgAudio) {
             activeMusicBgAudio.loop = true;
             activeMusicBgAudio.volume = bgVol;
@@ -10929,12 +11217,12 @@
           var now = ctx.currentTime;
           var active = enabled && !document.hidden;
           var bgActive = active && !isPaused;
-          masterGain.gain.setTargetAtTime(active ? Math.max(0.0001, volume) : 0.0001, now, 0.08);
+          masterGain.gain.setTargetAtTime(active ? Math.max(0.0001, gameVolume) : 0.0001, now, 0.08);
           if (musicGain) {
             var mActive = bgActive && musicEnabled && !usingMusicBgFile && isMusicScreenActive();
             var dubActive = !!(activeDubAudio && !activeDubAudio.paused && !activeDubAudio.ended);
-            var targetGain = mActive ? (currentScreen === "playing" ? 0.25 : 0.19) * (dubActive ? 0.35 : 1) : 0.0001;
-            musicGain.gain.setTargetAtTime(targetGain, now, 0.2);
+            var targetGain = mActive ? musicVolume * (currentScreen === "playing" ? 0.25 : 0.19) * (dubActive ? 0.35 : 1) : 0.0001;
+            musicGain.gain.setTargetAtTime(Math.max(0.0001, targetGain), now, 0.2);
           }
           if (ambienceBus && waveGainNode && rainGainNode) {
             var aActive = bgActive && ambienceEnabled && (currentScreen === "playing" || currentScreen === "story");
@@ -10971,7 +11259,7 @@
         function startAudioBgElement(url) {
           if (!url) return Promise.resolve(false);
           var dubActive = !!(activeDubAudio && !activeDubAudio.paused && !activeDubAudio.ended);
-          var targetVol = Math.max(0, Math.min(1, volume * 0.55 * (dubActive ? 0.28 : 1)));
+          var targetVol = Math.max(0, Math.min(1, musicVolume * 0.55 * (dubActive ? 0.28 : 1)));
 
           if (activeMusicBgAudio && activeMusicBgUrl === url) {
             activeMusicBgAudio.loop = true;
@@ -11428,7 +11716,7 @@
             try {
               if (audio.readyState >= 1) audio.currentTime = 0;
             } catch (seekErr) {}
-            audio.volume = Math.max(0, Math.min(1, volume));
+            audio.volume = Math.max(0, Math.min(1, gameVolume));
             activeDubAudio = audio;
             var endedCalled = false;
             function finish() {
@@ -11536,7 +11824,7 @@
           if (customUrl) {
             try {
               var sfxAudio = new window.Audio(preloadedAudioObjectUrls[customUrl] || customUrl);
-              sfxAudio.volume = Math.max(0, Math.min(1, volume));
+              sfxAudio.volume = Math.max(0, Math.min(1, gameVolume));
               var p = sfxAudio.play();
               if (p && typeof p.catch === "function") {
                 p.catch(function () {
@@ -11764,11 +12052,22 @@
           },
           isVoiceBlipEnabled: function () { return voiceBlipEnabled; },
           setVolume: function (pct) {
-            volume = Math.max(0, Math.min(100, Number(pct) || 0)) / 100;
-            if (activeDubAudio) activeDubAudio.volume = volume;
+            gameVolume = Math.max(0, Math.min(100, Number(pct) || 0)) / 100;
+            if (activeDubAudio) activeDubAudio.volume = gameVolume;
             syncLevels();
           },
-          getVolumePercent: function () { return Math.round(volume * 100); },
+          setGameVolume: function (pct) {
+            gameVolume = Math.max(0, Math.min(100, Number(pct) || 0)) / 100;
+            if (activeDubAudio) activeDubAudio.volume = gameVolume;
+            syncLevels();
+          },
+          setMusicVolume: function (pct) {
+            musicVolume = Math.max(0, Math.min(100, Number(pct) || 0)) / 100;
+            syncLevels();
+          },
+          getVolumePercent: function () { return Math.round(gameVolume * 100); },
+          getGameVolumePercent: function () { return Math.round(gameVolume * 100); },
+          getMusicVolumePercent: function () { return Math.round(musicVolume * 100); },
           updateContext: function (screen, weather, region, fromUserGesture) {
             var screenChanged = screen && screen !== currentScreen;
             if (screenChanged) stopDubbing();
@@ -11881,6 +12180,7 @@
             voiceBlipEnabled: true,
             graphicsQuality: "hd2d",
             volume: 65,
+            musicVolume: 65,
             reducedMotion: false,
             prologueSeen: false,
             tutorialSeen: false,
@@ -11940,6 +12240,7 @@
           base.voiceBlipEnabled = v2.voiceBlipEnabled !== false;
           base.graphicsQuality = v2.graphicsQuality || "hd2d";
           base.volume = v2.volume !== undefined ? v2.volume : 65;
+          base.musicVolume = v2.musicVolume !== undefined ? v2.musicVolume : base.volume;
           base.reducedMotion = !!v2.reducedMotion;
           base.prologueSeen = !!v2.prologueSeen;
           base.tutorialSeen = !!v2.tutorialSeen;
@@ -12036,6 +12337,8 @@
               }
             }
             base.version = 3;
+            if (base.volume === undefined || base.volume === null) base.volume = 65;
+            if (base.musicVolume === undefined || base.musicVolume === null) base.musicVolume = base.volume;
             if (!base.metrics) base.metrics = { attemptsByLevel: {}, hintsUsedCount: 0, totalTrades: 0 };
             if (!base.learningTests) base.learningTests = { pre: null, post: null };
             if (!Array.isArray(base.dailyCompletedDates)) base.dailyCompletedDates = [];
@@ -17279,10 +17582,23 @@
             gfxBtn.className = "pixel-btn " + (isClassic ? "pixel-btn-wood" : "pixel-btn-green");
           }
 
+          var gameVolVal = saveData.volume !== undefined ? saveData.volume : 65;
           var volRange = document.getElementById("settings-volume");
-          volRange.value = String(saveData.volume);
-          volRange.style.setProperty("--vol-pct", saveData.volume + "%");
-          document.getElementById("settings-volume-val").textContent = saveData.volume + "%";
+          if (volRange) {
+            volRange.value = String(gameVolVal);
+            volRange.style.setProperty("--vol-pct", gameVolVal + "%");
+          }
+          var volLabel = document.getElementById("settings-volume-val");
+          if (volLabel) volLabel.textContent = gameVolVal + "%";
+
+          var musicVolVal = saveData.musicVolume !== undefined ? saveData.musicVolume : 65;
+          var musicVolRange = document.getElementById("settings-music-volume");
+          if (musicVolRange) {
+            musicVolRange.value = String(musicVolVal);
+            musicVolRange.style.setProperty("--vol-pct", musicVolVal + "%");
+          }
+          var musicVolLabel = document.getElementById("settings-music-volume-val");
+          if (musicVolLabel) musicVolLabel.textContent = musicVolVal + "%";
 
           var motionBtn = document.getElementById("btn-toggle-motion");
           motionBtn.textContent = saveData.reducedMotion ? Data.t("set_reduced") : Data.t("set_normal");
@@ -19721,9 +20037,17 @@
             var val = Number(this.value);
             this.style.setProperty("--vol-pct", val + "%");
             saveData.volume = val;
-            AudioFX.setVolume(val);
+            AudioFX.setGameVolume(val);
             SaveManager.save(saveData);
             document.getElementById("settings-volume-val").textContent = val + "%";
+          });
+          document.getElementById("settings-music-volume").addEventListener("input", function () {
+            var val = Number(this.value);
+            this.style.setProperty("--vol-pct", val + "%");
+            saveData.musicVolume = val;
+            AudioFX.setMusicVolume(val);
+            SaveManager.save(saveData);
+            document.getElementById("settings-music-volume-val").textContent = val + "%";
           });
           document.getElementById("btn-toggle-motion").addEventListener("click", function () {
             saveData.reducedMotion = !saveData.reducedMotion;
@@ -19883,7 +20207,8 @@
             AudioFX.setMusicEnabled(saveData.musicEnabled);
             AudioFX.setAmbienceEnabled(saveData.ambienceEnabled);
             AudioFX.setVoiceBlipEnabled(saveData.voiceBlipEnabled !== false);
-            AudioFX.setVolume(saveData.volume);
+            AudioFX.setGameVolume(saveData.volume);
+            AudioFX.setMusicVolume(saveData.musicVolume !== undefined ? saveData.musicVolume : 65);
             UIManager.closeModal("modal-settings");
             UIManager.renderTitleScreen(saveData);
             UIManager.showScreen("title-screen");
@@ -20417,7 +20742,8 @@
             AudioFX.setMusicEnabled(saveData.musicEnabled !== false);
             AudioFX.setAmbienceEnabled(saveData.ambienceEnabled !== false);
             AudioFX.setVoiceBlipEnabled(saveData.voiceBlipEnabled !== false);
-            AudioFX.setVolume(saveData.volume !== undefined ? saveData.volume : 65);
+            AudioFX.setGameVolume(saveData.volume !== undefined ? saveData.volume : 65);
+            AudioFX.setMusicVolume(saveData.musicVolume !== undefined ? saveData.musicVolume : 65);
             AudioFX.loadDubbingRegistry();
             state.graphicsQuality = saveData.graphicsQuality || "hd2d";
             state.villageLevels = saveData.villageLevels || { dermaga: 0, pasar: 0, balai: 0, gudang: 0 };
